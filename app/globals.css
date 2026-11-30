@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0e1014;
+  --color-surface: #161920;
+  --color-raised: #1d212a;
+  --color-line: #2a2f3a;
+  --color-ink: #e8eaef;
+  --color-muted: #a2a9b6;
+  --color-faint: #747b88;
+  --color-accent: #f2a93b;
+  --color-accent-ink: #1a1206;
+  --color-good: #4cc38a;
+  --color-warn: #e5b440;
+  --color-bad: #ef6461;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+:root { color-scheme: dark; }
+html { background: var(--color-bg); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Focus is always visible for keyboard users. */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@utility card { @apply rounded-xl border border-line bg-surface; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:opacity-50; min-height: 44px; }
+@utility btn-primary { @apply btn bg-accent text-accent-ink hover:brightness-110; }
+@utility btn-ghost { @apply btn border border-line text-ink hover:bg-raised; }
+@utility input { @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm text-ink placeholder:text-faint; min-height: 44px; }
+@utility label { @apply text-xs font-medium uppercase tracking-wide text-faint; }
+@utility link { @apply text-accent underline-offset-2 hover:underline; }
+@utility chip { @apply inline-flex items-center rounded-md border border-line px-2 py-0.5 text-xs text-muted; }

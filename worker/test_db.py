@@ -1,0 +1,208 @@
+"""End-to-end tests against a real Postgres with the Supabase auth stub.
+
+Needs PG_ADMIN_DSN (superuser on a scratch server), e.g.
+  PG_ADMIN_DSN="host=/tmp/pg port=5433 user=postgres" pytest worker/test_db.py
+"""
+import json
+import os
+import pathlib
+import uuid
+
+import psycopg
+import pytest
+
+import rate
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ADMIN = os.environ.get('PG_ADMIN_DSN')
+pytestmark = pytest.mark.skipif(not ADMIN, reason='PG_ADMIN_DSN not set')
+DB = 'api_test'
+
+
+@pytest.fixture(scope='module')
+def dsn():
+    with psycopg.connect(ADMIN + ' dbname=postgres', autocommit=True) as c:
+        c.execute(f'drop database if exists {DB}')
+        c.execute(f'create database {DB}')
+    d = f'{ADMIN} dbname={DB}'
+    with psycopg.connect(d, autocommit=True) as c:
+        for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
+                  'supabase/migrations/0002_functions_rls.sql', 'supabase/seed.sql']:
+            c.execute((ROOT / f).read_text())
+    rate.run_db(d)
+    return d
+
+
+def vid(c, slug):
+    return c.execute("""select v.id from character_versions v join characters c on c.id = v.character_id
+                         where c.slug = %s and v.is_default""", (slug,)).fetchone()[0]
+
+
+def new_user(c, age_days=30):
+    uid = uuid.uuid4()
+    c.execute('insert into auth.users (id) values (%s)', (uid,))
+    c.execute("update profiles set created_at = now() - %s * interval '1 day' where user_id = %s", (age_days, uid))
+    return uid
+
+
+class As:
+    """Run statements as an authenticated (or anonymous) client, under RLS."""
+    def __init__(self, conn, uid=None):
+        self.c, self.uid = conn, uid
+
+    def __enter__(self):
+        self.c.execute('begin')
+        self.c.execute('set local role %s' % ('authenticated' if self.uid else 'anon'))
+        self.c.execute("select set_config('request.jwt.claim.sub', %s, true)", (str(self.uid) if self.uid else '',))
+        return self.c
+
+    def __exit__(self, et, *_):
+        self.c.execute('rollback' if et else 'commit')
+        return False
+
+
+def vote(c, uid, a, b, winner, ms=4000, served='sampler'):
+    with As(c, uid) as s:
+        return s.execute('select cast_vote(%s, %s, %s, %s, %s, %s, true)',
+                         (a, b, winner, 'overall', ms, served)).fetchone()[0]
+
+
+@pytest.fixture
+def conn(dsn):
+    with psycopg.connect(dsn, autocommit=True) as c:
+        yield c
+
+
+def test_vote_requires_sign_in(conn):
+    a, b = vid(conn, 'goku'), vid(conn, 'vegeta')
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        with As(conn) as s:
+            s.execute('select cast_vote(%s, %s, %s)', (a, b, a))
+
+
+def test_vote_validation(conn):
+    u = new_user(conn)
+    g, v, light = vid(conn, 'goku'), vid(conn, 'vegeta'), vid(conn, 'light-yagami')
+    with pytest.raises(psycopg.errors.InvalidParameterValue):
+        vote(conn, u, g, g, g)
+    with pytest.raises(psycopg.errors.InvalidParameterValue):
+        vote(conn, u, g, light, g)          # non-combatant in a power vote
+    with pytest.raises(psycopg.errors.InvalidParameterValue):
+        vote(conn, u, g, v, vid(conn, 'saitama'))
+
+
+def test_revote_supersedes_and_fast_votes_are_discounted(conn):
+    u = new_user(conn)
+    g, v = vid(conn, 'goku'), vid(conn, 'vegeta')
+    vote(conn, u, g, v, g)
+    r = vote(conn, u, g, v, v, ms=200)
+    assert r['confidence'] == pytest.approx(0.05)
+    rows = conn.execute('select result, superseded from votes_pairwise where user_id = %s order by id', (u,)).fetchall()
+    assert [x[1] for x in rows] == [True, False]
+
+
+def test_rls_votes_and_gold_are_private(conn):
+    u1, u2 = new_user(conn), new_user(conn)
+    vote(conn, u1, vid(conn, 'naruto-uzumaki'), vid(conn, 'sasuke-uchiha'), None)
+    with As(conn, u2) as s:
+        assert s.execute('select count(*) from votes_pairwise where user_id = %s', (u1,)).fetchone()[0] == 0
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            s.execute('select * from gold_matchups')
+    with As(conn) as s:
+        assert s.execute('select count(*) from votes_pairwise').fetchone()[0] == 0
+        assert s.execute('select count(*) from leaderboard_entries').fetchone()[0] > 50
+
+
+def test_users_cannot_raise_their_own_trust_or_role(conn):
+    u = new_user(conn)
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        with As(conn, u) as s:
+            s.execute("update profiles set role = 'admin', trust_score = 1 where user_id = %s", (u,))
+    with As(conn, u) as s:
+        s.execute("update profiles set handle = 'test_user' where user_id = %s", (u,))
+
+
+def test_rankings_visibility(conn):
+    owner, other = new_user(conn), new_user(conn)
+    items = json.dumps([{'version_id': vid(conn, 'rimuru-tempest'), 'position': 0},
+                        {'version_id': vid(conn, 'goku'), 'position': 1}])
+    with As(conn, owner) as s:
+        priv = s.execute("select save_ranking(null, 'Mine', 'ordered', 'private', %s)", (items,)).fetchone()[0]
+        unl = s.execute("select save_ranking(null, 'Link only', 'ordered', 'unlisted', %s)", (items,)).fetchone()[0]
+        pub = s.execute("select save_ranking(null, 'Public', 'ordered', 'public', %s)", (items,)).fetchone()[0]
+        s.execute("select save_ranking(%s, 'Mine v2', 'ordered', 'private', %s)", (priv['id'], items))
+    with As(conn, other) as s:
+        titles = {r[0] for r in s.execute('select title from rankings').fetchall()}
+        assert 'Public' in titles and 'Mine v2' not in titles and 'Link only' not in titles
+        assert s.execute('select get_ranking_by_slug(%s)', (priv['share_slug'],)).fetchone()[0] is None
+        shared = s.execute('select get_ranking_by_slug(%s)', (unl['share_slug'],)).fetchone()[0]
+        assert shared['title'] == 'Link only' and len(shared['items']) == 2
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            s.execute("select save_ranking(%s, 'hijack', 'ordered', 'public', '[]')", (pub['id'],))
+    with As(conn, owner) as s:
+        assert s.execute('select count(*) from ranking_revisions where ranking_id = %s', (priv['id'],)).fetchone()[0] == 2
+
+
+def test_feats_need_moderator_review(conn):
+    u, mod = new_user(conn), new_user(conn)
+    conn.execute("update profiles set role = 'moderator' where user_id = %s", (mod,))
+    v = vid(conn, 'levi-ackerman')
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        with As(conn, u) as s:   # cannot self-assign a value
+            s.execute("""insert into feats (version_id, dimension, description, source_ref, submitted_by, value_index)
+                         values (%s, 'speed', 'Outpaces a Titan nape strike', 'Manga ch. 69', %s, 99)""", (v, u))
+    with As(conn, u) as s:
+        fid = s.execute("""insert into feats (version_id, dimension, description, source_ref, submitted_by)
+                           values (%s, 'speed', 'Cuts down the Beast Titan mid-throw', 'Manga ch. 80', %s)
+                           returning id""", (v, u)).fetchone()[0]
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        with As(conn, u) as s:
+            s.execute('select review_feat(%s, true, 20)', (fid,))
+    with As(conn, mod) as s:
+        s.execute("select review_feat(%s, true, 20, 'checked chapter')", (fid,))
+    with As(conn) as s:
+        assert s.execute("select status from feats where id = %s", (fid,)).fetchone()[0] == 'approved'
+
+
+def test_next_matchup_returns_close_pair(conn):
+    with As(conn) as s:
+        a, b, served = s.execute("select * from next_matchup('overall')").fetchone()
+        assert a != b and served == 'sampler'
+        oa, ob = (s.execute('select overall from leaderboard_entries where version_id = %s', (x,)).fetchone()[0] for x in (a, b))
+        assert abs(oa - ob) < 15
+
+
+def test_votes_move_rankings_and_brigades_do_not(conn, dsn):
+    tanjiro, muzan = vid(conn, 'tanjiro-kamado'), vid(conn, 'muzan-kibutsuji')
+    levi, goku = vid(conn, 'levi-ackerman'), vid(conn, 'goku')
+    before = dict(conn.execute('select version_id, overall from leaderboard_entries').fetchall())
+
+    # 40 established voters think Tanjiro (final) beats Muzan; each also passes a gold check.
+    gold_w, gold_l = vid(conn, 'meruem'), vid(conn, 'zenitsu-agatsuma')
+    for _ in range(40):
+        u = new_user(conn, age_days=60)
+        vote(conn, u, gold_w, gold_l, gold_w)
+        vote(conn, u, tanjiro, muzan, tanjiro)
+    # 80 brand-new accounts arrive from one shared link to push Levi over Goku.
+    for _ in range(80):
+        u = new_user(conn, age_days=0)
+        vote(conn, u, levi, goku, levi, served='share')
+    # backdate the established votes so today's spike stands out against a baseline
+    conn.execute("""update votes_pairwise set created_at = now() - (1 + (id % 20)) * interval '1 day'
+                     where served_by = 'sampler'""")
+    rate.run_db(dsn)
+
+    after = dict(conn.execute('select version_id, overall from leaderboard_entries').fetchall())
+    assert after[tanjiro] > before[tanjiro]
+    assert after[muzan] < before[muzan]
+    assert after[goku] > after[levi] + 50
+    assert abs(after[levi] - before[levi]) < 2
+
+    assert conn.execute('select count(*) from brigade_alerts where version_id in (%s, %s)', (levi, goku)).fetchone()[0] >= 1
+    assert conn.execute("select count(*) from votes_pairwise where status = 'quarantined'").fetchone()[0] == 80
+    community = conn.execute("""select mu from dimension_scores where version_id = %s and dimension = 'overall'
+                                and source = 'community'""", (tanjiro,)).fetchone()
+    assert community is not None
+    best, worst = conn.execute('select max(accuracy), min(accuracy) from voter_reputation where universe_id is null and n_gold > 0').fetchone()
+    assert best > 0.75   # passed the Meruem vs Zenitsu gold check
+    assert worst < 0.75  # brigade accounts also failed the Goku vs Levi gold check

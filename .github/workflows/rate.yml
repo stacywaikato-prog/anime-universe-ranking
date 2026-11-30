@@ -1,0 +1,20 @@
+name: Nightly rating refit
+on:
+  schedule:
+    - cron: '17 14 * * *'   # 14:17 UTC = 03:17 NZDT
+  workflow_dispatch: {}
+concurrency: { group: rating, cancel-in-progress: false }
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r worker/requirements.txt
+      - name: Refit scores
+        env:
+          REVALIDATE_URL: ${{ secrets.REVALIDATE_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: python worker/rate.py --db "${{ secrets.DATABASE_URL }}"

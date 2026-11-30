@@ -1,0 +1,3874 @@
+{
+ "meta": {
+  "note": "Evidence scores are seed estimates by the Anime Power Index team, pending moderator review with sourced feats.",
+  "scale": "Power Index 0-100, log scale; about 10 points per class"
+ },
+ "universes": [
+  {
+   "slug": "dragon-ball",
+   "name": "Dragon Ball",
+   "cosmology": "multiverse",
+   "anilist_media": "Dragon Ball"
+  },
+  {
+   "slug": "one-punch-man",
+   "name": "One-Punch Man",
+   "cosmology": "single universe",
+   "anilist_media": "One Punch"
+  },
+  {
+   "slug": "naruto",
+   "name": "Naruto",
+   "cosmology": "single universe",
+   "anilist_media": "Naruto"
+  },
+  {
+   "slug": "one-piece",
+   "name": "One Piece",
+   "cosmology": "single universe",
+   "anilist_media": "ONE PIECE"
+  },
+  {
+   "slug": "jujutsu-kaisen",
+   "name": "Jujutsu Kaisen",
+   "cosmology": "single universe",
+   "anilist_media": "Jujutsu Kaisen"
+  },
+  {
+   "slug": "demon-slayer",
+   "name": "Demon Slayer",
+   "cosmology": "single universe",
+   "anilist_media": "Kimetsu no Yaiba"
+  },
+  {
+   "slug": "hunter-x-hunter",
+   "name": "Hunter x Hunter",
+   "cosmology": "single universe",
+   "anilist_media": "HUNTER"
+  },
+  {
+   "slug": "bleach",
+   "name": "Bleach",
+   "cosmology": "multiverse",
+   "anilist_media": "BLEACH"
+  },
+  {
+   "slug": "solo-leveling",
+   "name": "Solo Leveling",
+   "cosmology": "multiverse",
+   "anilist_media": "Solo Leveling"
+  },
+  {
+   "slug": "fairy-tail",
+   "name": "Fairy Tail",
+   "cosmology": "single universe",
+   "anilist_media": "FAIRY TAIL"
+  },
+  {
+   "slug": "my-hero-academia",
+   "name": "My Hero Academia",
+   "cosmology": "single universe",
+   "anilist_media": "Boku no Hero"
+  },
+  {
+   "slug": "black-clover",
+   "name": "Black Clover",
+   "cosmology": "single universe",
+   "anilist_media": "Black Clover"
+  },
+  {
+   "slug": "code-geass",
+   "name": "Code Geass",
+   "cosmology": "single universe",
+   "anilist_media": "Code Geass"
+  },
+  {
+   "slug": "overlord",
+   "name": "Overlord",
+   "cosmology": "single universe",
+   "anilist_media": "Overlord"
+  },
+  {
+   "slug": "attack-on-titan",
+   "name": "Attack on Titan",
+   "cosmology": "single universe",
+   "anilist_media": "Shingeki no Kyojin"
+  },
+  {
+   "slug": "tensura",
+   "name": "That Time I Got Reincarnated as a Slime",
+   "cosmology": "multiverse",
+   "anilist_media": "Tensei Shitara Slime"
+  },
+  {
+   "slug": "mob-psycho-100",
+   "name": "Mob Psycho 100",
+   "cosmology": "single universe",
+   "anilist_media": "Mob Psycho"
+  },
+  {
+   "slug": "assassination-classroom",
+   "name": "Assassination Classroom",
+   "cosmology": "single universe",
+   "anilist_media": "Ansatsu Kyoushitsu"
+  },
+  {
+   "slug": "jojo",
+   "name": "JoJo's Bizarre Adventure",
+   "cosmology": "multiverse",
+   "anilist_media": "JoJo"
+  },
+  {
+   "slug": "cowboy-bebop",
+   "name": "Cowboy Bebop",
+   "cosmology": "single universe",
+   "anilist_media": "Cowboy Bebop"
+  },
+  {
+   "slug": "death-note",
+   "name": "Death Note",
+   "cosmology": "single universe",
+   "anilist_media": "DEATH NOTE"
+  },
+  {
+   "slug": "fullmetal-alchemist",
+   "name": "Fullmetal Alchemist",
+   "cosmology": "single universe",
+   "anilist_media": "Hagane no Renkinjutsushi"
+  },
+  {
+   "slug": "noragami",
+   "name": "Noragami",
+   "cosmology": "single universe",
+   "anilist_media": "Noragami"
+  },
+  {
+   "slug": "natsumes-book-of-friends",
+   "name": "Natsume's Book of Friends",
+   "cosmology": "single universe",
+   "anilist_media": "Natsume"
+  },
+  {
+   "slug": "mushishi",
+   "name": "Mushishi",
+   "cosmology": "single universe",
+   "anilist_media": "Mushishi"
+  },
+  {
+   "slug": "spice-and-wolf",
+   "name": "Spice and Wolf",
+   "cosmology": "single universe",
+   "anilist_media": "Ookami to Koushinryou"
+  },
+  {
+   "slug": "march-comes-in-like-a-lion",
+   "name": "March Comes in Like a Lion",
+   "cosmology": "single universe",
+   "anilist_media": "3-gatsu"
+  },
+  {
+   "slug": "misfit-demon-king",
+   "name": "The Misfit of Demon King Academy",
+   "cosmology": "beyond multiverse",
+   "anilist_media": "Maou Gakuin"
+  },
+  {
+   "slug": "umineko",
+   "name": "Umineko When They Cry",
+   "cosmology": "beyond multiverse",
+   "anilist_media": "Umineko"
+  },
+  {
+   "slug": "madoka-magica",
+   "name": "Puella Magi Madoka Magica",
+   "cosmology": "beyond multiverse",
+   "anilist_media": "Madoka"
+  },
+  {
+   "slug": "haruhi",
+   "name": "The Melancholy of Haruhi Suzumiya",
+   "cosmology": "multiverse",
+   "anilist_media": "Suzumiya Haruhi"
+  }
+ ],
+ "characters": [
+  {
+   "slug": "goku",
+   "name": "Goku",
+   "universe": "dragon-ball",
+   "is_combatant": true,
+   "anilist_search": "Goku",
+   "anilist_id": null,
+   "description": "A Saiyan warrior who fights to protect the universe and constantly surpass his limits.",
+   "personality": "Pure-hearted, battle-hungry, and endlessly optimistic.",
+   "story": "Sent to Earth as an infant Saiyan warrior, Kakarot was raised in isolation by his grandfather Gohan and grew up with a heart untainted by the warrior pride of his race. Every battle in his life — from the Red Ribbon Army to universe-ending threats — pushed him past a ceiling he then shattered. He does not fight to win or survive; he fights because pushing beyond one's limits is its own reward.",
+   "abilities": [
+    "Kamehameha",
+    "Ultra Instinct",
+    "Super Saiyan God",
+    "Spirit Bomb"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "super-manga",
+     "label": "Super manga, latest arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 86,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 88,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 85,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 35,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 86,
+       "sigma": 5
+      }
+     }
+    },
+    {
+     "key": "dbz-buu",
+     "label": "Dragon Ball Z, Buu saga",
+     "is_default": false,
+     "evidence": {
+      "overall": {
+       "mu": 72,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 74,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 71,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 72,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "vegeta",
+   "name": "Vegeta",
+   "universe": "dragon-ball",
+   "is_combatant": true,
+   "anilist_search": "Vegeta",
+   "anilist_id": null,
+   "description": "The prince of all Saiyans — Vegeta's journey from villain to hero is one of anime's greatest arcs.",
+   "personality": "Proud, fiercely competitive, and gradually compassionate.",
+   "story": "Vegeta arrived on Earth as an unstoppable destroyer, a Saiyan prince who had never known anything but conquest and the promise that his pride was the most important thing in the universe. Goku defeated him. Then Frieza destroyed his world, his people, and his sense of superiority one by one, until the only thing Vegeta had left was the stubbornness to keep surpassing himself. He never stopped being arrogant or impossibly proud — but he channelled that pride into protecting a family and a rival he would never openly admit he cared about.",
+   "abilities": [
+    "Final Flash",
+    "Super Saiyan God SS",
+    "Galick Gun",
+    "Ultra Ego"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "super-manga",
+     "label": "Super manga, latest arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 84,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 85,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 84,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 84,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "zeno",
+   "name": "Zeno",
+   "universe": "dragon-ball",
+   "is_combatant": true,
+   "anilist_search": "Zeno",
+   "anilist_id": null,
+   "description": "The Omni-King, ruler of all twelve universes, who can erase a universe on a whim.",
+   "personality": "",
+   "story": "",
+   "abilities": [
+    "Erasure",
+    "Omnipresence across universes"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "super",
+     "label": "Dragon Ball Super",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 95,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 60,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 70,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 98,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 95,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "saitama",
+   "name": "Saitama",
+   "universe": "one-punch-man",
+   "is_combatant": true,
+   "anilist_search": "Saitama",
+   "anilist_id": null,
+   "description": "The hero who trained so hard he lost his hair — and can defeat anyone in one punch.",
+   "personality": "Bored, stoic, and deeply relatable.",
+   "story": "A former salaryman who decided one day to become a hero for fun, Saitama subjected himself to a brutally simple regimen — 100 push-ups, 100 sit-ups, 100 squats, and a 10 km run every single day — until his hair fell out and his limiter broke. The result was the strongest being on Earth, capable of ending any fight with a single casual punch. The cruel twist is that omnipotence destroyed what he loved about fighting, and his real struggle is finding an opponent who can make him feel something again.",
+   "abilities": [
+    "Serious Punch",
+    "Consecutive Normal Punches",
+    "Limitless Strength"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "manga-latest",
+     "label": "Manga, latest chapters",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 70,
+       "sigma": 12
+      },
+      "speed": {
+       "mu": 72,
+       "sigma": 12
+      },
+      "durability": {
+       "mu": 72,
+       "sigma": 12
+      },
+      "intelligence": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 70,
+       "sigma": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "naruto-uzumaki",
+   "name": "Naruto Uzumaki",
+   "universe": "naruto",
+   "is_combatant": true,
+   "anilist_search": "Naruto Uzumaki",
+   "anilist_id": null,
+   "description": "From outcast to Hokage — Naruto's journey is the ultimate tale of perseverance.",
+   "personality": "Determined, optimistic, and never gives up.",
+   "story": "Born as the village outcast and unknowing host of the Nine-Tails Fox demon, Naruto Uzumaki spent his childhood craving the acknowledgment his peers refused to give him. Through sheer determination and an unbreakable belief in every person's potential for good, he rose from a failing academy student to the saviour of the entire shinobi world. His journey from lonely orphan to Seventh Hokage remains the definitive underdog story in anime.",
+   "abilities": [
+    "Nine-Tails Chakra Mode",
+    "Sage Mode",
+    "Rasengan",
+    "Shadow Clones"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "war-final",
+     "label": "Shippuden, end of Fourth War",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 56,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 58,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 55,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 35,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 56,
+       "sigma": 5
+      }
+     }
+    },
+    {
+     "key": "boruto-baryon",
+     "label": "Boruto, Baryon Mode",
+     "is_default": false,
+     "evidence": {
+      "overall": {
+       "mu": 60,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 62,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 58,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 60,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "sasuke-uchiha",
+   "name": "Sasuke Uchiha",
+   "universe": "naruto",
+   "is_combatant": true,
+   "anilist_search": "Sasuke Uchiha",
+   "anilist_id": null,
+   "description": "From avenger to villain to redeemer — Sasuke's arc is anime's most complex character journey.",
+   "personality": "Cold, driven, and morally complex.",
+   "story": "The sole survivor of the Uchiha massacre — or so he believed — Sasuke built his entire identity around the goal of killing Itachi, the brother he idolised and who destroyed everything he loved. When the truth about Itachi shattered that purpose, Sasuke replaced it with something darker: a conviction that the entire system which created such tragedy needed to be torn down and rebuilt. His journey through hatred, manipulation, and eventual redemption is anime's most complex examination of what revenge costs the person who carries it.",
+   "abilities": [
+    "Sharingan",
+    "Rinnegan",
+    "Susanoo",
+    "Amaterasu",
+    "Chidori"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "war-final",
+     "label": "Shippuden, end of Fourth War",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 56,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 58,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 54,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 65,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 56,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "itachi-uchiha",
+   "name": "Itachi Uchiha",
+   "universe": "naruto",
+   "is_combatant": true,
+   "anilist_search": "Itachi Uchiha",
+   "anilist_id": null,
+   "description": "A prodigy who bore the weight of impossible choices to protect those he loved.",
+   "personality": "Calm, calculated, and sacrificed everything for love.",
+   "story": "Dubbed the greatest prodigy in Uchiha history, Itachi awakened his Sharingan at age eight and joined the ANBU Black Ops at thirteen — before his world shattered when Konoha's leadership ordered him to eliminate his own clan to prevent a coup that would have triggered a world war. He carried out the massacre alone, sparing only his younger brother Sasuke, then spent years posing as a villain so Sasuke would have a reason to grow strong enough to avenge their family. Every cruel act Itachi committed in his short life was a calculated sacrifice to protect the village and the brother he could never stop loving.",
+   "abilities": [
+    "Sharingan",
+    "Mangekyou Sharingan",
+    "Tsukuyomi",
+    "Amaterasu"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "prime",
+     "label": "Shippuden (healthy, theoretical)",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 36,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 40,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 33,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 36,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "kakashi-hatake",
+   "name": "Kakashi Hatake",
+   "universe": "naruto",
+   "is_combatant": true,
+   "anilist_search": "Kakashi Hatake",
+   "anilist_id": null,
+   "description": "The Copy Ninja who mastered a thousand jutsu — Kakashi shaped the next generation's greatest heroes.",
+   "personality": "Laid-back, deeply wise, and haunted by loss.",
+   "story": "Kakashi Hatake lost his father, his best friend, and his sensei before he turned eighteen, and every one of those losses left a mark he carries behind his ever-present mask. Armed with a Sharingan gifted by his dying teammate Obito, he used it to copy over a thousand jutsu and became one of Konoha's most feared jonin. As Team 7's reluctant sensei, he dragged Naruto, Sasuke, and Sakura from raw genin to legends — not by giving them power, but by teaching them what power is actually for.",
+   "abilities": [
+    "Lightning Blade",
+    "Sharingan (Copied)",
+    "Copy Ninja",
+    "Kamui"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "dms",
+     "label": "Fourth War, Double Mangekyo",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 50,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 40,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 46,
+       "sigma": 6
+      }
+     }
+    },
+    {
+     "key": "shippuden",
+     "label": "Shippuden, Pain arc",
+     "is_default": false,
+     "evidence": {
+      "overall": {
+       "mu": 34,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 38,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 32,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 88,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 34,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "monkey-d-luffy",
+   "name": "Monkey D. Luffy",
+   "universe": "one-piece",
+   "is_combatant": true,
+   "anilist_search": "Monkey D. Luffy",
+   "anilist_id": null,
+   "description": "The captain of the Straw Hat Pirates sailing toward the legendary One Piece.",
+   "personality": "Free-spirited, loyal, and infectiously joyful.",
+   "story": "After accidentally eating the Gomu Gomu no Mi devil fruit as a child, Monkey D. Luffy spent years in Foosha Village training and dreaming of the sea, inspired by the pirate Red-Haired Shanks who once saved his life. He set out alone at seventeen to assemble a crew, conquer the Grand Line, and claim the legendary treasure One Piece — a dream almost everyone told him was impossible. His most dangerous weapon has never been his rubber powers; it is his absolute refusal to leave anyone behind.",
+   "abilities": [
+    "Gomu Gomu no Mi",
+    "Haki",
+    "Gear 5",
+    "Conqueror's Haki"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "gear-5",
+     "label": "Gear 5, Egghead",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 47,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 49,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 46,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "roronoa-zoro",
+   "name": "Roronoa Zoro",
+   "universe": "one-piece",
+   "is_combatant": true,
+   "anilist_search": "Zoro",
+   "anilist_id": null,
+   "description": "The world's greatest swordsman in the making — Zoro trains through pain that would break anyone else.",
+   "personality": "Stoic, fiercely loyal, and single-mindedly ambitious.",
+   "story": "Before Monkey D. Luffy ever left Foosha Village, Zoro was already earning a reputation as a bounty hunter in Shells Town, chained to a post and starving rather than betray his principles. He made a promise to a fallen rival to become the world's greatest swordsman, and every battle since — from Mihawk's humiliating early defeat to the horrors of Wano — has been a single-minded step toward that goal. His loyalty to Luffy's dream is absolute; he will sacrifice everything, including his own ambition and his life, to ensure his captain makes it to the top.",
+   "abilities": [
+    "Three-Sword Style",
+    "Haki",
+    "Ashura",
+    "King of Hell Three-Sword Style"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "wano-plus",
+     "label": "Wano onward",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 44,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 45,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 46,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 44,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "trafalgar-law",
+   "name": "Trafalgar Law",
+   "universe": "one-piece",
+   "is_combatant": true,
+   "anilist_search": "Trafalgar Law",
+   "anilist_id": null,
+   "description": "The Surgeon of Death who can rearrange reality inside his Room — Law is One Piece's coldest tactician.",
+   "personality": "Calculating, dry-humoured, and carrying a debt he's been paying his whole life.",
+   "story": "Law grew up in Flevance, a country slowly poisoned by Amber Lead Syndrome while its government watched and lied about the danger, watching his entire family and city die by the time he was thirteen. He survived only because Donquixote Doflamingo took him in — and because he planned to destroy Doflamingo's organization from the inside as an act of revenge. His alliance with Luffy should have been a cynical calculation; it became something he didn't entirely plan for.",
+   "abilities": [
+    "Ope Ope no Mi",
+    "Room",
+    "Shambles",
+    "Gamma Knife",
+    "Ultimate Surgery"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "awakened",
+     "label": "Awakened Ope Ope no Mi",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 42,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gojo-satoru",
+   "name": "Gojo Satoru",
+   "universe": "jujutsu-kaisen",
+   "is_combatant": true,
+   "anilist_search": "Satoru Gojo",
+   "anilist_id": null,
+   "description": "The strongest jujutsu sorcerer alive — Gojo Satoru exists in a tier entirely his own.",
+   "personality": "Playful, confident, and deeply principled beneath the bravado.",
+   "story": "Born with both the Six Eyes and the Limitless technique for the first time in four hundred years, Satoru Gojo was immediately recognized as a singular being — a sorcerer whose Infinity ability makes him functionally invulnerable to any direct attack. He could have spent his life as the establishment's weapon, but chose instead to teach and nurture a new generation strong enough to change the rotten system from within. His classroom persona — goofy, provocative, permanently blindfolded — is a performance designed to disarm, and beneath it sits one of the most strategically intelligent and genuinely dangerous minds in any anime.",
+   "abilities": [
+    "Limitless (Infinity)",
+    "Six Eyes",
+    "Hollow Purple",
+    "Unlimited Void"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "shinjuku",
+     "label": "Shinjuku Showdown",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 40,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 45,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 40,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "ryomen-sukuna",
+   "name": "Ryomen Sukuna",
+   "universe": "jujutsu-kaisen",
+   "is_combatant": true,
+   "anilist_search": "Sukuna",
+   "anilist_id": null,
+   "description": "The King of Curses, reawakened inside a teenage body — the single most dangerous entity in JJK.",
+   "personality": "Arrogant, contemptuous, and utterly uninterested in mercy.",
+   "story": "A thousand years ago, Ryomen Sukuna was a human sorcerer so catastrophically powerful that after his death, twenty of his fingers survived intact as special-grade cursed objects — and every one of those objects was too dangerous to destroy. When Yuji Itadori swallowed the first finger to protect his classmates, Sukuna gained a host — and immediately made clear that his cooperation would be conditional, selective, and always self-serving. He has no ideology, no motivation beyond the immediate gratification of his curiosity and violence, and absolutely no interest in anything a protagonist might want from him.",
+   "abilities": [
+    "Malevolent Shrine",
+    "Cleave",
+    "Dismantle",
+    "Domain Expansion"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "full",
+     "label": "Full power, Shinjuku",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 42,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 44,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 40,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 42,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "yuji-itadori",
+   "name": "Yuji Itadori",
+   "universe": "jujutsu-kaisen",
+   "is_combatant": true,
+   "anilist_search": "Yuji Itadori",
+   "anilist_id": null,
+   "description": "A boy who chose to die properly for others — and then had to keep making that choice.",
+   "personality": "Boisterous, compassionate, and fundamentally decent.",
+   "story": "The day his grandfather died, Yuji Itadori made two promises: to live surrounded by people, and to die surrounded by them. The day after, he swallowed a finger of Ryomen Sukuna to save his classmates and discovered that his abnormal body could contain the King of Curses without being consumed. What followed is the story of a genuinely good-natured person being placed in situations designed to break good-natured people, and finding out that goodness, in the right body with the right fists, is its own kind of overwhelming force.",
+   "abilities": [
+    "Divergent Fist",
+    "Black Flash",
+    "Cursed Energy Infusion",
+    "Sukuna's Vessel"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "shinjuku",
+     "label": "Shinjuku Showdown",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 36,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 38,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 38,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 36,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "tanjiro-kamado",
+   "name": "Tanjiro Kamado",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Tanjiro Kamado",
+   "anilist_id": null,
+   "description": "A kind-hearted demon slayer on a quest to restore his demon sister — the heart of Demon Slayer.",
+   "personality": "Gentle, determined, and deeply empathetic.",
+   "story": "When Muzan Kibutsuji slaughtered Tanjiro's entire family and turned his younger sister Nezuko into a demon, Tanjiro was out buying charcoal. He returned home to find carnage and one survivor he could not abandon. Training under a former Hashira, he mastered Water Breathing and eventually unlocked Hinokami Kagura — the rarest breathing style of all, passed down through his family for generations. His greatest weapon is an empathy so complete that he can find the humanity in the monsters he hunts.",
+   "abilities": [
+    "Water Breathing",
+    "Hinokami Kagura",
+    "Enhanced Smell",
+    "Total Concentration"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final battle",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 26,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 24,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 26,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "nezuko-kamado",
+   "name": "Nezuko Kamado",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Nezuko Kamado",
+   "anilist_id": null,
+   "description": "The demon who fights for humanity — Nezuko defied every expectation of what a demon could be.",
+   "personality": "Fierce, protective, and silently powerful.",
+   "story": "Transformed into a demon by Muzan Kibutsuji's blood, Nezuko Kamado had every reason to lose herself to hunger and violence. Instead, she channelled her demonic power in the opposite direction, developing a Blood Demon Art that sets her own blood ablaze without harming humans. She spent most of her journey sealed in a box, unable to speak or eat demon food, choosing starvation over hurting the people her brother swore to protect. Her eventual ability to walk in sunlight — something no other demon had ever achieved — turned her from a liability into a trump card that changed the entire war.",
+   "abilities": [
+    "Blood Demon Art",
+    "Exploding Blood",
+    "Demon Regeneration",
+    "Sunlight Resistance"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "demon",
+     "label": "Demon form",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 22,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 24,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 24,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 22,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "kyojuro-rengoku",
+   "name": "Kyojuro Rengoku",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Kyojuro Rengoku",
+   "anilist_id": null,
+   "description": "The Flame Hashira who burned brighter than anyone — Rengoku's sacrifice is anime's most powerful farewell.",
+   "personality": "Blazingly optimistic, duty-bound, and larger than life.",
+   "story": "The Flame Hashira Kyojuro Rengoku approaches every moment of his life at maximum intensity — his training, his meals, his battles, his kindness. His mother taught him that the strong exist to protect the weak, and he took that lesson so fully to heart that it became less a belief and more a force of nature. His final battle aboard the Mugen Train, protecting two hundred passengers and three demon slayers from an Upper Rank demon, lasted the entire night and ended with the sunrise and a farewell so perfectly in character that it broke the internet twice.",
+   "abilities": [
+    "Flame Breathing",
+    "Total Concentration Breathing",
+    "Flame Hashira Techniques",
+    "Enhanced Endurance"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "mugen-train",
+     "label": "Mugen Train",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 22,
+       "sigma": 3
+      },
+      "speed": {
+       "mu": 26,
+       "sigma": 3
+      },
+      "durability": {
+       "mu": 20,
+       "sigma": 3
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 22,
+       "sigma": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "giyu-tomioka",
+   "name": "Giyu Tomioka",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Giyu Tomioka",
+   "anilist_id": null,
+   "description": "The Water Hashira who sets everything in motion — more feeling than he ever shows.",
+   "personality": "Cold, distant, and carrying immense guilt he cannot express.",
+   "story": "Giyu Tomioka is the first demon slayer Tanjiro ever meets — the man who puts a blade to Nezuko's throat and then, against every protocol, spares her life. He shows almost no expression and speaks even less, which the rest of the Hashira mistake for aloofness; it is actually guilt. His closest friend died on the same Final Selection exam in which Giyu survived, and he has never believed he deserved the rank he holds. His Eleventh Form — Dead Calm — is a technique he created entirely alone, invented by a man who wished he'd died and instead learned to kill perfectly.",
+   "abilities": [
+    "Water Breathing",
+    "Eleventh Form: Dead Calm",
+    "Flame-Water Combo",
+    "Hashira Stamina"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final battle, marked",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 25,
+       "sigma": 3
+      },
+      "speed": {
+       "mu": 28,
+       "sigma": 3
+      },
+      "durability": {
+       "mu": 23,
+       "sigma": 3
+      },
+      "intelligence": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 25,
+       "sigma": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "zenitsu-agatsuma",
+   "name": "Zenitsu Agatsuma",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Zenitsu Agatsuma",
+   "anilist_id": null,
+   "description": "The boy who mastered one form and made it the most fearsome move in Demon Slayer.",
+   "personality": "Outwardly cowardly, inwardly extraordinary.",
+   "story": "Zenitsu Agatsuma spent most of his demon slayer career convinced he was useless — screaming, crying, and collapsing at the first sign of danger. Unconscious, the fear disappears, and what remains is the single most refined version of Thunder Breathing's First Form in existence: a strike so fast it moves faster than thunder can sound. His arc is about a person whose self-image is so far below his actual capacity that the gap between them keeps him paralysed — until the moment someone he loves is in danger, and the paralysis breaks completely.",
+   "abilities": [
+    "Thunder Breathing: First Form",
+    "Godspeed",
+    "Flaming Thunder God",
+    "Seventh Form"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final battle",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 22,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 18,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 22,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "muzan-kibutsuji",
+   "name": "Muzan Kibutsuji",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Muzan Kibutsuji",
+   "anilist_id": null,
+   "description": "The progenitor of all demons — Muzan Kibutsuji is the shadow that defines the entire Demon Slayer world.",
+   "personality": "Coldly narcissistic, paranoid, and obsessed with perfection.",
+   "story": "A thousand years ago, a man near death was given an experimental treatment that should have saved his life and instead turned him into the first demon — immortal, regenerating, capable of rewriting his own cells at will. Muzan Kibutsuji has spent the millennium since then consumed by two obsessions: conquering his one weakness (sunlight) and eliminating every descendant of the swordsmith who once nearly killed him. His cruelty is not sadism but efficiency; he simply does not perceive other beings as anything other than means or obstacles.",
+   "abilities": [
+    "Blood Demon Art",
+    "Cellular Manipulation",
+    "Shapeshifting",
+    "Demon Progenitor"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final battle",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 32,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 65,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 30,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "meruem",
+   "name": "Meruem",
+   "universe": "hunter-x-hunter",
+   "is_combatant": true,
+   "anilist_search": "Meruem",
+   "anilist_id": null,
+   "description": "The Chimera Ant King — born perfect, forced to discover what perfection is actually for.",
+   "personality": "Cold, supremely intelligent, and unexpectedly tender.",
+   "story": "Meruem was born the most powerful being on the planet and knew it within minutes of emerging from his cocoon. He spent his early existence dismantling everything humans claimed to value — art, culture, strategy — by mastering it all within hours and discarding it as insufficient. Then he met Komugi, a blind girl who was the world's greatest gungi player and the only person who could defeat him at something. The arc that followed is HxH at its most devastating: the universe's apex predator slowly, incomprehensibly learning what it means to find someone worth protecting.",
+   "abilities": [
+    "Nen Absorption",
+    "Royal Guard Protection",
+    "Physical Supremacy",
+    "Ko Enhancement"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "post-rose",
+     "label": "After the Poor Man's Rose",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 32,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 36,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 32,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 98,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 32,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "killua-zoldyck",
+   "name": "Killua Zoldyck",
+   "universe": "hunter-x-hunter",
+   "is_combatant": true,
+   "anilist_search": "Killua Zoldyck",
+   "anilist_id": null,
+   "description": "A born assassin who chose friendship over destiny — one of anime's most beloved characters.",
+   "personality": "Sarcastic, fiercely loyal, and lethal when needed.",
+   "story": "The third son of the Zoldyck family — the most feared assassin dynasty in the world — Killua was subjected to years of isolation, torture, and conditioning designed to produce the perfect killing machine. He fled that life to take the Hunter Exam on a whim, met Gon Freecss, and discovered for the first time what it felt like to have a friend who wanted nothing from him. His arc is quietly devastating: a boy trained to believe his own life has no value, slowly and painfully learning that the people who love him disagree.",
+   "abilities": [
+    "Godspeed",
+    "Lightning Palm",
+    "Whirlwind",
+    "Narukami"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "godspeed",
+     "label": "Godspeed",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 24,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 32,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 20,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 24,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gon-freecss",
+   "name": "Gon Freecss",
+   "universe": "hunter-x-hunter",
+   "is_combatant": true,
+   "anilist_search": "Gon Freecss",
+   "anilist_id": null,
+   "description": "A boy from an island who walked into the most dangerous world imaginable and refused to be afraid.",
+   "personality": "Innocent, relentlessly curious, and terrifyingly single-minded.",
+   "story": "Gon Freecss grew up on Whale Island believing his parents were dead, only to learn his father was the legendary Hunter Ging Freecss — a man who cared more about the next adventure than his own child. Rather than resent him, Gon set out to become a Hunter and find his father, treating the entire world-spanning journey as one long game. His innocence is both his greatest charm and his most terrifying quality: the same purity that makes him universally beloved also means that when someone hurts the people he loves, he will destroy himself — literally — in the act of destroying them.",
+   "abilities": [
+    "Jajanken",
+    "Rock",
+    "Scissors",
+    "Paper",
+    "Adult Gon Transformation"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "adult",
+     "label": "Adult transformation",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 30,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 30,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 30,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "hisoka-morow",
+   "name": "Hisoka Morow",
+   "universe": "hunter-x-hunter",
+   "is_combatant": true,
+   "anilist_search": "Hisoka Morow",
+   "anilist_id": null,
+   "description": "The hunter who only hunts those worth hunting — Hisoka is anime's most compelling wild card.",
+   "personality": "Unpredictable, obsessive, and magnetic.",
+   "story": "Hisoka is not a villain with a plan or a hero with a cause; he is something rarer and more unsettling — a person whose only desire is to fight strong people, and who is willing to wait years for a fight to become worth having. He has worked for the enemy, saved the protagonist, and betrayed everyone at least once, purely because the moment demanded it for maximum entertainment. His fixation on Gon and Killua's potential makes him simultaneously the series' most dangerous threat and, in his twisted way, one of its most invested mentors.",
+   "abilities": [
+    "Bungee Gum",
+    "Texture Surprise",
+    "Combat Genius",
+    "Predatory Instinct"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "post-death",
+     "label": "After Bungee Gum revival",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 22,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 24,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 22,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 35,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 22,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "ichigo-kurosaki",
+   "name": "Ichigo Kurosaki",
+   "universe": "bleach",
+   "is_combatant": true,
+   "anilist_search": "Ichigo Kurosaki",
+   "anilist_id": null,
+   "description": "The substitute Soul Reaper who refused to let any of the people he cared about die alone.",
+   "personality": "Hot-headed, fiercely protective, and quietly sensitive.",
+   "story": "Ichigo Kurosaki spent fifteen years believing he was an ordinary teenager until the night a Soul Reaper named Rukia was injured in his bedroom and he grabbed her sword to protect his family. That single impulsive act of protection unlocked a power that had been sleeping inside him since birth — a hybrid of shinigami, hollow, and quincy that no one in Soul Society had ever seen. His entire career consists of him discovering some new, apparently insurmountable ceiling, and then punching straight through it because someone he cares about is on the other side.",
+   "abilities": [
+    "Bankai: Tensa Zangetsu",
+    "Hollowfication",
+    "Getsuga Tensho",
+    "Final Getsuga"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "tybw-final",
+     "label": "Thousand-Year Blood War, final",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 62,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 64,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 62,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 62,
+       "sigma": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "sosuke-aizen",
+   "name": "Sosuke Aizen",
+   "universe": "bleach",
+   "is_combatant": true,
+   "anilist_search": "Sosuke Aizen",
+   "anilist_id": null,
+   "description": "The greatest traitor in Soul Society — Aizen moved the pieces for a hundred years before anyone knew the game existed.",
+   "personality": "Supremely calm, manipulative, and philosophically arrogant.",
+   "story": "For over a century, Sosuke Aizen served Soul Society as a mild-mannered captain while secretly orchestrating one of the most ambitious power grabs in any fictional universe. His Zanpakuto, Kyoka Suigetsu, can hypnotize every being who has ever seen its release — meaning by the time any character in Bleach thinks they understand what's happening, they almost certainly don't. The tragedy of Aizen is that he was probably right about most of his grievances against the Soul King's system; his means just required him to stop pretending the lives of others mattered.",
+   "abilities": [
+    "Kyoka Suigetsu (Hypnosis)",
+    "Hogyoku",
+    "Reiatsu Mastery",
+    "Transcendence"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "hogyoku",
+     "label": "Fused with the Hogyoku",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 64,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 64,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 68,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 35,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 64,
+       "sigma": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "sung-jin-woo",
+   "name": "Sung Jin-Woo",
+   "universe": "solo-leveling",
+   "is_combatant": true,
+   "anilist_search": "Jinwoo",
+   "anilist_id": null,
+   "description": "The weakest hunter who became the Shadow Monarch — the ultimate solo leveling arc.",
+   "personality": "Reserved, relentlessly driven, and quietly compassionate.",
+   "story": "Once ranked the weakest hunter in a world where monster-filled gates appear without warning, Jin-Woo survived a catastrophic double-dungeon incident through sheer stubbornness and woke up as the sole human being in history with the ability to level up. Every gate he cleared, every shadow he raised from fallen enemies, pulled him further from the frightened boy who barely scraped by and closer to the Shadow Monarch — commander of an undead army and apex predator of both worlds. His story is about what happens when someone who was never supposed to matter decides, quietly and without anyone's permission, to become the strongest thing that has ever existed.",
+   "abilities": [
+    "Shadow Extraction",
+    "Ruler's Authority",
+    "Monarch's Domain",
+    "Dragon's Fear"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "shadow-monarch",
+     "label": "Shadow Monarch, epilogue",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 82,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 82,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 82,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 82,
+       "sigma": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "natsu-dragneel",
+   "name": "Natsu Dragneel",
+   "universe": "fairy-tail",
+   "is_combatant": true,
+   "anilist_search": "Natsu Dragneel",
+   "anilist_id": null,
+   "description": "The Fire Dragon Slayer who would burn the whole world down for his guild — Natsu is friendship embodied.",
+   "personality": "Reckless, loyal to a fault, and incapable of giving up.",
+   "story": "Natsu Dragneel was raised by the fire dragon Igneel, who taught him fire magic and then disappeared on a day Natsu never stopped trying to understand. He joined Fairy Tail and found a new family in its members, which meant he would destroy anyone who hurt them and apologize for the property damage afterward. The truth about his origins — that he is E.N.D., the most powerful demon created by the dark mage Zeref — reframes everything about his existence, but changes none of his behaviour: he will still fight for the people beside him with every last flame in his body.",
+   "abilities": [
+    "Fire Dragon Slayer Magic",
+    "Dragon Force",
+    "Lightning Flame Dragon Mode",
+    "END Power"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 42,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "erza-scarlet",
+   "name": "Erza Scarlet",
+   "universe": "fairy-tail",
+   "is_combatant": true,
+   "anilist_search": "Erza Scarlet",
+   "anilist_id": null,
+   "description": "The Fairy Queen who carries the weight of everyone's dreams in her armor — Erza is Fairy Tail's backbone.",
+   "personality": "Strict, deeply compassionate, and ferociously loyal.",
+   "story": "Erza Scarlet spent her childhood as a slave constructing the Tower of Heaven, watching friends die and learning that strength was the only currency the world accepted. She escaped, found Fairy Tail, and became its most feared S-class mage — not by being the most powerful person in the room, but by being the person least willing to stay down. Her Requip magic allows her to swap hundreds of armours mid-battle, but her actual power is the absolute refusal to let the people she has chosen as family face anything alone, even when her body is already broken.",
+   "abilities": [
+    "Requip Magic",
+    "Titania Armor",
+    "Nakagami Armor",
+    "Sword Magic"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 38,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "izuku-midoriya",
+   "name": "Izuku Midoriya",
+   "universe": "my-hero-academia",
+   "is_combatant": true,
+   "anilist_search": "Izuku Midoriya",
+   "anilist_id": null,
+   "description": "The quirkless boy who inherited the power of all heroes — Deku is the heart of a new generation.",
+   "personality": "Compassionate, analytical, and relentlessly self-sacrificing.",
+   "story": "In a world where 80% of people are born with superpowers and those powers define your destiny, Izuku Midoriya was born with nothing. He spent years watching from the sidelines, filling notebooks with analyses of heroes he would never be, until the greatest hero alive chose him — not for strength, but because he ran toward danger without a second thought. Everything One For All gave him after that was earned in blood and broken bones; his true power was never the quirk, but his refusal to let anyone face danger alone.",
+   "abilities": [
+    "One For All",
+    "Delaware Smash",
+    "Blackwhip",
+    "Float"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final war",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 36,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 38,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 36,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 65,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 36,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "shoto-todoroki",
+   "name": "Shoto Todoroki",
+   "universe": "my-hero-academia",
+   "is_combatant": true,
+   "anilist_search": "Shoto Todoroki",
+   "anilist_id": null,
+   "description": "The son who refused to become his father's trophy — Todoroki's arc is MHA's most elegant character study.",
+   "personality": "Stoic, principled, and slowly thawing.",
+   "story": "Shoto Todoroki was literally bred to surpass his father Endeavor — trained from infancy to combine fire and ice into the most versatile quirk in hero society. He spent his teenage years refusing to use his fire half entirely, seeing it as a rejection of everything his abusive father represented. His duel with Izuku Midoriya in the Sports Festival is one of the best single fights in MHA: Midoriya somehow caring more about Todoroki's growth than his own victory, forcing Shoto to confront the fact that his fire is his, not his father's.",
+   "abilities": [
+    "Half-Cold Half-Hot",
+    "Flashfreeze Heatwave",
+    "Prominence Burn",
+    "Ice Wall"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final war",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 30,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "katsuki-bakugo",
+   "name": "Katsuki Bakugo",
+   "universe": "my-hero-academia",
+   "is_combatant": true,
+   "anilist_search": "Katsuki Bakugo",
+   "anilist_id": null,
+   "description": "Anime's greatest rival character — Bakugo's rage is always covering something more complicated.",
+   "personality": "Explosive, competitive, and fiercely proud.",
+   "story": "Katsuki Bakugo has been the most gifted person in every room he's entered since he was four years old, and he never let anyone forget it. When his childhood friend Izuku — who had no power at all — turned out to be chosen by the greatest hero in history, Bakugo's entire worldview was challenged. His arc is about the long, painful, never fully completed process of disentangling genuine excellence from the need to be superior to everyone, and learning that the only person worth comparing yourself to is who you were yesterday.",
+   "abilities": [
+    "Explosion",
+    "AP Shot",
+    "Howitzer Impact",
+    "Stun Grenade"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final war",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 32,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 34,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 65,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 32,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "all-might",
+   "name": "All Might",
+   "universe": "my-hero-academia",
+   "is_combatant": true,
+   "anilist_search": "All Might",
+   "anilist_id": null,
+   "description": "The Symbol of Peace who smiled through everything — and the man behind the smile.",
+   "personality": "Unyieldingly heroic, secretly exhausted, and deeply human.",
+   "story": "For decades, Toshinori Yagi maintained a smile so powerful and a presence so overwhelming that crime rates dropped simply because criminals knew he might show up. Behind that smile was a man slowly dying from an injury sustained six years earlier, rationing his transformation time by the hour. He transferred One For All to Izuku Midoriya not because it was strategically optimal but because the kid ran into danger without a quirk and could not be talked out of it — and that reminded him why he became a hero in the first place.",
+   "abilities": [
+    "One For All",
+    "United States of Smash",
+    "Detroit Smash",
+    "Texas Smash"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "prime",
+     "label": "Prime",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 36,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 38,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 36,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 36,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "asta",
+   "name": "Asta",
+   "universe": "black-clover",
+   "is_combatant": true,
+   "anilist_search": "Asta",
+   "anilist_id": null,
+   "description": "The boy born with no magic in a world built on magic — Asta compensated with something no spell can replicate.",
+   "personality": "Loud, relentless, and entirely powered by refusal.",
+   "story": "In the Clover Kingdom, where magical power determines your entire destiny from birth, Asta was born with none. Zero. Every other character in the series — even the villains — has magic. He made up for it with a physical training regimen intense enough to make professional athletes look sedentary, and through his five-leaf grimoire, he eventually channelled anti-magic — the ability to nullify any spell in existence. His friendship with the magically prodigious Yuno anchors the entire series: two boys from the same orphanage, both reaching for the title of Wizard King, only one of whom everyone thought could actually make it.",
+   "abilities": [
+    "Anti-Magic",
+    "Black Asta",
+    "Demon-Slayer Sword",
+    "Limit Break"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "latest",
+     "label": "Latest arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 46,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "lelouch-vi-britannia",
+   "name": "Lelouch vi Britannia",
+   "universe": "code-geass",
+   "is_combatant": true,
+   "anilist_search": "Lelouch Lamperouge",
+   "anilist_id": null,
+   "description": "The exiled prince who became a terrorist to change the world — one of anime's most ambiguous heroes.",
+   "personality": "Brilliant, calculating, and driven by a love he rarely shows.",
+   "story": "Exiled to Japan as a political hostage at age ten, Lelouch vi Britannia spent seven years hiding his identity while planning revenge on the empire that killed his mother and crippled his sister. When a girl named C.C. gave him the Geass — a supernatural power of absolute obedience — he became Zero, the masked leader of the Black Knights, and launched a revolution. His plan required him to make himself the most hated man in the world at the moment of his greatest victory, so that his death could unify humanity against a common enemy. Whether that makes him a hero, a monster, or simply a person who loved his sister more than his own life is a question Code Geass refuses to answer for you.",
+   "abilities": [
+    "Geass (Absolute Obedience)",
+    "Tactical Genius",
+    "Zero Persona",
+    "Chess Mastery"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "r2",
+     "label": "R2, with Geass",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 8,
+       "sigma": 3
+      },
+      "speed": {
+       "mu": 8,
+       "sigma": 3
+      },
+      "durability": {
+       "mu": 6,
+       "sigma": 3
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 8,
+       "sigma": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "ainz-ooal-gown",
+   "name": "Ainz Ooal Gown",
+   "universe": "overlord",
+   "is_combatant": true,
+   "anilist_search": "Ainz",
+   "anilist_id": null,
+   "description": "A skeleton overlord navigating a fantasy world he accidentally took over — Overlord's greatest joke and greatest drama.",
+   "personality": "Outwardly imperious, inwardly a middle-aged salaryman in over his head.",
+   "story": "When the online MMORPG Yggdrasil shut its servers down, Momonga stayed logged in until the end — and discovered that the game had become real, his max-level undead sorcerer body was now his actual body, and every NPC in his guild's dungeon had come to life with personalities. He adopted the name Ainz Ooal Gown to honour his absent friends, and set about conquering the New World — partially to find out if any of his old guildmates might have been transported too, and partially because everyone around him already believed he was a god, and he was too embarrassed to admit he was making it up as he went.",
+   "abilities": [
+    "Death Magic",
+    "World Items",
+    "Undead Sovereignty",
+    "Fallen Down"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "latest",
+     "label": "Light novel, latest",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 46,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "eren-yeager",
+   "name": "Eren Yeager",
+   "universe": "attack-on-titan",
+   "is_combatant": true,
+   "anilist_search": "Eren Yeager",
+   "anilist_id": null,
+   "description": "The boy who wanted freedom and became the thing he hated most — Eren's arc is anime's most brutal deconstruction.",
+   "personality": "Passionate, revolutionary, and ultimately tragic.",
+   "story": "Eren Yeager watched his mother eaten by a Titan through a window when he was nine, swore revenge on every Titan alive, and spent years training to make that revenge possible. The truth — that his own father injected him with Titan power, that the Titans inside the walls were people, that the whole world outside wanted them exterminated — unravelled his simple story into something far darker. His final choice, to use the Founding Titan's power to kill 80% of humanity outside the walls, is the most divisive act in modern anime history: a genocide committed by the person we watched grow up, framed as the only way to buy his people enough time to survive.",
+   "abilities": [
+    "Attack Titan",
+    "War Hammer Titan",
+    "Founding Titan",
+    "The Rumbling"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "founding",
+     "label": "Founding Titan, the Rumbling",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 40,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 20,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 42,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 40,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "levi-ackerman",
+   "name": "Levi Ackerman",
+   "universe": "attack-on-titan",
+   "is_combatant": true,
+   "anilist_search": "Levi",
+   "anilist_id": null,
+   "description": "Humanity's strongest soldier — Captain Levi cuts through Titans like they're paper.",
+   "personality": "Cold, efficient, and deeply caring beneath the surface.",
+   "story": "Born and raised in the lawless Underground city beneath Wall Sina, Levi survived by any means necessary alongside his childhood friends before being recruited into the Survey Corps by Commander Erwin Smith. There he discovered a purpose greater than survival: killing Titans with a precision no other soldier could match, earning the title of Humanity's Strongest Soldier. Beneath his blunt exterior and iron discipline is a man who has watched everyone he cares about die, and who keeps fighting not out of hope but out of a stubborn refusal to let their deaths be meaningless.",
+   "abilities": [
+    "ODM Gear Mastery",
+    "Ackerman Bloodline",
+    "Tactical Genius"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "prime",
+     "label": "Prime",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 14,
+       "sigma": 3
+      },
+      "speed": {
+       "mu": 16,
+       "sigma": 3
+      },
+      "durability": {
+       "mu": 13,
+       "sigma": 3
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 14,
+       "sigma": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "mikasa-ackerman",
+   "name": "Mikasa Ackerman",
+   "universe": "attack-on-titan",
+   "is_combatant": true,
+   "anilist_search": "Mikasa Ackerman",
+   "anilist_id": null,
+   "description": "The finest soldier of her generation — Mikasa's entire life was shaped by one boy's decision to save her.",
+   "personality": "Composed, single-mindedly devoted, and quietly devastated.",
+   "story": "Mikasa Ackerman's parents were murdered in front of her when she was nine, and the boy who rescued her — Eren Yeager — became her entire world from that moment forward. She joined the Survey Corps to keep him alive, and became its best soldier in the process, her Ackerman bloodline awakening to a combat capability that made her effectively superhuman. Her tragedy is not that she was devoted to someone who didn't deserve it; it's that she was devoted to someone who was being destroyed by the same forces that gave her a reason to live, and she could see it happening and couldn't stop it.",
+   "abilities": [
+    "ODM Gear Mastery",
+    "Ackerman Bloodline",
+    "Combat Prodigy",
+    "Titan-Killing Precision"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 13,
+       "sigma": 3
+      },
+      "speed": {
+       "mu": 15,
+       "sigma": 3
+      },
+      "durability": {
+       "mu": 12,
+       "sigma": 3
+      },
+      "intelligence": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 13,
+       "sigma": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "rimuru-tempest",
+   "name": "Rimuru Tempest",
+   "universe": "tensura",
+   "is_combatant": true,
+   "anilist_search": "Rimuru Tempest",
+   "anilist_id": null,
+   "description": "A slime who became a demon lord — Rimuru is the ultimate power fantasy done right.",
+   "personality": "Laid-back, compassionate, and surprisingly powerful.",
+   "story": "Reincarnated as a blind, formless slime after being stabbed on a Tokyo street, this former corporate worker found himself in a fantasy world with no body, no status, and no plan — only a set of unique skills and a name gifted by a dying dragon. By absorbing the abilities of every creature he encountered and refusing to treat any race as lesser, Rimuru built the Jura Tempest Federation into one of the most powerful nations in the world. His story is the isekai genre at its most earnest: a second chance at life used not for personal glory, but to create a world where nobody has to be afraid.",
+   "abilities": [
+    "Predator",
+    "Great Sage",
+    "Harvest Festival",
+    "Unlimited Imprisonment"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "ln-end",
+     "label": "Light novel, end of series",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 88,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 90,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 88,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 88,
+       "sigma": 6
+      }
+     }
+    },
+    {
+     "key": "anime-s3",
+     "label": "Anime, season 3",
+     "is_default": false,
+     "evidence": {
+      "overall": {
+       "mu": 48,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 48,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 50,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 48,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "shigeo-kageyama",
+   "name": "Shigeo Kageyama",
+   "universe": "mob-psycho-100",
+   "is_combatant": true,
+   "anilist_search": "Shigeo Kageyama",
+   "anilist_id": null,
+   "description": "The most powerful psychic in the world who just wants to be liked for something else.",
+   "personality": "Quiet, earnest, and desperately trying to be normal.",
+   "story": "Shigeo 'Mob' Kageyama is 100% sure he wants to live a normal life: make friends, join a sports club, talk to his crush. He is also, incidentally, the most powerful esper on Earth, capable of levelling a city block when his emotional state peaks at 100%. He suppresses his powers constantly because he genuinely doesn't want to hurt anyone, and spends the series slowly learning that denying the parts of yourself you find inconvenient is not the same as growing. When Mob finally loses control — really loses it — the result is one of the most beautiful and frightening sequences in animation.",
+   "abilities": [
+    "Psychokinesis",
+    "???% Explosion Mode",
+    "Spiritual Amplification",
+    "Possession Resistance"
+   ],
+   "tags": [
+    "hidden-gem"
+   ],
+   "versions": [
+    {
+     "key": "100-percent",
+     "label": "???%",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 42,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 40,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 35,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 42,
+       "sigma": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "korosensei",
+   "name": "Korosensei",
+   "universe": "assassination-classroom",
+   "is_combatant": true,
+   "anilist_search": "Korosensei",
+   "anilist_id": null,
+   "description": "A tentacled creature who destroyed the moon and then asked to teach middle school — the greatest teacher in anime.",
+   "personality": "Eccentric, deeply caring, and wiser than he appears.",
+   "story": "Korosensei — yellow, tentacled, permanently grinning — announced that he had destroyed the moon and would destroy the Earth in one year, then requested to spend that year as the homeroom teacher of Class 3-E, the school's lowest-ranked students. He also invited his students to assassinate him. The resulting arrangement is one of the cleverest premises in anime: a monster whose genuine talent is teaching, who pushes his student assassins to improve precisely because their attempts on his life require them to grow. The truth about how he became what he is reframes the entire series.",
+   "abilities": [
+    "Mach 20 Speed",
+    "Regeneration",
+    "Enhanced Senses",
+    "Super Teaching Ability"
+   ],
+   "tags": [
+    "hidden-gem"
+   ],
+   "versions": [
+    {
+     "key": "canon",
+     "label": "Canon",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 50,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 62,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 40,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 35,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 50,
+       "sigma": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "jotaro-kujo",
+   "name": "Jotaro Kujo",
+   "universe": "jojo",
+   "is_combatant": true,
+   "anilist_search": "Jotaro Kujo",
+   "anilist_id": null,
+   "description": "The man who stopped time and said 'yare yare daze' — JoJo's most iconic Stand user.",
+   "personality": "Stoic, blunt, and unflinchingly reliable.",
+   "story": "At seventeen, Jotaro Kujo checked himself into jail — not because he had committed a crime, but because he believed he was possessed by an evil spirit. The spirit turned out to be Star Platinum, a Stand of immense precision capable of moving faster than the eye could follow and, eventually, stopping time itself. He crossed the world from Japan to Egypt to end Dio Brando's century-long assault on his family line, and in doing so defined the template that nearly every stoic anime protagonist since has been measured against. He has the warmth of a deep-sea pressure vessel and the reliability of someone who has never once backed down from protecting the people he refuses to admit he loves.",
+   "abilities": [
+    "Star Platinum",
+    "Time Stop",
+    "ORA ORA ORA Rush",
+    "Precision Strike"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "part-3",
+     "label": "Stardust Crusaders",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 22,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 20,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 22,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "edward-elric",
+   "name": "Edward Elric",
+   "universe": "fullmetal-alchemist",
+   "is_combatant": true,
+   "anilist_search": "Edward Elric",
+   "anilist_id": null,
+   "description": "The Fullmetal Alchemist — a boy who gave his body to save his brother and found something bigger.",
+   "personality": "Hot-headed, brilliant, and driven by guilt and love.",
+   "story": "After losing their mother to illness, eleven-year-old Edward and his younger brother Alphonse attempted the forbidden alchemical transmutation of a human soul — and paid a devastating price: Ed lost his leg, and Al lost his entire body, his soul barely anchored to a suit of armour. Ed sacrificed his arm to save Al and became the youngest State Alchemist in history at twelve, determined to find the Philosopher's Stone to restore what they lost. His journey exposed a conspiracy reaching the highest levels of his country and forced him to confront what he was willing to become to save the people he loved.",
+   "abilities": [
+    "Alchemy Without Arrays",
+    "Combat Alchemy",
+    "Automail Arm"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "brotherhood",
+     "label": "Brotherhood finale",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 18,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 16,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 17,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 18,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "yato",
+   "name": "Yato",
+   "universe": "noragami",
+   "is_combatant": true,
+   "anilist_search": "Yato",
+   "anilist_id": null,
+   "description": "A stray god without a shrine — Yato dreams big and charges ¥5 per divine favor.",
+   "personality": "Boastful, surprisingly vulnerable, and deeply lonely.",
+   "story": "Yato is a minor war god with no shrine, no followers, and a business card that lists his phone number and a five-yen fee for services rendered — but beneath the self-promotional bluster is a god who spent centuries being used as a weapon by someone he desperately wanted to escape. When a girl named Hiyori stumbles half out of her body after saving him from a traffic accident, she becomes the first person in a very long time to choose to stay near him. His arc is about a being who has lived so long in violence and abandonment that he has almost forgotten he can want something gentle.",
+   "abilities": [
+    "Divine Borderline",
+    "Blessed Vessel",
+    "God's Body",
+    "Wish Granting"
+   ],
+   "tags": [
+    "hidden-gem"
+   ],
+   "versions": [
+    {
+     "key": "latest",
+     "label": "Manga, latest",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 18,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 22,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 16,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 18,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "anos-voldigoad",
+   "name": "Anos Voldigoad",
+   "universe": "misfit-demon-king",
+   "is_combatant": true,
+   "anilist_search": "Anos Voldigoad",
+   "anilist_id": null,
+   "description": "The Demon King of Tyranny, reborn 2,000 years later and enrolled at the academy he founded.",
+   "personality": "",
+   "story": "",
+   "abilities": [
+    "Destruction magic",
+    "Venuzdonoa",
+    "Conceptual resistance"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "ln-latest",
+     "label": "Light novel, latest volume",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 96,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 96,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 96,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 96,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "featherine-augustus-aurora",
+   "name": "Featherine Augustus Aurora",
+   "universe": "umineko",
+   "is_combatant": true,
+   "anilist_search": "Featherine Augustus Aurora",
+   "anilist_id": null,
+   "description": "A Creator-class witch who writes and rewrites whole fictional worlds from outside them.",
+   "personality": "",
+   "story": "",
+   "abilities": [
+    "Authorial creation",
+    "Observation",
+    "Story manipulation"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "canon",
+     "label": "Canon",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 99,
+       "sigma": 2
+      },
+      "speed": {
+       "mu": 90,
+       "sigma": 2
+      },
+      "durability": {
+       "mu": 95,
+       "sigma": 2
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 99,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 99,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 99,
+       "sigma": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "madoka-kaname",
+   "name": "Madoka Kaname",
+   "universe": "madoka-magica",
+   "is_combatant": true,
+   "anilist_search": "Madoka Kaname",
+   "anilist_id": null,
+   "description": "A schoolgirl whose wish rewrote the laws of every universe, past and future.",
+   "personality": "",
+   "story": "",
+   "abilities": [
+    "Law of Cycles",
+    "Wish rewriting",
+    "Concept existence"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "ultimate",
+     "label": "Ultimate Madoka",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 94,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 90,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 95,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 99,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 94,
+       "sigma": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "haruhi-suzumiya",
+   "name": "Haruhi Suzumiya",
+   "universe": "haruhi",
+   "is_combatant": true,
+   "anilist_search": "Haruhi Suzumiya",
+   "anilist_id": null,
+   "description": "A high-school student who unknowingly reshapes reality to match her moods.",
+   "personality": "",
+   "story": "",
+   "abilities": [
+    "Unconscious reality warping",
+    "Closed space creation"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "canon",
+     "label": "Canon (unconscious powers)",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 92,
+       "sigma": 7
+      },
+      "speed": {
+       "mu": 50,
+       "sigma": 7
+      },
+      "durability": {
+       "mu": 50,
+       "sigma": 7
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 98,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 92,
+       "sigma": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "light-yagami",
+   "name": "Light Yagami",
+   "universe": "death-note",
+   "is_combatant": false,
+   "anilist_search": "Light Yagami",
+   "anilist_id": null,
+   "description": "A genius student who found a god's power and convinced himself he was using it for justice.",
+   "personality": "Brilliant, narcissistic, and convinced of his own righteousness.",
+   "story": "When the top-scoring student in Japan found a supernatural notebook that could kill anyone whose name he wrote in it, Light Yagami spent approximately thirty seconds deciding to use it to rid the world of criminals and become its god. His intellectual war with the detective known only as L is one of the most compelling cat-and-mouse stories ever told, with both sides operating at a level most people can barely follow. The tragedy of Light is that his instinct was not entirely wrong — the world was unjust — but his solution required him to become exactly the kind of monster he claimed to oppose.",
+   "abilities": [
+    "Death Note",
+    "Tactical Genius",
+    "Master Manipulation",
+    "Kira's Judgment"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "kira",
+     "label": "As Kira",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 3,
+       "sigma": 3
+      },
+      "speed": {
+       "mu": 3,
+       "sigma": 3
+      },
+      "durability": {
+       "mu": 3,
+       "sigma": 3
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 3,
+       "sigma": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "spike-spiegel",
+   "name": "Spike Spiegel",
+   "universe": "cowboy-bebop",
+   "is_combatant": false,
+   "anilist_search": "Spike Spiegel",
+   "anilist_id": null,
+   "description": "A jazz-scored drifter bouncing across the solar system — Spike Spiegel is anime's most enduringly cool character.",
+   "personality": "Laid-back, reckless, and haunted by a past he can't leave behind.",
+   "story": "Spike Spiegel drifts through the solar system on a salvaged ship called the Bebop, picking up bounties and trying not to think about the woman and the syndicate he left behind. He fights with Jeet Kune Do — fluid, adaptive, unhurried — and moves through gunfights the same way: like someone who genuinely does not mind losing. Cowboy Bebop wrapped the question of whether any of us can outrun our pasts inside jazz, film noir, and some of the most elegantly choreographed action in animation, and made Spike its most eloquent non-answer. 'I'm not going there to die,' he says at the end. 'I'm going to find out if I'm really alive.'",
+   "abilities": [
+    "Jeet Kune Do",
+    "Expert Marksmanship",
+    "Tactical Improvisation",
+    "Hyperspace Jump"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "canon",
+     "label": "Canon",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 6,
+       "sigma": 2
+      },
+      "speed": {
+       "mu": 8,
+       "sigma": 2
+      },
+      "durability": {
+       "mu": 6,
+       "sigma": 2
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 88,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 6,
+       "sigma": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "natsume-takashi",
+   "name": "Natsume Takashi",
+   "universe": "natsumes-book-of-friends",
+   "is_combatant": false,
+   "anilist_search": "Takashi Natsume",
+   "anilist_id": null,
+   "description": "A lonely boy who inherited his grandmother's supernatural legacy — and her capacity for compassion.",
+   "personality": "Gentle, lonely, and gradually opening up to connection.",
+   "story": "Born with the ability to see spirits in a world that couldn't understand him, Takashi Natsume spent his childhood passed between relatives who feared what they couldn't explain, until he discovered his grandmother Reiko had bound hundreds of spirits' names into a book she won from them in contests of strength. Rather than keep their names as power, Natsume spends his days returning them — each one a small act of grace that slowly builds the connection he was denied growing up. His story is not about battles or power; it is about a deeply isolated person quietly learning that the world has room for him in it.",
+   "abilities": [
+    "Spirit Sight",
+    "Spirit Binding",
+    "Book of Friends",
+    "Reiko's Strength"
+   ],
+   "tags": [
+    "hidden-gem"
+   ],
+   "versions": [
+    {
+     "key": "canon",
+     "label": "Canon",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 4,
+       "sigma": 2
+      },
+      "speed": {
+       "mu": 4,
+       "sigma": 2
+      },
+      "durability": {
+       "mu": 4,
+       "sigma": 2
+      },
+      "intelligence": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 4,
+       "sigma": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "ginko",
+   "name": "Ginko",
+   "universe": "mushishi",
+   "is_combatant": false,
+   "anilist_search": "Ginko",
+   "anilist_id": null,
+   "description": "A wandering healer who studies the most primal forms of life — Mushishi is anime's greatest contemplative work.",
+   "personality": "Calm, wandering, and deeply empathetic.",
+   "story": "Ginko travels alone through a foggy, timeless Japan — never settling, always moving — because his unusual immunity to mushi (primitive life forms at the boundary between life and death) means that if he stays too long, they gather around him and cause harm. He carries no weapon; his tools are knowledge, observation, and a deep refusal to judge either the mushi or the humans they affect. Each case he encounters is a quiet puzzle about coexistence, loss, and what it means to live alongside things you cannot fully understand.",
+   "abilities": [
+    "Mushi Knowledge",
+    "Spiritual Immunity",
+    "Herbal Remedies",
+    "Mushi Manipulation"
+   ],
+   "tags": [
+    "hidden-gem"
+   ],
+   "versions": [
+    {
+     "key": "canon",
+     "label": "Canon",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 3,
+       "sigma": 2
+      },
+      "speed": {
+       "mu": 3,
+       "sigma": 2
+      },
+      "durability": {
+       "mu": 3,
+       "sigma": 2
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 3,
+       "sigma": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "holo",
+   "name": "Holo",
+   "universe": "spice-and-wolf",
+   "is_combatant": false,
+   "anilist_search": "Holo",
+   "anilist_id": null,
+   "description": "A wolf goddess who hid in a wheat harvest for centuries — sharp-tongued and lonely in equal measure.",
+   "personality": "Witty, proud, and secretly lonely.",
+   "story": "For hundreds of years, Holo the Wisewolf maintained the wheat harvests of Pasloe village as their deity — until the village stopped believing in her and began crediting their own skill instead. She stowed away in the cart of Lawrence, a travelling merchant, and offered her wisdom and knowledge of human nature in exchange for a journey to her distant homeland of Yoitsu. The two of them spend the series arguing, trading verbal barbs, and slowly falling for each other in the most understated way possible — wrapped inside a surprisingly sharp examination of medieval economics.",
+   "abilities": [
+    "Wolf God Transformation",
+    "Harvest Control",
+    "Ancient Wisdom",
+    "Wheat Manipulation"
+   ],
+   "tags": [
+    "hidden-gem"
+   ],
+   "versions": [
+    {
+     "key": "canon",
+     "label": "Canon",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 12,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 14,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 12,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 12,
+       "sigma": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "rei-kiriyama",
+   "name": "Rei Kiriyama",
+   "universe": "march-comes-in-like-a-lion",
+   "is_combatant": false,
+   "anilist_search": "Rei Kiriyama",
+   "anilist_id": null,
+   "description": "A teenage professional shogi player paralyzed by loneliness — one of anime's most honest portraits of depression.",
+   "personality": "Withdrawn, self-critical, and slowly healing.",
+   "story": "At seventeen, Rei Kiriyama is already a professional shogi player — a distinction that should be a triumph but instead isolates him from every peer in his age group. Adopted by a shogi master after his family died in an accident, he grew up as a replacement for the man's own ambition, surrounded by resentment he internalized as proof he deserved nothing. The series offers one of the most honest, non-dramatic portrayals of depression in any medium: no sudden cure, just a young man slowly finding that the world contains people willing to sit with him in his darkness.",
+   "abilities": [
+    "Professional Shogi",
+    "Analytical Mind",
+    "Pattern Recognition",
+    "Endgame Mastery"
+   ],
+   "tags": [
+    "hidden-gem"
+   ],
+   "versions": [
+    {
+     "key": "canon",
+     "label": "Canon",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 1,
+       "sigma": 1
+      },
+      "speed": {
+       "mu": 1,
+       "sigma": 1
+      },
+      "durability": {
+       "mu": 1,
+       "sigma": 1
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 1,
+       "sigma": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "gold_matchups": [
+  {
+   "winner": "meruem",
+   "loser": "zenitsu-agatsuma"
+  },
+  {
+   "winner": "goku",
+   "loser": "levi-ackerman"
+  },
+  {
+   "winner": "sosuke-aizen",
+   "loser": "hisoka-morow"
+  },
+  {
+   "winner": "featherine-augustus-aurora",
+   "loser": "tanjiro-kamado"
+  },
+  {
+   "winner": "rimuru-tempest",
+   "loser": "mikasa-ackerman"
+  },
+  {
+   "winner": "sung-jin-woo",
+   "loser": "edward-elric"
+  },
+  {
+   "winner": "anos-voldigoad",
+   "loser": "killua-zoldyck"
+  },
+  {
+   "winner": "ichigo-kurosaki",
+   "loser": "kyojuro-rengoku"
+  }
+ ]
+}
