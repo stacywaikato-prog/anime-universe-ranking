@@ -270,9 +270,6 @@ returns jsonb language sql stable security definer set search_path = public as $
     'comments', coalesce((select jsonb_agg(to_jsonb(c)) from comments c where c.user_id = auth.uid()), '[]'));
 $$;
 
-create or replace view public.public_profiles with (security_barrier) as
-  select user_id, handle from public.profiles;
-
 -- ───────────────────────── Row level security ─────────────────────────
 alter table public.universes            enable row level security;
 alter table public.characters           enable row level security;
@@ -351,7 +348,10 @@ create policy mod_actions on public.moderation_actions for select using (public.
 create policy mod_alerts on public.brigade_alerts for select using (public.is_moderator());
 
 -- ───────────────────────── Grants ─────────────────────────
--- (Supabase grants table privileges by default; these make the intent explicit and work on plain Postgres.)
+-- Supabase grants anon/authenticated full table privileges by default. Strip them back to reads,
+-- then grant only the writes the policies above are meant to allow.
+revoke insert, update, delete, truncate on all tables in schema public from anon, authenticated;
+alter default privileges in schema public revoke insert, update, delete, truncate on tables from anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select on all tables in schema public to anon, authenticated;
 grant insert on public.feats, public.comments, public.reports to authenticated;
@@ -360,7 +360,8 @@ grant update (status) on public.comments, public.reports to authenticated;
 grant delete on public.rankings, public.comments to authenticated;
 revoke select on public.gold_matchups from anon, authenticated;
 
-revoke execute on all functions in schema public from public;
+revoke execute on all functions in schema public from public, anon, authenticated;
+alter default privileges in schema public revoke execute on functions from public, anon, authenticated;
 grant execute on function public.cast_vote(bigint,bigint,bigint,public.dimension,int,text,boolean) to authenticated;
 grant execute on function public.next_matchup(public.dimension)        to anon, authenticated;
 grant execute on function public.pair_stats(bigint,bigint,public.dimension) to anon, authenticated;
@@ -371,6 +372,24 @@ grant execute on function public.review_feat(bigint,boolean,numeric,text) to aut
 grant execute on function public.resolve_brigade_alert(bigint,boolean)  to authenticated;
 grant execute on function public.export_my_data()                       to authenticated;
 grant execute on function public.is_moderator()                         to anon, authenticated;
+
+-- Partitions do not inherit the parent's row level security, so each one is locked down:
+-- clients only ever reach votes through votes_pairwise (RLS: own rows) and the RPCs.
+create or replace function public.create_vote_partition(month date)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  start_d date := date_trunc('month', month);
+  end_d   date := (date_trunc('month', month) + interval '1 month')::date;
+  name    text := format('votes_pairwise_%s', to_char(start_d, 'YYYY_MM'));
+begin
+  execute format('create table if not exists public.%I partition of public.votes_pairwise for values from (%L) to (%L)',
+                 name, start_d, end_d);
+  execute format('alter table public.%I enable row level security', name);
+  execute format('revoke all on public.%I from anon, authenticated', name);
+end $$;
+revoke all on function public.create_vote_partition(date) from public, anon, authenticated;
+alter table public.votes_pairwise_default enable row level security;
+revoke all on public.votes_pairwise_default from anon, authenticated;
 
 -- Monthly vote partitions: this month and next now; the rating worker keeps one month ahead.
 select public.create_vote_partition(now()::date);

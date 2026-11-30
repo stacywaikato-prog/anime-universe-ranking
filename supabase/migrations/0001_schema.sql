@@ -1,8 +1,9 @@
 -- Anime Power Index: core schema
 -- Runs on Supabase Postgres (auth schema, auth.uid(), roles anon/authenticated/service_role).
 
-create extension if not exists pg_trgm;
-create extension if not exists pgcrypto;
+create schema if not exists extensions;
+create extension if not exists pg_trgm with schema extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 -- ───────────────────────── Canon ─────────────────────────
 create table public.universes (
@@ -31,7 +32,7 @@ create table public.characters (
   created_at     timestamptz not null default now()
 );
 create index characters_universe_idx on public.characters(universe_id);
-create index characters_name_trgm on public.characters using gin (name gin_trgm_ops);
+create index characters_name_trgm on public.characters using gin (name extensions.gin_trgm_ops);
 
 create table public.character_versions (
   id           bigint generated always as identity primary key,
@@ -220,7 +221,7 @@ create table public.rankings (
   title      text not null check (char_length(title) between 1 and 80),
   kind       public.ranking_kind not null default 'ordered',
   visibility public.visibility not null default 'private',
-  share_slug text not null unique default encode(gen_random_bytes(8), 'hex'),
+  share_slug text not null unique default encode(extensions.gen_random_bytes(8), 'hex'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

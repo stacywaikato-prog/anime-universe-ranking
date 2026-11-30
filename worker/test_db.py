@@ -122,6 +122,34 @@ def test_users_cannot_raise_their_own_trust_or_role(conn):
         s.execute("update profiles set handle = 'test_user' where user_id = %s", (u,))
 
 
+def test_vote_partitions_are_not_readable_directly(conn):
+    u = new_user(conn)
+    vote(conn, u, vid(conn, 'goku'), vid(conn, 'vegeta'), None)
+    parts = [r[0] for r in conn.execute(
+        "select inhrelid::regclass::text from pg_inherits where inhparent = 'votes_pairwise'::regclass").fetchall()]
+    assert len(parts) >= 3
+    for part in parts:
+        for who in (None, new_user(conn)):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                with As(conn, who) as s:
+                    s.execute(f'select * from {part}')
+
+
+def test_clients_cannot_write_tables_directly(conn):
+    u = new_user(conn)
+    a, b = vid(conn, 'goku'), vid(conn, 'vegeta')
+    for sql, args in [
+        ("insert into votes_pairwise (user_id, a_version, b_version, result) values (%s, %s, %s, 'a')", (u, a, b)),
+        ("update leaderboard_entries set overall = 100", None),
+        ("insert into gold_matchups values (%s, %s)", (b, a)),
+        ("update profiles set role = 'admin' where user_id = %s", (u,)),
+        ("insert into rankings (user_id, title) values (%s, 'x')", (u,)),
+    ]:
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            with As(conn, u) as s:
+                s.execute(sql, args)
+
+
 def test_rankings_visibility(conn):
     owner, other = new_user(conn), new_user(conn)
     items = json.dumps([{'version_id': vid(conn, 'rimuru-tempest'), 'position': 0},
