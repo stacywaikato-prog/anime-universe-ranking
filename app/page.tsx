@@ -24,7 +24,7 @@ export default async function Home() {
       <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="max-w-xl">
           <h1 className="text-5xl sm:text-6xl">Who would actually win?</h1>
-          <p className="mt-5 font-serif text-lg leading-relaxed text-muted">
+          <p className="mt-5 text-lg leading-relaxed text-muted">
             {ranked.length} anime characters, ranked by what they did in canon and by fans voting on head-to-head fights.
             Every score shows its range, so you can see which fights are settled and which are still argued over.
           </p>
@@ -40,7 +40,7 @@ export default async function Home() {
         <section className="min-w-0">
           <SectionTitle title="Top 10" sub="Strongest canon version of each character"
             action={<Link className="link text-sm" href="/leaderboard">Full leaderboard</Link>} />
-          <ol className="divide-y divide-rule border-[3px] border-ink">
+          <ol className="card divide-y divide-rule">
             {top.map(({ c, v }) => (
               <li key={c.id}>
                 <Link href={`/c/${c.slug}`}
@@ -51,7 +51,7 @@ export default async function Home() {
                   <Avatar name={c.name} src={c.image_url} size={44} eager />
                   <span className="min-w-0 flex-1 py-3">
                     <span className="block truncate font-bold group-hover:underline decoration-2">{c.name}</span>
-                    <span className="block truncate font-serif text-sm text-muted">{c.universe.name}, {v.label}</span>
+                    <span className="block truncate text-sm text-muted">{c.universe.name}, {v.label}</span>
                   </span>
                   <span className="hidden sm:block"><TierBadge tier={v.entry.tier} /></span>
                   <span className="hidden w-48 md:block"><ScoreRange compact mu={v.entry.overall} low={v.entry.overall_low} high={v.entry.overall_high} /></span>
@@ -67,7 +67,7 @@ export default async function Home() {
           {movers.length > 0 && (
             <section>
               <h2 className="mb-3 text-2xl">Biggest movers this week</h2>
-              <ul className="divide-y divide-rule border-[3px] border-ink text-sm">
+              <ul className="card divide-y divide-rule text-sm">
                 {movers.map(({ c, v }) => (
                   <li key={c.id} className="flex justify-between px-4 py-2">
                     <Link className="font-bold hover:text-accent" href={`/c/${c.slug}`}>{c.name}</Link>
@@ -79,7 +79,7 @@ export default async function Home() {
           )}
           <section>
             <h2 className="mb-3 text-2xl">Most disputed</h2>
-            <ul className="divide-y divide-rule border-[3px] border-ink text-sm">
+            <ul className="card divide-y divide-rule text-sm">
               {disputed.map(({ c, v }) => (
                 <li key={c.id} className="flex items-center justify-between gap-2 px-4 py-2">
                   <Link className="font-bold hover:text-accent" href={`/c/${c.slug}`}>{c.name}</Link>

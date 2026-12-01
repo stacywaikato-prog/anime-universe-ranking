@@ -73,7 +73,7 @@ export default async function CharacterPage({ params, searchParams }: { params: 
             <DisputeBadge level={e.dispute} />
             {c.tags.includes('hidden-gem') && <span className="chip">Hidden gem</span>}
           </div>
-          <p className="max-w-2xl font-serif text-lg leading-relaxed text-muted">{c.description}</p>
+          <p className="max-w-2xl text-lg leading-relaxed text-muted">{c.description}</p>
           {c.versions.length > 1 && (
             <nav aria-label="Versions" className="flex flex-wrap gap-2">
               {c.versions.map((x) => (
@@ -122,7 +122,7 @@ export default async function CharacterPage({ params, searchParams }: { params: 
         </div>
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-line text-left text-xs font-bold text-faint">
+            <thead className="bg-ink text-bg font-display text-base tracking-wide">
               <tr><th scope="col" className="px-4 py-3">Dimension</th><th scope="col" className="px-2 py-3">Score (80% range)</th>
                 <th scope="col" className="px-2 py-3">Evidence</th><th scope="col" className="px-4 py-3">Community</th></tr>
             </thead>
@@ -148,14 +148,14 @@ export default async function CharacterPage({ params, searchParams }: { params: 
 
       {c.abilities.length > 0 && (
         <section>
-          <h2 className="mb-3 text-xl font-semibold">Abilities</h2>
+          <h2 className="mb-3 text-xl">Abilities</h2>
           <ul className="flex flex-wrap gap-2">{c.abilities.map((a) => <li key={a} className="chip">{a}</li>)}</ul>
         </section>
       )}
 
       {c.is_combatant && (
         <section>
-          <h2 className="mb-1 text-xl font-semibold">Closest matchups</h2>
+          <h2 className="mb-1 text-xl">Closest matchups</h2>
           <p className="mb-3 text-sm text-muted">Predicted from current scores. Disagree? Vote on the comparison page.</p>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {others.map(({ o, ov }) => {
@@ -178,12 +178,12 @@ export default async function CharacterPage({ params, searchParams }: { params: 
       )}
 
       <section>
-        <h2 className="mb-3 text-xl font-semibold">Score history</h2>
+        <h2 className="mb-3 text-xl">Score history</h2>
         {IS_LIVE ? <Sparkline points={history} /> : <p className="text-sm text-faint">History is recorded after each nightly refit on the live site.</p>}
       </section>
 
       <section>
-        <h2 className="mb-1 text-xl font-semibold">Evidence</h2>
+        <h2 className="mb-1 text-xl">Evidence</h2>
         <p className="mb-3 text-sm text-muted">
           Sourced feats approved by moderators set the evidence score. Until a character has approved feats,
           the evidence score is a seed estimate.

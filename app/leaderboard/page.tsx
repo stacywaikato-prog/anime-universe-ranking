@@ -30,7 +30,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight">Leaderboard</h1>
+        <h1 className="text-5xl sm:text-6xl">Leaderboard</h1>
         <p className="mt-2 text-muted">Sorted by {DIMENSION_LABELS[dim]}. The bar shows the score and its likely range (80%).</p>
       </header>
 
@@ -65,7 +65,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
       <div className="card hidden overflow-x-auto md:block">
         <table className="w-full text-sm">
           <caption className="sr-only">Characters ranked by {DIMENSION_LABELS[dim]}</caption>
-          <thead className="border-b border-line text-left text-xs font-bold text-faint">
+          <thead className="bg-ink text-bg font-display text-base tracking-wide">
             <tr>
               <th scope="col" className="px-4 py-3 text-right">#</th>
               <th scope="col" className="px-2 py-3">Character</th>
@@ -79,7 +79,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
           <tbody className="divide-y divide-rule">
             {rows.map(({ c, v, s }, i) => (
               <tr key={v.id} className="hover:bg-raised">
-                <td className="px-4 py-2 text-right font-semibold tabular text-muted">{i + 1}</td>
+                <td className={`font-display px-4 py-2 text-right text-2xl tabular ${i < 3 ? "text-accent" : "text-ink"}`}>{i + 1}</td>
                 <td className="px-2 py-2">
                   <Link href={`/c/${c.slug}${v.is_default ? '' : `?v=${v.key}`}`} className="flex items-center gap-3">
                     <Avatar name={c.name} src={c.image_url} size={28} />

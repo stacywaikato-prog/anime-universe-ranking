@@ -13,19 +13,19 @@ export default async function Rankings() {
     <div className="space-y-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Rankings</h1>
+          <h1 className="text-5xl sm:text-6xl">Rankings</h1>
           <p className="mt-2 max-w-2xl text-muted">Drag characters into your own order, or drop them into tiers. Every saved ranking also counts
             (lightly) toward the global index.</p>
         </div>
         <Link href="/rankings/edit" className="btn-primary">New ranking</Link>
       </header>
       <section>
-        <h2 className="mb-3 text-xl font-semibold">Yours</h2>
+        <h2 className="mb-3 text-xl">Yours</h2>
         <MyRankings />
       </section>
       {roster.live && (
         <section>
-          <h2 className="mb-3 text-xl font-semibold">Recent public rankings</h2>
+          <h2 className="mb-3 text-xl">Recent public rankings</h2>
           {pub.length ? (
             <ul className="grid gap-3 sm:grid-cols-2">
               {pub.map((r) => (

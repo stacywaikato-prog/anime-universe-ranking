@@ -29,10 +29,10 @@ export default async function Moderate() {
 
   return (
     <div className="space-y-10">
-      <h1 className="text-3xl font-bold tracking-tight">Moderation</h1>
+      <h1 className="text-5xl sm:text-6xl">Moderation</h1>
 
       <section>
-        <h2 className="mb-1 text-xl font-semibold">Evidence queue ({feats?.length ?? 0})</h2>
+        <h2 className="mb-1 text-xl">Evidence queue ({feats?.length ?? 0})</h2>
         <p className="mb-3 text-sm text-muted">Check the chapter or episode. Approve with the Power Index value the feat supports, or reject with a reason.</p>
         <ul className="space-y-3">
           {(feats ?? []).map((f) => (
@@ -48,7 +48,7 @@ export default async function Moderate() {
       </section>
 
       <section>
-        <h2 className="mb-1 text-xl font-semibold">Vote spikes ({alerts?.length ?? 0})</h2>
+        <h2 className="mb-1 text-xl">Vote spikes ({alerts?.length ?? 0})</h2>
         <p className="mb-3 text-sm text-muted">Votes from new accounts and shared links that day are held back. Confirm to keep them out, or clear to count them.</p>
         <ul className="space-y-2">
           {(alerts ?? []).map((a) => (
@@ -61,14 +61,14 @@ export default async function Moderate() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-semibold">Reports ({reports?.length ?? 0})</h2>
+        <h2 className="mb-3 text-xl">Reports ({reports?.length ?? 0})</h2>
         <ul className="space-y-2 text-sm">
           {(reports ?? []).map((r) => <li key={r.id} className="card p-3">{r.target_type} {r.target_id}: {r.reason}</li>)}
         </ul>
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-semibold">Recent actions</h2>
+        <h2 className="mb-3 text-xl">Recent actions</h2>
         <ul className="card divide-y divide-rule text-sm">
           {(actions ?? []).map((a, i) => (
             <li key={i} className="px-4 py-2 text-muted">{a.created_at.slice(0, 16)} · {a.action} · {a.target_type} {a.target_id}{a.reason ? ` · ${a.reason}` : ''}</li>

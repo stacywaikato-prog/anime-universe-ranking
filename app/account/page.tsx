@@ -13,7 +13,7 @@ export default async function Account() {
   if (!viewer) redirect('/signin?next=/account');
   return (
     <div className="mx-auto max-w-xl space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight">Account</h1>
+      <h1 className="text-5xl sm:text-6xl">Account</h1>
       <p className="text-sm text-muted">Signed in as {viewer.email}. Vote weight (trust): {Math.round(viewer.trust * 100)}%.
         It grows as your account ages and you vote across days and series. <Link className="link" href="/about">Why?</Link></p>
       <AccountForm userId={viewer.id} handle={viewer.handle} />

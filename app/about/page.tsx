@@ -14,7 +14,7 @@ export default async function About() {
   return (
     <article className="mx-auto max-w-3xl space-y-8 leading-relaxed text-muted">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight text-ink">How scores work</h1>
+        <h1 className="text-5xl sm:text-6xl">How scores work</h1>
         <p className="mt-3">Canon evidence sets the starting point. Weighted community votes move it. Every score is shown with
           the range it most likely falls in, so a settled ranking and a guess never look the same.</p>
         <p className="mt-2 text-sm">Scores last updated {roster.updatedAt ? roster.updatedAt.slice(0, 16).replace('T', ' ') + ' UTC' : 'never'}.
@@ -22,7 +22,7 @@ export default async function About() {
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-ink">1. What is ranked</h2>
+        <h2 className="text-xl text-ink">1. What is ranked</h2>
         <p>Character <em>versions</em>, not characters. Goku in the Buu saga and Goku in the latest Super manga are different
           fighters, so each gets its own scores. Leaderboards show each character&apos;s strongest canon version by default.</p>
         <p>The standard matchup is: strongest canon versions, bloodlusted, no preparation, random location, win by any means.</p>
@@ -30,7 +30,7 @@ export default async function About() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-ink">2. Nine dimensions, scored separately</h2>
+        <h2 className="text-xl text-ink">2. Nine dimensions, scored separately</h2>
         <ul className="space-y-1">
           {DIMENSIONS.map((d) => (
             <li key={d}><strong className="text-ink">{DIMENSION_LABELS[d]}</strong> — {DIMENSION_HELP[d]}
@@ -42,14 +42,14 @@ export default async function About() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-ink">3. The Power Index scale</h2>
+        <h2 className="text-xl text-ink">3. The Power Index scale</h2>
         <p>Power differs by many orders of magnitude between a street fighter and a planet-buster, so the scale is logarithmic:
           about 10 points per class. A one-class gap means the stronger side should win about 88% of the time.</p>
         <p className="text-sm">{CLASSES.map(([lo, n]) => `${n} ${lo}+`).join(' · ')}</p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-ink">4. The model</h2>
+        <h2 className="text-xl text-ink">4. The model</h2>
         <p>A Bayesian Bradley-Terry model, refitted nightly. Each version has a strength. The evidence score is the prior;
           every vote is evidence about the gap between two strengths. With few votes the evidence dominates; with many good
           votes the community does. A version with a tight, well-sourced evidence score is hard to drag around.</p>
@@ -64,7 +64,7 @@ export default async function About() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-ink">5. What each number means</h2>
+        <h2 className="text-xl text-ink">5. What each number means</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li><strong className="text-ink">Overall</strong>: the model&apos;s best estimate, with an 80% range.</li>
           <li><strong className="text-ink">Power rating</strong>: evidence only. <strong className="text-ink">Community rating</strong>: votes only (shown after 10 votes).</li>
@@ -76,7 +76,7 @@ export default async function About() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-ink">6. Keeping votes honest</h2>
+        <h2 className="text-xl text-ink">6. Keeping votes honest</h2>
         <p>Each vote is weighted by the voter&apos;s <strong className="text-ink">trust</strong> (account age, activity spread across days
           and series), <strong className="text-ink">reputation</strong> (accuracy on settled &quot;gold&quot; matchups mixed into the queue) and the
           vote&apos;s own <strong className="text-ink">confidence</strong> (sub-second clicks and repeat hammering count for little).
@@ -85,7 +85,7 @@ export default async function About() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-ink">7. Where the evidence comes from</h2>
+        <h2 className="text-xl text-ink">7. Where the evidence comes from</h2>
         <p>Members submit feats with a chapter, volume or episode reference. Moderators check the source and set the Power Index
           value it supports. Until a character has approved feats, the evidence score is a seed estimate from the editors, and the
           lore rating reflects that.</p>

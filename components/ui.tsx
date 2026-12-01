@@ -71,7 +71,7 @@ export function SectionTitle({ title, sub, action }: { title: string; sub?: stri
     <div className="mb-4 flex items-end justify-between gap-4">
       <div>
         <h2 className="text-3xl">{title}</h2>
-        {sub && <p className="mt-1 font-serif text-muted">{sub}</p>}
+        {sub && <p className="mt-1 text-muted">{sub}</p>}
       </div>
       {action}
     </div>

@@ -23,13 +23,13 @@ export default async function Icons() {
   return (
     <div className="space-y-10">
       <section>
-        <h1 className="text-3xl font-bold tracking-tight">Icons</h1>
+        <h1 className="text-5xl sm:text-6xl">Icons</h1>
         <p className="mb-4 mt-2 max-w-3xl text-muted">Great characters who are not fighters. Ranking a shogi player against Goku tells you nothing, so they sit here instead of the leaderboard.</p>
         {list(icons)}
       </section>
       {gems.length > 0 && (
         <section>
-          <h2 className="text-xl font-semibold">Hidden gems</h2>
+          <h2 className="text-xl">Hidden gems</h2>
           <p className="mb-4 mt-1 text-muted">Editor&apos;s picks from less-watched series. This is a recommendation list, not a power tier.</p>
           {list(gems)}
         </section>

@@ -11,8 +11,8 @@ export default async function VotePage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <header>
-        <h1 className="text-4xl sm:text-5xl">Vote</h1>
-        <p className="mt-2 font-serif text-muted">
+        <h1 className="text-5xl sm:text-6xl">Vote</h1>
+        <p className="mt-2 text-muted">
           You get the fights the ranking is least sure about. Don&apos;t know one of them? Skip it: a guess adds noise.
         </p>
       </header>

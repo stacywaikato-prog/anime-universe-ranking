@@ -183,7 +183,7 @@ export function RankingEditor({ pool, id }: { pool: VersionRef[]; id: string | n
             if (t === null && !inTier.length) return null;
             return (
               <section key={t ?? 'none'} className="card flex flex-col gap-2 p-3 sm:flex-row">
-                <h3 className="w-16 shrink-0 text-lg font-bold">{t ?? 'Unplaced'}</h3>
+                <h3 className="w-16 shrink-0 text-2xl">{t ?? 'Unplaced'}</h3>
                 <ul className="flex flex-1 flex-wrap gap-2">
                   {inTier.map((i) => (
                     <li key={i.ref.id} className="flex items-center gap-2 border border-line bg-raised px-2 py-1">

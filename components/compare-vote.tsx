@@ -19,7 +19,7 @@ export function CompareVote({ a, b }: { a: { id: number; name: string }; b: { id
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn-primary flex-1" onClick={() => vote(a.id)}>{a.name} wins</button>
         <button type="button" className="btn-ghost flex-1" onClick={() => vote(null)}>Too close</button>
-        <button type="button" className="btn-primary flex-1" onClick={() => vote(b.id)}>{b.name} wins</button>
+        <button type="button" className="btn flex-1 bg-ink text-bg shadow-[3px_3px_0_var(--color-accent)] hover:shadow-[1px_1px_0_var(--color-accent)] hover:translate-x-[2px] hover:translate-y-[2px]" onClick={() => vote(b.id)}>{b.name} wins</button>
       </div>
       {msg && <p className="text-sm text-muted" role="status">{msg}</p>}
     </div>

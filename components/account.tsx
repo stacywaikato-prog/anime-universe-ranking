@@ -31,7 +31,7 @@ export function AccountForm({ userId, handle }: { userId: string; handle: string
         {msg && <p className="text-sm text-muted" role="status">{msg}</p>}
       </form>
       <section className="card space-y-3 p-4">
-        <h2 className="font-semibold">Your data</h2>
+        <h2 className="text-2xl">Your data</h2>
         <a className="btn-ghost" href="/api/account/export">Download everything we hold (JSON)</a>
         <button type="button" className="btn-ghost text-bad" onClick={async () => {
           if (!confirm('Delete your account, votes and rankings permanently? This cannot be undone.')) return;

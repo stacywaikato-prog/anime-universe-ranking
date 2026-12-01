@@ -49,7 +49,7 @@ export default async function Compare({ searchParams }: { searchParams: SP }) {
   if (!a || !b || !av || !bv || a.id === b.id) {
     return (
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold tracking-tight">Compare</h1>
+        <h1 className="text-5xl sm:text-6xl">Compare</h1>
         <p className="text-muted">Pick two characters to see every dimension side by side, the predicted odds and how the community voted.</p>
         {picker}
       </div>
@@ -74,8 +74,8 @@ export default async function Compare({ searchParams }: { searchParams: SP }) {
 
   const head = (c: typeof a, v: typeof av, param: 'av' | 'bv') => (
     <div className="flex flex-col items-center gap-2 text-center">
-      <Avatar name={c.name} src={c.image_url} size={96} />
-      <Link href={`/c/${c.slug}`} className="text-lg font-semibold hover:text-accent">{c.name}</Link>
+      <Avatar name={c.name} src={c.image_url} size={120} eager />
+      <Link href={`/c/${c.slug}`} className="font-display text-3xl tracking-wide hover:text-accent">{c.name}</Link>
       <span className="text-xs text-muted">{c.universe.name}</span>
       <TierBadge tier={v.entry.tier} />
       {versionLinks(c, v, param)}
@@ -84,7 +84,7 @@ export default async function Compare({ searchParams }: { searchParams: SP }) {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold tracking-tight">{a.name} vs {b.name}</h1>
+      <h1 className="text-5xl sm:text-6xl">{a.name} vs {b.name}</h1>
       <section className="card p-6">
         <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-4">
           {head(a, av, 'av')}
@@ -107,7 +107,7 @@ export default async function Compare({ searchParams }: { searchParams: SP }) {
         </div>
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-line text-xs font-bold text-faint">
+            <thead className="bg-ink text-bg font-display text-base tracking-wide">
               <tr><th scope="col" className="px-4 py-3 text-left">Dimension</th><th scope="col" className="px-2 py-3 text-right">{a.name}</th>
                 <th scope="col" className="px-4 py-3 text-right">{b.name}</th></tr>
             </thead>
@@ -135,7 +135,7 @@ export default async function Compare({ searchParams }: { searchParams: SP }) {
       </section>
 
       <section className="card p-6">
-        <h2 className="text-xl font-semibold">Community vote</h2>
+        <h2 className="text-xl">Community vote</h2>
         {stats && total > 0 ? (
           <p className="mt-2 text-muted">{total} weighted votes so far: {a.name} {Math.round(100 * stats.a_wins / total)}%,
             {' '}{b.name} {Math.round(100 * stats.b_wins / total)}%, too close {Math.round(100 * stats.ties / total)}%.</p>

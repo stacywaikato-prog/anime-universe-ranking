@@ -5,8 +5,7 @@ import { AccountMenu, NavToggle } from '@/components/nav';
 import '@fontsource/noto-sans-jp/latin-400.css';
 import '@fontsource/noto-sans-jp/latin-700.css';
 import '@fontsource/noto-sans-jp/latin-900.css';
-import '@fontsource/noto-serif-jp/latin-400.css';
-import '@fontsource/noto-serif-jp/latin-700.css';
+import '@fontsource/bangers/latin-400.css';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -37,8 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-bg">
           <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3" aria-label="Main">
             <Link href="/" className="flex items-center gap-2.5">
-              <span aria-hidden lang="ja" className="grid h-9 w-9 place-items-center bg-accent font-serif text-xl font-bold text-accent-ink">力</span>
-              <span className="font-display text-lg leading-none">Anime Power Index</span>
+              <span aria-hidden lang="ja" className="grid h-9 w-9 place-items-center border-2 border-ink bg-accent text-xl font-black text-accent-ink">力</span>
+              <span className="font-display text-2xl leading-none">Anime Power Index</span>
             </Link>
             <NavToggle items={NAV.map(([href, label]) => ({ href, label }))} />
             <div className="ml-auto hidden md:block">

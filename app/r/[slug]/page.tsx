@@ -25,7 +25,7 @@ export default async function SharedRanking({ params }: { params: Params }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight">{r.title}</h1>
+        <h1 className="text-5xl sm:text-6xl">{r.title}</h1>
         <p className="mt-1 text-sm text-muted">{r.author ? `By ${r.author} · ` : ''}{r.kind === 'tier' ? 'Tier list' : 'Ranking'} · updated {new Date(r.updated_at).toLocaleDateString()}</p>
         {r.is_owner && <Link className="btn-ghost mt-3" href={`/rankings/edit?id=${r.id}`}>Edit</Link>}
       </header>
@@ -50,7 +50,7 @@ export default async function SharedRanking({ params }: { params: Params }) {
             const inT = items.filter((i) => i.tier === t);
             return (
               <section key={t} className="card flex gap-3 p-3">
-                <h2 className="w-10 shrink-0 text-lg font-bold">{t}</h2>
+                <h2 className="w-10 shrink-0 text-2xl">{t}</h2>
                 <ul className="flex flex-wrap gap-2">
                   {inT.map((i) => { const v = byId.get(i.version_id)!; return (
                     <li key={v.id}><Link href={`/c/${v.slug}`} className="chip hover:text-ink">{v.name}</Link></li>); })}

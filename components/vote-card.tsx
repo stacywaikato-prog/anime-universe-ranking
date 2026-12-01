@@ -98,8 +98,8 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
         <span aria-hidden className={`absolute inset-0 transition-shadow duration-150
           ${picked ? (player === 1 ? 'shadow-[inset_0_0_0_6px_var(--color-accent)]' : 'shadow-[inset_0_0_0_6px_#000]') : 'group-enabled:group-hover:shadow-[inset_0_0_0_6px_var(--color-accent)]'}`} />
         <span className={`relative m-3 max-w-[85%] border-2 border-ink px-3 py-2 sm:m-4 ${box}`}>
-          <span className={`font-display block leading-tight ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>{v.name}</span>
-          <span className="block truncate font-serif text-xs sm:text-sm">{v.universe}{!compact && `, ${v.label}`}</span>
+          <span className={`font-display block leading-none tracking-wide ${compact ? 'text-2xl' : 'text-3xl sm:text-4xl'}`}>{v.name}</span>
+          <span className="block truncate text-xs sm:text-sm">{v.universe}{!compact && `, ${v.label}`}</span>
         </span>
       </button>
     );
@@ -113,13 +113,13 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
         <h2 className={compact ? 'text-xl' : 'text-2xl sm:text-3xl'}>{QUESTION[dimension] ?? DIMENSION_LABELS[dimension]}</h2>
         {streak > 0 && <span className="text-xs text-muted">{streak} vote{streak > 1 ? 's' : ''} this session</span>}
       </div>
-      <p className="font-serif text-sm text-muted">Strongest canon versions, bloodlusted, no prep, random location.</p>
-      <div className={`relative flex overflow-hidden border-[3px] border-ink ${compact ? 'h-80' : 'h-[24rem] sm:h-[28rem]'}`}>
+      <p className="caption-box text-sm font-bold">Strongest canon versions, bloodlusted, no prep, random location.</p>
+      <div className={`relative flex overflow-hidden border-[3px] border-ink shadow-[6px_6px_0_#000] ${compact ? 'h-80' : 'h-[24rem] sm:h-[28rem]'}`}>
         {side(pair.a, 1, 'ArrowLeft')}
         {side(pair.b, 2, 'ArrowRight')}
         <span aria-hidden className="pointer-events-none absolute -bottom-10 -top-10 left-1/2 w-4 -translate-x-1/2 rotate-[7deg] border-x-[3px] border-ink bg-bg" />
-        <span aria-hidden className={`font-display pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 italic text-ink
-          [-webkit-text-stroke:3px_#fff] [paint-order:stroke_fill] ${compact ? 'text-5xl' : 'text-6xl sm:text-7xl'}`}>VS</span>
+        <span aria-hidden className={`font-display pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 text-accent
+          [-webkit-text-stroke:4px_#000] [paint-order:stroke_fill] ${compact ? 'text-6xl' : 'text-7xl sm:text-8xl'}`}>VS</span>
       </div>
       {result && (
         <div className="space-y-1.5" role="status">

@@ -23,7 +23,7 @@ export default async function Universes() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight">Universes</h1>
+        <h1 className="text-5xl sm:text-6xl">Universes</h1>
         <p className="mt-2 max-w-3xl text-muted">
           Two numbers, never merged. <strong className="text-ink">Ceiling</strong> is the strongest character&apos;s Overall score.
           {' '}<strong className="text-ink">Depth</strong> is the average of the top ten (or of everyone, for smaller casts here).
@@ -32,7 +32,7 @@ export default async function Universes() {
       </header>
       <div className="card overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-line text-left text-xs font-bold text-faint">
+          <thead className="bg-ink text-bg font-display text-base tracking-wide">
             <tr><th scope="col" className="px-4 py-3">Universe</th><th scope="col" className="px-2 py-3">Cosmology</th>
               <th scope="col" className="px-2 py-3">Strongest</th><th scope="col" className="px-2 py-3 text-right">Ceiling</th>
               <th scope="col" className="px-2 py-3 text-right">Depth</th><th scope="col" className="px-4 py-3 text-right">Listed</th></tr>
