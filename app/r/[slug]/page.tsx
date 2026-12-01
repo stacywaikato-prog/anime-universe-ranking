@@ -30,7 +30,7 @@ export default async function SharedRanking({ params }: { params: Params }) {
         {r.is_owner && <Link className="btn-ghost mt-3" href={`/rankings/edit?id=${r.id}`}>Edit</Link>}
       </header>
       {r.kind === 'ordered' ? (
-        <ol className="card divide-y divide-line">
+        <ol className="card divide-y divide-rule">
           {items.map((i, n) => {
             const v = byId.get(i.version_id)!;
             const g = global.get(v.id);

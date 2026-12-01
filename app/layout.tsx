@@ -2,6 +2,11 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { IS_LIVE, SITE_NAME, SITE_URL } from '@/lib/config';
 import { AccountMenu, NavToggle } from '@/components/nav';
+import '@fontsource/noto-sans-jp/latin-400.css';
+import '@fontsource/noto-sans-jp/latin-700.css';
+import '@fontsource/noto-sans-jp/latin-900.css';
+import '@fontsource/noto-serif-jp/latin-400.css';
+import '@fontsource/noto-serif-jp/latin-700.css';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -13,7 +18,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#0e1014', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
 
 const NAV = [
   ['/leaderboard', 'Leaderboard'],
@@ -29,11 +34,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="min-h-screen">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
-        <header className="sticky top-0 z-40 border-b border-line bg-bg/95">
+        <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-bg">
           <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3" aria-label="Main">
-            <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
-              <span aria-hidden className="grid h-7 w-7 place-items-center rounded-md bg-accent text-sm text-accent-ink">AP</span>
-              Anime Power Index
+            <Link href="/" className="flex items-center gap-2.5">
+              <span aria-hidden lang="ja" className="grid h-9 w-9 place-items-center bg-accent font-serif text-xl font-bold text-accent-ink">力</span>
+              <span className="font-display text-lg leading-none">Anime Power Index</span>
             </Link>
             <NavToggle items={NAV.map(([href, label]) => ({ href, label }))} />
             <div className="ml-auto hidden md:block">
@@ -47,10 +52,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         )}
         <main id="main" className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-        <footer className="mt-16 border-t border-line">
-          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-faint sm:flex-row sm:justify-between">
+        <footer className="mt-20 border-t-[3px] border-ink">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-faint sm:flex-row sm:justify-between">
             <p>Character data and art courtesy of <a className="link" href="https://anilist.co" rel="noopener">AniList</a>; characters belong to their rights holders.</p>
-            <p><Link className="link" href="/about">Methodology</Link> · <Link className="link" href="/icons">Icons list</Link> · <Link className="link" href="/privacy">Privacy</Link></p>
+            <p className="flex gap-4"><Link className="link" href="/about">Methodology</Link><Link className="link" href="/icons">Icons list</Link><Link className="link" href="/privacy">Privacy</Link></p>
           </div>
         </footer>
       </body>

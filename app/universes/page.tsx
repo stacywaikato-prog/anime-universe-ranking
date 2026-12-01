@@ -32,12 +32,12 @@ export default async function Universes() {
       </header>
       <div className="card overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-line text-left text-xs uppercase tracking-wide text-faint">
+          <thead className="border-b border-line text-left text-xs font-bold text-faint">
             <tr><th scope="col" className="px-4 py-3">Universe</th><th scope="col" className="px-2 py-3">Cosmology</th>
               <th scope="col" className="px-2 py-3">Strongest</th><th scope="col" className="px-2 py-3 text-right">Ceiling</th>
               <th scope="col" className="px-2 py-3 text-right">Depth</th><th scope="col" className="px-4 py-3 text-right">Listed</th></tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody className="divide-y divide-rule">
             {rows.map(({ u, n, best, ceiling, depth }) => (
               <tr key={u.id} className="hover:bg-raised">
                 <th scope="row" className="px-4 py-2 text-left font-medium"><Link className="hover:text-accent" href={`/leaderboard?u=${u.slug}`}>{u.name}</Link></th>

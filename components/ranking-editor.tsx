@@ -152,7 +152,7 @@ export function RankingEditor({ pool, id }: { pool: VersionRef[]; id: string | n
           <input className="input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or series"
             aria-controls="add-results" /></label>
         {suggestions.length > 0 && (
-          <ul id="add-results" className="card absolute inset-x-0 z-20 mt-1 max-h-72 divide-y divide-line overflow-auto">
+          <ul id="add-results" className="card absolute inset-x-0 z-20 mt-1 max-h-72 divide-y divide-rule overflow-auto">
             {suggestions.map((p) => (
               <li key={p.id}><button type="button" className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-raised"
                 onClick={() => { setItems((xs) => [...xs, { ref: p, tier: null }]); setQuery(''); }}>
@@ -186,7 +186,7 @@ export function RankingEditor({ pool, id }: { pool: VersionRef[]; id: string | n
                 <h3 className="w-16 shrink-0 text-lg font-bold">{t ?? 'Unplaced'}</h3>
                 <ul className="flex flex-1 flex-wrap gap-2">
                   {inTier.map((i) => (
-                    <li key={i.ref.id} className="flex items-center gap-2 rounded-lg border border-line bg-raised px-2 py-1">
+                    <li key={i.ref.id} className="flex items-center gap-2 border border-line bg-raised px-2 py-1">
                       <Avatar name={i.ref.name} src={i.ref.image_url} size={22} />
                       <span className="text-sm">{i.ref.name}</span>
                       <select aria-label={`Tier for ${i.ref.name}`} className="rounded border border-line bg-bg px-1 py-1 text-xs"

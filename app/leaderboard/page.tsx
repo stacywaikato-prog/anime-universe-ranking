@@ -65,7 +65,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
       <div className="card hidden overflow-x-auto md:block">
         <table className="w-full text-sm">
           <caption className="sr-only">Characters ranked by {DIMENSION_LABELS[dim]}</caption>
-          <thead className="border-b border-line text-left text-xs uppercase tracking-wide text-faint">
+          <thead className="border-b border-line text-left text-xs font-bold text-faint">
             <tr>
               <th scope="col" className="px-4 py-3 text-right">#</th>
               <th scope="col" className="px-2 py-3">Character</th>
@@ -76,7 +76,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
               <th scope="col" className="px-4 py-3">Dispute</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody className="divide-y divide-rule">
             {rows.map(({ c, v, s }, i) => (
               <tr key={v.id} className="hover:bg-raised">
                 <td className="px-4 py-2 text-right font-semibold tabular text-muted">{i + 1}</td>

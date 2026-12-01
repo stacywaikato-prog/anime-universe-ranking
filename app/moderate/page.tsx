@@ -69,7 +69,7 @@ export default async function Moderate() {
 
       <section>
         <h2 className="mb-3 text-xl font-semibold">Recent actions</h2>
-        <ul className="card divide-y divide-line text-sm">
+        <ul className="card divide-y divide-rule text-sm">
           {(actions ?? []).map((a, i) => (
             <li key={i} className="px-4 py-2 text-muted">{a.created_at.slice(0, 16)} · {a.action} · {a.target_type} {a.target_id}{a.reason ? ` · ${a.reason}` : ''}</li>
           ))}

@@ -89,12 +89,12 @@ export default async function Compare({ searchParams }: { searchParams: SP }) {
         <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-4">
           {head(a, av, 'av')}
           <div className="self-center text-center">
-            <div className="text-3xl font-bold tabular">{Math.round(p * 100)}%</div>
+            <div className="font-display text-4xl tabular">{Math.round(p * 100)}%</div>
             <div className="text-xs text-muted">chance {a.name.split(' ')[0]} wins</div>
           </div>
           {head(b, bv, 'bv')}
         </div>
-        <div className="mt-6 h-3 overflow-hidden rounded-full bg-raised" role="img" aria-label={`Predicted: ${a.name} ${Math.round(p * 100)}%, ${b.name} ${Math.round((1 - p) * 100)}%`}>
+        <div className="mt-6 h-4 overflow-hidden border-2 border-ink bg-ink" role="img" aria-label={`Predicted: ${a.name} ${Math.round(p * 100)}%, ${b.name} ${Math.round((1 - p) * 100)}%`}>
           <div className="h-full bg-accent" style={{ width: `${p * 100}%` }} />
         </div>
         <p className="mt-2 text-xs text-faint">Prediction from current scores and their uncertainty. Standard conditions: strongest canon versions, bloodlusted, no prep.</p>
@@ -103,15 +103,15 @@ export default async function Compare({ searchParams }: { searchParams: SP }) {
       <section className="grid gap-6 lg:grid-cols-[340px_1fr]">
         <div>
           <Radar dims={av.entry.dimensions} compare={bv.entry.dimensions} />
-          <p className="text-xs text-muted"><span className="text-accent">Solid</span>: {a.name} · <span className="text-[#7aa7ff]">dashed</span>: {b.name}</p>
+          <p className="text-xs text-muted"><span className="text-accent">Solid</span>: {a.name} · <span className="text-[#000000]">dashed</span>: {b.name}</p>
         </div>
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-faint">
+            <thead className="border-b border-line text-xs font-bold text-faint">
               <tr><th scope="col" className="px-4 py-3 text-left">Dimension</th><th scope="col" className="px-2 py-3 text-right">{a.name}</th>
                 <th scope="col" className="px-4 py-3 text-right">{b.name}</th></tr>
             </thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y divide-rule">
               {DIMENSIONS.map((d) => {
                 const x = av.entry.dimensions[d], y = bv.entry.dimensions[d];
                 const overlap = x.low <= y.high && y.low <= x.high;

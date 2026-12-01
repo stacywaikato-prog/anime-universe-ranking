@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { castVote, localKnownUniverses, nextMatchup, NeedsSignIn, type VoteResult } from '@/lib/client';
 import { IS_LIVE } from '@/lib/config';
 import { DIMENSION_LABELS, type Dimension, type VersionRef } from '@/lib/types';
-import { Avatar } from './ui';
 
 const QUESTION: Partial<Record<Dimension, string>> = {
   overall: 'Who wins?', speed: 'Who is faster?', attack: 'Who hits harder?', durability: 'Who is tougher?',
@@ -68,50 +67,85 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
     return (
       <div className="card p-6 text-center">
         <p className="font-semibold">Sign in to vote</p>
-        <p className="mt-1 text-sm text-muted">Signed-in votes count toward the global ranking. It takes one click with Discord or Google.</p>
+        <p className="mt-1 text-sm text-muted">Signed-in votes count toward the global ranking. It takes one click with Google or Discord.</p>
         <Link href="/signin?next=/vote" className="btn-primary mt-4">Sign in</Link>
       </div>
     );
   }
-  if (!pair) return <div className="card h-64 animate-pulse" aria-busy="true" aria-label="Loading matchup" />;
+  if (!pair) return <div className={`tone-light border-[3px] border-ink opacity-40 ${compact ? 'h-80' : 'h-[28rem]'}`} aria-busy="true" aria-label="Loading matchup" />;
 
   const total = result ? result.stats.a_wins + result.stats.b_wins + result.stats.ties : 0;
   const pct = (n: number) => (total ? Math.round((100 * n) / total) : 0);
-  const side = (v: VersionRef, wins: number, key: string) => (
-    <button type="button" onClick={() => void choose(v.id)} disabled={busy || !!result}
-      aria-keyshortcuts={key}
-      className={`card group flex min-w-0 flex-1 flex-col items-center gap-3 p-4 text-center transition-colors hover:border-accent disabled:cursor-default
-        ${result?.picked === v.id ? 'border-accent' : ''}`}>
-      <Avatar name={v.name} src={v.image_url} size={compact ? 64 : 96} />
-      <span>
-        <span className="block font-semibold">{v.name}</span>
-        <span className="block text-xs text-muted">{v.universe}</span>
-        <span className="block text-xs text-faint">{v.label}</span>
-      </span>
-      {result && IS_LIVE && <span className="text-lg font-semibold tabular">{pct(wins)}%</span>}
-    </button>
-  );
+  const side = (v: VersionRef, player: 1 | 2, key: string) => {
+    const picked = result?.picked === v.id;
+    const lost = !!result && !picked;
+    const box = player === 1 ? 'bg-accent text-accent-ink' : 'bg-ink text-bg';
+    return (
+      <button type="button" onClick={() => void choose(v.id)} disabled={busy || !!result} aria-keyshortcuts={key}
+        aria-label={`${v.name} wins`}
+        className={`group relative flex min-w-0 flex-1 cursor-pointer flex-col justify-end overflow-hidden bg-raised disabled:cursor-default
+          ${player === 1 ? 'items-start text-left' : 'items-end text-right'}`}>
+        <span aria-hidden className="speedlines absolute inset-0 opacity-[0.12]" />
+        {v.image_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={v.image_url} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+        ) : (
+          <span aria-hidden className="font-display absolute inset-0 grid place-items-center text-6xl text-tone">
+            {v.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('')}
+          </span>
+        )}
+        {lost && <span aria-hidden className="tone absolute inset-0 opacity-60" />}
+        <span aria-hidden className={`absolute inset-0 transition-shadow duration-150
+          ${picked ? (player === 1 ? 'shadow-[inset_0_0_0_6px_var(--color-accent)]' : 'shadow-[inset_0_0_0_6px_#000]') : 'group-enabled:group-hover:shadow-[inset_0_0_0_6px_var(--color-accent)]'}`} />
+        <span className={`relative m-3 max-w-[85%] border-2 border-ink px-3 py-2 sm:m-4 ${box}`}>
+          <span className={`font-display block leading-tight ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>{v.name}</span>
+          <span className="block truncate font-serif text-xs sm:text-sm">{v.universe}{!compact && `, ${v.label}`}</span>
+        </span>
+      </button>
+    );
+  };
+  const aPct = result && IS_LIVE ? pct(result.stats.a_wins) : 50;
+  const bPct = result && IS_LIVE ? pct(result.stats.b_wins) : 50;
 
   return (
     <section aria-label="Vote on a matchup" className="space-y-3">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-lg font-semibold">{QUESTION[dimension] ?? DIMENSION_LABELS[dimension]}</h2>
+        <h2 className={compact ? 'text-xl' : 'text-2xl sm:text-3xl'}>{QUESTION[dimension] ?? DIMENSION_LABELS[dimension]}</h2>
         {streak > 0 && <span className="text-xs text-muted">{streak} vote{streak > 1 ? 's' : ''} this session</span>}
       </div>
-      <p className="text-xs text-faint">Strongest canon versions, bloodlusted, no prep, random location.</p>
-      <div className="flex items-stretch gap-3">
-        {side(pair.a, result?.stats.a_wins ?? 0, 'ArrowLeft')}
-        <span aria-hidden className="self-center text-sm font-bold text-faint">VS</span>
-        {side(pair.b, result?.stats.b_wins ?? 0, 'ArrowRight')}
+      <p className="font-serif text-sm text-muted">Strongest canon versions, bloodlusted, no prep, random location.</p>
+      <div className={`relative flex overflow-hidden border-[3px] border-ink ${compact ? 'h-80' : 'h-[24rem] sm:h-[28rem]'}`}>
+        {side(pair.a, 1, 'ArrowLeft')}
+        {side(pair.b, 2, 'ArrowRight')}
+        <span aria-hidden className="pointer-events-none absolute -bottom-10 -top-10 left-1/2 w-4 -translate-x-1/2 rotate-[7deg] border-x-[3px] border-ink bg-bg" />
+        <span aria-hidden className={`font-display pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 italic text-ink
+          [-webkit-text-stroke:3px_#fff] [paint-order:stroke_fill] ${compact ? 'text-5xl' : 'text-6xl sm:text-7xl'}`}>VS</span>
       </div>
+      {result && (
+        <div className="space-y-1.5" role="status">
+          {IS_LIVE ? (
+            <>
+              <div className="flex h-4 border-2 border-ink bg-surface" aria-hidden>
+                <span className="bg-accent transition-[width] duration-700 ease-out" style={{ width: `${aPct}%` }} />
+                <span className="tone transition-[width] duration-700 ease-out" style={{ width: `${pct(result.stats.ties)}%` }} />
+                <span className="bg-ink transition-[width] duration-700 ease-out" style={{ width: `${bPct}%` }} />
+              </div>
+              <div className="flex justify-between text-sm tabular">
+                <span><b className="font-display text-lg text-accent">{aPct}%</b> {pair.a.name}</span>
+                <span>{pair.b.name} <b className="font-display text-lg">{bPct}%</b></span>
+              </div>
+            </>
+          ) : null}
+        </div>
+      )}
       {result ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted" role="status">
+          <p className="text-sm text-muted">
             {IS_LIVE ? `${total} vote${total === 1 ? '' : 's'} so far${result.stats.ties ? `, ${pct(result.stats.ties)}% too close` : ''}.`
               : 'Saved in this browser (demo mode).'}
             {' '}<Link className="link" href={`/compare?a=${pair.a.slug}&b=${pair.b.slug}`}>See the full comparison</Link>
           </p>
-          <button type="button" className="btn-primary" onClick={() => void load()} autoFocus>Next matchup</button>
+          <button type="button" className="btn-primary" onClick={() => void load()} autoFocus>Next fight</button>
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">
@@ -120,7 +154,7 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
         </div>
       )}
       {error && <p className="text-sm text-bad" role="alert">{error}</p>}
-      {!compact && <p className="text-xs text-faint">Keyboard: ← left wins · → right wins · ↓ too close · S skip · Enter next</p>}
+      {!compact && <p className="text-xs text-faint">Keyboard shortcuts: left arrow or right arrow picks a side, down arrow for too close, S to skip, Enter for the next fight.</p>}
     </section>
   );
 }

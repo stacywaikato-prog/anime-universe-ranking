@@ -63,24 +63,24 @@ export default async function CharacterPage({ params, searchParams }: { params: 
     <article className="space-y-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <header className="flex flex-col gap-6 sm:flex-row">
-        <Avatar name={c.name} src={c.image_url} size={140} />
+        <Avatar name={c.name} src={c.image_url} size={200} eager />
         <div className="flex-1 space-y-3">
           <p className="text-sm text-muted"><Link className="link" href={`/leaderboard?u=${c.universe.slug}`}>{c.universe.name}</Link></p>
-          <h1 className="text-3xl font-bold tracking-tight">{c.name}</h1>
+          <h1 className="text-5xl sm:text-6xl">{c.name}</h1>
           <div className="flex flex-wrap items-center gap-2">
             {c.is_combatant ? <TierBadge tier={e.tier} /> : <span className="chip">Non-combat character</span>}
             {e.rank && v.is_default && <span className="chip">Rank #{e.rank}</span>}
             <DisputeBadge level={e.dispute} />
             {c.tags.includes('hidden-gem') && <span className="chip">Hidden gem</span>}
           </div>
-          <p className="max-w-2xl text-muted">{c.description}</p>
+          <p className="max-w-2xl font-serif text-lg leading-relaxed text-muted">{c.description}</p>
           {c.versions.length > 1 && (
             <nav aria-label="Versions" className="flex flex-wrap gap-2">
               {c.versions.map((x) => (
                 <Link key={x.id} href={`/c/${c.slug}${x.is_default ? '' : `?v=${x.key}`}`}
                   aria-current={x.id === v.id ? 'page' : undefined}
-                  className="chip aria-[current=page]:border-accent aria-[current=page]:text-ink">
-                  {x.label} · {Math.round(x.entry.overall)}
+                  className="chip cursor-pointer hover:bg-raised aria-[current=page]:bg-ink aria-[current=page]:text-bg">
+                  {x.label}: {Math.round(x.entry.overall)}
                 </Link>
               ))}
             </nav>
@@ -122,11 +122,11 @@ export default async function CharacterPage({ params, searchParams }: { params: 
         </div>
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-line text-left text-xs uppercase tracking-wide text-faint">
+            <thead className="border-b border-line text-left text-xs font-bold text-faint">
               <tr><th scope="col" className="px-4 py-3">Dimension</th><th scope="col" className="px-2 py-3">Score (80% range)</th>
                 <th scope="col" className="px-2 py-3">Evidence</th><th scope="col" className="px-4 py-3">Community</th></tr>
             </thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y divide-rule">
               {DIMENSIONS.map((d) => {
                 const s = e.dimensions[d];
                 return (

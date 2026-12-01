@@ -13,14 +13,14 @@ export function Radar({ dims, compare }: { dims: Record<Dimension, DimensionScor
   return (
     <svg viewBox="-36 -8 372 316" className="w-full max-w-[360px]" role="img" aria-label={`Dimension scores: ${summary}`}>
       {[25, 50, 75, 100].map((r) => (
-        <polygon key={r} points={poly(axes.map(() => r))} fill="none" stroke="var(--color-line)" strokeWidth="1" />
+        <polygon key={r} points={poly(axes.map(() => r))} fill="none" stroke="var(--color-rule)" strokeWidth="1" />
       ))}
       {axes.map((d, i) => {
         const [x, y] = pt(i, 100);
         const [lx, ly] = pt(i, 122);
         return (
           <g key={d}>
-            <line x1={C} y1={C} x2={x} y2={y} stroke="var(--color-line)" />
+            <line x1={C} y1={C} x2={x} y2={y} stroke="var(--color-rule)" />
             <text x={lx} y={ly} fontSize="10" textAnchor="middle" dominantBaseline="middle" fill="var(--color-muted)">
               {DIMENSION_LABELS[d].replace(' Manipulation', '').replace('Combat Ability', 'Attack')}
             </text>
@@ -30,7 +30,7 @@ export function Radar({ dims, compare }: { dims: Record<Dimension, DimensionScor
       <polygon points={poly(axes.map((d) => dims[d].high))} fill="var(--color-accent)" fillOpacity="0.12" stroke="none" />
       <polygon points={poly(axes.map((d) => dims[d].low))} fill="var(--color-bg)" fillOpacity="0.6" stroke="none" />
       {compare && (
-        <polygon points={poly(axes.map((d) => compare[d].mu))} fill="none" stroke="#7aa7ff" strokeWidth="1.5" strokeDasharray="4 3" />
+        <polygon points={poly(axes.map((d) => compare[d].mu))} fill="none" stroke="#000000" strokeWidth="1.5" strokeDasharray="4 3" />
       )}
       <polygon points={poly(axes.map((d) => dims[d].mu))} fill="none" stroke="var(--color-accent)" strokeWidth="2" />
     </svg>

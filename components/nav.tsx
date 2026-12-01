@@ -12,7 +12,7 @@ export function NavToggle({ items }: { items: { href: string; label: string }[] 
   const links = items.map((i) => (
     <Link key={i.href} href={i.href} onClick={() => setOpen(false)}
       aria-current={path.startsWith(i.href) ? 'page' : undefined}
-      className="rounded-md px-3 py-2 text-sm text-muted hover:text-ink aria-[current=page]:text-ink aria-[current=page]:bg-raised">
+      className="px-3 py-2 text-sm font-bold text-muted hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-[3px] aria-[current=page]:underline-offset-8">
       {i.label}
     </Link>
   ));
@@ -24,9 +24,9 @@ export function NavToggle({ items }: { items: { href: string; label: string }[] 
         {open ? 'Close' : 'Menu'}
       </button>
       {open && (
-        <div id="mobile-nav" className="absolute inset-x-0 top-full flex flex-col border-b border-line bg-bg p-2 md:hidden">
+        <div id="mobile-nav" className="absolute inset-x-0 top-full flex flex-col border-b-[3px] border-ink bg-bg p-2 md:hidden">
           {links}
-          <Link href="/account" className="rounded-md px-3 py-2 text-sm text-muted" onClick={() => setOpen(false)}>Account</Link>
+          <Link href="/account" className="px-3 py-2 text-sm font-bold text-muted" onClick={() => setOpen(false)}>Account</Link>
         </div>
       )}
     </>

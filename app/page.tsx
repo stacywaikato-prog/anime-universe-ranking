@@ -21,31 +21,41 @@ export default async function Home() {
 
   return (
     <div className="space-y-12">
-      <section className="max-w-3xl">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Who would actually win?</h1>
-        <p className="mt-3 text-muted">
-          {ranked.length} anime characters ranked by evidence from canon and weighted community votes.
-          Every score comes with a range, so you can see what is settled and what is still disputed.
-        </p>
+      <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="max-w-xl">
+          <h1 className="text-5xl sm:text-6xl">Who would actually win?</h1>
+          <p className="mt-5 font-serif text-lg leading-relaxed text-muted">
+            {ranked.length} anime characters, ranked by what they did in canon and by fans voting on head-to-head fights.
+            Every score shows its range, so you can see which fights are settled and which are still argued over.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/vote" className="btn-primary">Start voting</Link>
+            <Link href="/leaderboard" className="btn-ghost">See the leaderboard</Link>
+          </div>
+        </div>
+        <VoteCard pool={pool} compact />
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="min-w-0">
           <SectionTitle title="Top 10" sub="Strongest canon version of each character"
-            action={<Link className="link text-sm" href="/leaderboard">Full leaderboard →</Link>} />
-          <ol className="card divide-y divide-line">
+            action={<Link className="link text-sm" href="/leaderboard">Full leaderboard</Link>} />
+          <ol className="divide-y divide-rule border-[3px] border-ink">
             {top.map(({ c, v }) => (
               <li key={c.id}>
-                <Link href={`/c/${c.slug}`} className="flex items-center gap-3 px-4 py-3 hover:bg-raised">
-                  <span className="w-6 text-right text-sm font-semibold tabular text-muted">{v.entry.rank}</span>
-                  <Avatar name={c.name} src={c.image_url} size={32} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">{c.name}</span>
-                    <span className="block truncate text-xs text-faint">{c.universe.name} · {v.label}</span>
+                <Link href={`/c/${c.slug}`}
+                  className="group flex cursor-pointer items-center gap-4 pr-4 transition-colors duration-150 hover:bg-raised">
+                  <span className={`font-display w-14 shrink-0 text-center text-3xl tabular ${v.entry.rank! <= 3 ? 'text-accent' : 'text-ink'}`}>
+                    {v.entry.rank}
+                  </span>
+                  <Avatar name={c.name} src={c.image_url} size={44} eager />
+                  <span className="min-w-0 flex-1 py-3">
+                    <span className="block truncate font-bold group-hover:underline decoration-2">{c.name}</span>
+                    <span className="block truncate font-serif text-sm text-muted">{c.universe.name}, {v.label}</span>
                   </span>
                   <span className="hidden sm:block"><TierBadge tier={v.entry.tier} /></span>
                   <span className="hidden w-48 md:block"><ScoreRange compact mu={v.entry.overall} low={v.entry.overall_low} high={v.entry.overall_high} /></span>
-                  <span className="w-10 text-right font-semibold tabular md:hidden">{Math.round(v.entry.overall)}</span>
+                  <span className="font-display w-10 text-right text-2xl tabular md:hidden">{Math.round(v.entry.overall)}</span>
                 </Link>
               </li>
             ))}
@@ -54,14 +64,13 @@ export default async function Home() {
         </section>
 
         <aside className="min-w-0 space-y-8">
-          <VoteCard pool={pool} compact />
           {movers.length > 0 && (
             <section>
-              <h2 className="mb-2 font-semibold">Biggest movers this week</h2>
-              <ul className="card divide-y divide-line text-sm">
+              <h2 className="mb-3 text-2xl">Biggest movers this week</h2>
+              <ul className="divide-y divide-rule border-[3px] border-ink text-sm">
                 {movers.map(({ c, v }) => (
                   <li key={c.id} className="flex justify-between px-4 py-2">
-                    <Link className="hover:text-accent" href={`/c/${c.slug}`}>{c.name}</Link>
+                    <Link className="font-bold hover:text-accent" href={`/c/${c.slug}`}>{c.name}</Link>
                     <RankChange change={v.entry.rank_change_7d} />
                   </li>
                 ))}
@@ -69,11 +78,11 @@ export default async function Home() {
             </section>
           )}
           <section>
-            <h2 className="mb-2 font-semibold">Most disputed</h2>
-            <ul className="card divide-y divide-line text-sm">
+            <h2 className="mb-3 text-2xl">Most disputed</h2>
+            <ul className="divide-y divide-rule border-[3px] border-ink text-sm">
               {disputed.map(({ c, v }) => (
                 <li key={c.id} className="flex items-center justify-between gap-2 px-4 py-2">
-                  <Link className="hover:text-accent" href={`/c/${c.slug}`}>{c.name}</Link>
+                  <Link className="font-bold hover:text-accent" href={`/c/${c.slug}`}>{c.name}</Link>
                   <span className="text-xs text-muted tabular">{Math.round(v.entry.overall_low)}–{Math.round(v.entry.overall_high)}</span>
                   <DisputeBadge level={v.entry.dispute} />
                 </li>
