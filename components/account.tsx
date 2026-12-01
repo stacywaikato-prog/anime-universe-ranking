@@ -3,7 +3,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { signIn } from '@/lib/client';
 import { supabaseBrowser } from '@/lib/supabase/browser';
-import { FAVOURITE_KINDS, updateProfile, type Favourites } from '@/lib/social';
+import { FAVOURITE_KINDS, setAvatar, updateProfile, type Favourites } from '@/lib/social';
+import { UserAvatar } from './nav';
 
 export function SignInButtons({ next }: { next: string }) {
   return (
@@ -124,5 +125,64 @@ function FavouriteList({ label, items, onChange }: { label: string; items: strin
         <button type="button" className="btn-ghost" onClick={add} disabled={!draft.trim() || items.length >= 10}>Add</button>
       </div>
     </div>
+  );
+}
+
+export type AvatarOption = { id: number; name: string; universe: string; image_url: string };
+
+/** Pick a character's art as your picture, or go back to your sign-in photo. Saves on click. */
+export function AvatarPicker({ options, current, signinPhoto, name }: {
+  options: AvatarOption[]; current: number | null; signinPhoto: string | null; name: string;
+}) {
+  const router = useRouter();
+  const [chosen, setChosen] = useState<number | null>(current);
+  const [query, setQuery] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const q = query.trim().toLowerCase();
+  const shown = q ? options.filter((o) => o.name.toLowerCase().includes(q) || o.universe.toLowerCase().includes(q)) : options;
+  const pick = async (id: number | null) => {
+    if (busy) return;
+    setBusy(true); setMsg(null);
+    try {
+      await setAvatar(id); setChosen(id);
+      setMsg({ ok: true, text: 'Picture updated.' });
+      router.refresh();
+    } catch (e) {
+      setMsg({ ok: false, text: e instanceof Error ? e.message : 'Could not update. Try again.' });
+    } finally { setBusy(false); }
+  };
+  const currentSrc = chosen ? options.find((o) => o.id === chosen)?.image_url ?? null : signinPhoto;
+  return (
+    <section className="card space-y-4 p-5">
+      <div className="flex items-center gap-4">
+        <UserAvatar src={currentSrc} name={name} size={72} />
+        <div>
+          <h2 className="text-3xl">Profile picture</h2>
+          <p className="text-muted">Use your Google or Discord photo, or pick a fighter.</p>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="button" className={chosen === null ? 'btn bg-ink text-bg' : 'btn-ghost'} disabled={busy} aria-pressed={chosen === null}
+          onClick={() => void pick(null)}>Use my sign-in photo</button>
+        <input className="input max-w-xs" type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search characters or series" aria-label="Search characters" />
+        {msg && <p role="status" className={msg.ok ? 'font-bold text-good' : 'font-bold text-bad'}>{msg.text}</p>}
+      </div>
+      <ul className="grid max-h-96 grid-cols-4 gap-2 overflow-y-auto p-1 sm:grid-cols-6 md:grid-cols-8">
+        {shown.map((o) => (
+          <li key={o.id}>
+            <button type="button" disabled={busy} onClick={() => void pick(o.id)} aria-pressed={chosen === o.id}
+              title={`${o.name} (${o.universe})`} aria-label={`Use ${o.name} as your picture`}
+              className={`block w-full cursor-pointer border-2 bg-raised disabled:cursor-wait ${chosen === o.id ? 'border-accent ring-4 ring-accent' : 'border-ink hover:ring-2 hover:ring-ink'}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={o.image_url} alt="" loading="lazy" className="aspect-square w-full object-cover object-top" />
+            </button>
+          </li>
+        ))}
+        {!shown.length && <li className="col-span-full text-muted">No characters match “{query}”.</li>}
+      </ul>
+      <p className="text-xs text-faint">Character art courtesy of AniList; characters belong to their rights holders.</p>
+    </section>
   );
 }

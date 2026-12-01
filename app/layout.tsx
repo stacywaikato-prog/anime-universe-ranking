@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { IS_LIVE, SITE_NAME, SITE_URL } from '@/lib/config';
-import { AccountMenu, NavToggle } from '@/components/nav';
+import { AccountMenu, NavToggle, ThemeToggle } from '@/components/nav';
 import '@fontsource/noto-sans-jp/latin-400.css';
 import '@fontsource/noto-sans-jp/latin-700.css';
 import '@fontsource/noto-sans-jp/latin-900.css';
@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = {
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#121212' }],
+  width: 'device-width', initialScale: 1,
+};
 
 const NAV = [
   ['/leaderboard', 'Leaderboard'],
@@ -29,9 +32,15 @@ const NAV = [
   ['/about', 'Method'],
 ] as const;
 
+const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Set the theme before first paint: saved choice, else the device setting. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-screen">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
         <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-bg">
@@ -41,7 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="font-display text-xl leading-none sm:text-2xl">Anime Power Index</span>
             </Link>
             <NavToggle items={NAV.map(([href, label]) => ({ href, label }))} />
-            <div className="md:ml-auto">
+            <div className="flex items-center gap-2 md:ml-auto">
+              <ThemeToggle />
               <AccountMenu live={IS_LIVE} />
             </div>
           </nav>

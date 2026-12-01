@@ -14,6 +14,8 @@
   --color-accent: #d7000f;
   --color-accent-ink: #ffffff;
   --color-caption: #ffe14d;
+  --color-caption-ink: #000000;
+  --color-shadow: #000000;
   --color-good: #0a7a3e;
   --color-warn: #8a5300;
   --color-bad: #c8000e;
@@ -22,7 +24,27 @@
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
-:root { color-scheme: light; }
+:root { color-scheme: light; --dot: rgba(0, 0, 0, 0.07); }
+/* Dark mode: the manga "black page". White linework on ink, a brighter red, red offset shadows. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --dot: rgba(255, 255, 255, 0.06);
+  --color-bg: #121212;
+  --color-surface: #1b1b1b;
+  --color-raised: #2a2a2a;
+  --color-tone: #4d4d4d;
+  --color-line: #f2f2f2;
+  --color-rule: #3d3d3d;
+  --color-ink: #f2f2f2;
+  --color-muted: #c9c9c9;
+  --color-faint: #a8a8a8;
+  --color-accent: #ff3b47;
+  --color-accent-ink: #000000;
+  --color-shadow: #d7000f;
+  --color-good: #4fd08f;
+  --color-warn: #ffb547;
+  --color-bad: #ff7a88;
+}
 html { background: var(--color-bg); color: var(--color-ink); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.6; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1; letter-spacing: 0.02em; font-synthesis: none; }
@@ -36,11 +58,11 @@ h1 { text-shadow: 3px 3px 0 var(--color-accent); }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-@utility card { @apply border-[3px] border-ink bg-surface shadow-[5px_5px_0_#000]; }
+@utility card { @apply border-[3px] border-ink bg-surface shadow-[5px_5px_0_var(--color-shadow)]; }
 @utility panel { @apply card; }
 @utility font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.03em; font-synthesis: none; }
 @utility btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 border-2 border-ink px-4 py-2.5 text-sm font-bold transition-[background-color,color,box-shadow,translate] duration-150 disabled:cursor-not-allowed disabled:opacity-50; min-height: 44px; }
-@utility btn-primary { @apply btn bg-accent text-accent-ink shadow-[3px_3px_0_#000] hover:shadow-[1px_1px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px]; }
+@utility btn-primary { @apply btn bg-accent text-accent-ink shadow-[3px_3px_0_var(--color-shadow)] hover:shadow-[1px_1px_0_var(--color-shadow)] hover:translate-x-[2px] hover:translate-y-[2px]; }
 @utility btn-ghost { @apply btn bg-surface text-ink hover:bg-raised; }
 @utility input { @apply w-full border-2 border-ink bg-surface px-3 py-2 text-base text-ink placeholder:text-faint; min-height: 44px; }
 @utility label { @apply text-xs font-medium text-faint; }
@@ -48,19 +70,20 @@ h1 { text-shadow: 3px 3px 0 var(--color-accent); }
 @utility chip { @apply inline-flex items-center border border-ink px-2 py-0.5 text-xs text-ink; }
 
 /* Screentone: the dot fill manga uses instead of gradients. */
-@utility tone { background-image: radial-gradient(#000 0.9px, transparent 1.1px); background-size: 5px 5px; }
-@utility tone-light { background-image: radial-gradient(#000 0.6px, transparent 0.8px); background-size: 6px 6px; }
+@utility tone { background-image: radial-gradient(var(--color-ink) 0.9px, transparent 1.1px); background-size: 5px 5px; }
+@utility tone-light { background-image: radial-gradient(var(--color-ink) 0.6px, transparent 0.8px); background-size: 6px 6px; }
 /* Speed lines radiating from the centre, for the matchup panel only. */
-@utility speedlines { background: repeating-conic-gradient(from 0deg at 50% 50%, #000 0deg 0.6deg, transparent 0.6deg 5deg); }
+@utility speedlines { background: repeating-conic-gradient(from 0deg at 50% 50%, var(--color-ink) 0deg 0.6deg, transparent 0.6deg 5deg); }
 
 /* Narration caption: the yellow box comics use for scene-setting text. */
-@utility caption-box { @apply inline-block border-2 border-ink bg-caption px-3 py-1.5 text-ink; }
+@utility caption-box { @apply inline-block border-2 border-ink bg-caption px-3 py-1.5 text-caption-ink; }
+.caption-box a { color: #000; text-decoration-color: #d7000f; }
 /* Page canvas: faint halftone, like printed comic paper. */
-body { background-image: radial-gradient(rgba(0,0,0,0.07) 0.8px, transparent 1px); background-size: 7px 7px; }
+body { background-image: radial-gradient(var(--dot) 0.8px, transparent 1px); background-size: 7px 7px; }
 main { position: relative; }
 
 /* Speech bubble with a tail pointing at the speaker on its left. Used for forum posts and bios. */
-.bubble { position: relative; border: 3px solid #000; background: #fff; padding: 0.75rem 1rem; }
+.bubble { position: relative; border: 3px solid var(--color-ink); background: var(--color-surface); color: var(--color-ink); padding: 0.75rem 1rem; }
 .bubble::before, .bubble::after { content: ''; position: absolute; top: 14px; border-style: solid; }
-.bubble::before { left: -15px; border-width: 9px 15px 9px 0; border-color: transparent #000 transparent transparent; }
-.bubble::after { left: -10px; top: 17px; border-width: 6px 10px 6px 0; border-color: transparent #fff transparent transparent; }
+.bubble::before { left: -15px; border-width: 9px 15px 9px 0; border-color: transparent var(--color-ink) transparent transparent; }
+.bubble::after { left: -10px; top: 17px; border-width: 6px 10px 6px 0; border-color: transparent var(--color-surface) transparent transparent; }

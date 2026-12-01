@@ -27,7 +27,7 @@ export default async function ProfilePage({ params }: { params: Params }) {
   return (
     <div className="space-y-12">
       <header className="flex flex-col gap-6 sm:flex-row sm:items-start">
-        <div className="shadow-[5px_5px_0_#000]"><UserAvatar src={p.avatar_url} name={name} size={140} /></div>
+        <div className="shadow-[5px_5px_0_var(--color-shadow)]"><UserAvatar src={p.avatar_url} name={name} size={140} /></div>
         <div className="min-w-0 flex-1 space-y-4">
           <div>
             <h1 className="text-5xl break-words sm:text-6xl">{name}</h1>

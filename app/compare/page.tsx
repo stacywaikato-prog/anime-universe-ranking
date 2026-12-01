@@ -103,7 +103,7 @@ export default async function Compare({ searchParams }: { searchParams: SP }) {
       <section className="grid gap-6 lg:grid-cols-[340px_1fr]">
         <div>
           <Radar dims={av.entry.dimensions} compare={bv.entry.dimensions} />
-          <p className="text-xs text-muted"><span className="text-accent">Solid</span>: {a.name} · <span className="text-[#000000]">dashed</span>: {b.name}</p>
+          <p className="text-xs text-muted"><span className="text-accent">Solid</span>: {a.name} · <span className="font-bold text-ink">dashed</span>: {b.name}</p>
         </div>
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">

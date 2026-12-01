@@ -28,7 +28,7 @@ def dsn():
     with psycopg.connect(d, autocommit=True) as c:
         for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
                   'supabase/migrations/0002_functions_rls.sql',
-                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql',
+                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql',
                   'supabase/seed.sql']:
             c.execute((ROOT / f).read_text())
     rate.run_db(d)
@@ -328,3 +328,20 @@ def test_forum_rate_limits(conn):
     with pytest.raises(psycopg.errors.ProgramLimitExceeded):
         with As(conn, uid) as s:
             s.execute('select forum_reply(%s, %s)', (tid, 'too many'))
+
+
+def test_character_avatar_replaces_sign_in_photo(conn):
+    uid = named_user(conn, 'Avatar Fan', avatar='https://lh3.googleusercontent.com/me.png')
+    goku = conn.execute("select id, image_url from characters where slug = 'goku'").fetchone()
+    conn.execute("update characters set image_url = 'https://s4.anilist.co/goku.png' where id = %s and image_url is null", (goku[0],))
+    art = conn.execute('select image_url from characters where id = %s', (goku[0],)).fetchone()[0]
+    handle = conn.execute('select handle from profiles where user_id = %s', (uid,)).fetchone()[0]
+    with As(conn, uid) as s:
+        s.execute('select set_avatar(%s)', (goku[0],))
+        p = s.execute('select get_profile(%s)', (handle,)).fetchone()[0]
+    assert p['avatar_url'] == art and p['signin_avatar_url'].startswith('https://lh3')
+    with As(conn, uid) as s:
+        s.execute('select set_avatar(null)')
+    with As(conn) as s:
+        p = s.execute('select get_profile(%s)', (handle,)).fetchone()[0]
+    assert p['avatar_url'].startswith('https://lh3') and p['signin_avatar_url'] is None

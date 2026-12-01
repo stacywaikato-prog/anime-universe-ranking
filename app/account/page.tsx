@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { AccountForm } from '@/components/account';
+import { AccountForm, AvatarPicker, type AvatarOption } from '@/components/account';
 import { IS_LIVE } from '@/lib/config';
-import { getViewer } from '@/lib/repo';
+import { getRoster, getViewer } from '@/lib/repo';
 import { getProfile } from '@/lib/social-server';
 
 export const metadata: Metadata = { title: 'Edit profile', robots: { index: false } };
@@ -12,7 +12,11 @@ export default async function Account() {
   if (!IS_LIVE) return <p className="text-muted">Accounts are switched off in demo mode. Your rankings and votes are kept in this browser.</p>;
   const viewer = await getViewer();
   if (!viewer) redirect('/signin?next=/account');
-  const profile = viewer.handle ? await getProfile(viewer.handle) : null;
+  const [profile, roster] = await Promise.all([viewer.handle ? getProfile(viewer.handle) : null, getRoster()]);
+  const options: AvatarOption[] = roster.characters
+    .filter((c) => c.image_url)
+    .map((c) => ({ id: c.id, name: c.name, universe: c.universe.name, image_url: c.image_url! }))
+    .sort((a, b) => a.name.localeCompare(b.name));
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <header className="space-y-3">
@@ -22,6 +26,8 @@ export default async function Account() {
         <p className="caption-box text-sm">Vote weight: {Math.round(viewer.trust * 100)}%. It grows as your account ages and you vote across days and series.{' '}
           <Link className="link" href="/about">How it works</Link></p>
       </header>
+      <AvatarPicker options={options} current={profile?.avatar_character_id ?? null}
+        signinPhoto={profile?.signin_avatar_url ?? null} name={profile?.display_name || viewer.handle || 'You'} />
       <AccountForm initial={{
         handle: viewer.handle ?? '', display_name: profile?.display_name ?? null,
         bio: profile?.bio ?? null, favourites: profile?.favourites ?? {},

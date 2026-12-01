@@ -30,7 +30,7 @@ export function Radar({ dims, compare }: { dims: Record<Dimension, DimensionScor
       <polygon points={poly(axes.map((d) => dims[d].high))} fill="var(--color-accent)" fillOpacity="0.12" stroke="none" />
       <polygon points={poly(axes.map((d) => dims[d].low))} fill="var(--color-bg)" fillOpacity="0.6" stroke="none" />
       {compare && (
-        <polygon points={poly(axes.map((d) => compare[d].mu))} fill="none" stroke="#000000" strokeWidth="1.5" strokeDasharray="4 3" />
+        <polygon points={poly(axes.map((d) => compare[d].mu))} fill="none" stroke="var(--color-ink)" strokeWidth="1.5" strokeDasharray="4 3" />
       )}
       <polygon points={poly(axes.map((d) => dims[d].mu))} fill="none" stroke="var(--color-accent)" strokeWidth="2" />
     </svg>

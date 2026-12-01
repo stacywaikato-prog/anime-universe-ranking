@@ -44,8 +44,10 @@ export function AccountMenu({ live }: { live: boolean }) {
     const db = supabaseBrowser();
     const load = async (userId: string | undefined) => {
       if (!userId) return setViewer(null);
-      const { data } = await db.from('profiles').select('handle, display_name, avatar_url, role').eq('user_id', userId).maybeSingle();
-      setViewer({ handle: data?.handle ?? null, display_name: data?.display_name ?? null, avatar_url: data?.avatar_url ?? null, role: data?.role ?? 'member' });
+      const { data } = await db.from('profiles')
+        .select('handle, display_name, avatar_url, role, avatar_character:characters(image_url)').eq('user_id', userId).maybeSingle();
+      const art = (data?.avatar_character as { image_url: string | null } | null)?.image_url ?? null;
+      setViewer({ handle: data?.handle ?? null, display_name: data?.display_name ?? null, avatar_url: art ?? data?.avatar_url ?? null, role: data?.role ?? 'member' });
     };
     db.auth.getSession().then(({ data }: { data: { session: Session | null } }) => load(data.session?.user.id));
     const { data: sub } = db.auth.onAuthStateChange((_e: AuthChangeEvent, session: Session | null) => { load(session?.user.id); });
@@ -87,5 +89,32 @@ export function UserAvatar({ src, name, size = 40 }: { src: string | null; name:
         ? <img src={src} alt="" width={size} height={size} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
         : name.slice(0, 1).toUpperCase()}
     </span>
+  );
+}
+
+/** Light / dark switch. Follows the device setting until the person picks one. */
+export function ThemeToggle() {
+  const [dark, setDark] = useState<boolean | null>(null);
+  useEffect(() => { setDark(document.documentElement.dataset.theme === 'dark'); }, []);
+  const flip = () => {
+    const next = !dark;
+    document.documentElement.dataset.theme = next ? 'dark' : 'light';
+    try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch { /* private mode: applies to this visit only */ }
+    setDark(next);
+  };
+  return (
+    <button type="button" onClick={flip} aria-pressed={dark ?? undefined}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}
+      className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center border-2 border-ink bg-surface text-ink hover:bg-raised">
+      {dark ? (
+        <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" />
+        </svg>
+      ) : (
+        <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+          <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" />
+        </svg>
+      )}
+    </button>
   );
 }

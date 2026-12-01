@@ -28,6 +28,7 @@ export const authorName = (a: Author) => a?.display_name || a?.handle || 'Delete
 export type Profile = {
   handle: string; display_name: string | null; avatar_url: string | null; bio: string | null;
   favourites: Favourites; role: string; joined: string; is_owner: boolean;
+  avatar_character_id?: number | null; signin_avatar_url?: string | null;
   votes: number; ties: number; posts: number;
   top_picks: { slug: string; name: string; image_url: string | null; universe: string; wins: number }[];
   recent: { at: string; result: 'a' | 'b' | 'tie'; a_name: string; a_slug: string; b_name: string; b_slug: string }[] | null;
@@ -54,6 +55,11 @@ export async function updateProfile(p: { handle: string; display_name: string; b
   const { error } = await supabaseBrowser().rpc('update_profile', {
     p_handle: p.handle, p_display_name: p.display_name, p_bio: p.bio, p_favourites: p.favourites,
   });
+  if (error) fail(error);
+}
+
+export async function setAvatar(characterId: number | null) {
+  const { error } = await supabaseBrowser().rpc('set_avatar', { p_character_id: characterId });
   if (error) fail(error);
 }
 
