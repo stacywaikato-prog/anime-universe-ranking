@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { signIn } from '@/lib/client';
 import { supabaseBrowser } from '@/lib/supabase/browser';
+import { FAVOURITE_KINDS, updateProfile, type Favourites } from '@/lib/social';
 
 export function SignInButtons({ next }: { next: string }) {
   return (
@@ -13,32 +14,115 @@ export function SignInButtons({ next }: { next: string }) {
   );
 }
 
-export function AccountForm({ userId, handle }: { userId: string; handle: string | null }) {
+export function AccountForm({ initial }: {
+  initial: { handle: string; display_name: string | null; bio: string | null; favourites: Favourites };
+}) {
   const router = useRouter();
-  const [msg, setMsg] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [handle, setHandle] = useState(initial.handle);
+  const [name, setName] = useState(initial.display_name ?? '');
+  const [bio, setBio] = useState(initial.bio ?? '');
+  const [favs, setFavs] = useState<Favourites>(initial.favourites ?? {});
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true); setMsg(null);
+    try {
+      await updateProfile({ handle, display_name: name, bio, favourites: favs });
+      setMsg({ ok: true, text: 'Profile saved.' });
+      router.refresh();
+    } catch (err) {
+      setMsg({ ok: false, text: err instanceof Error ? err.message : 'Could not save. Try again.' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
-    <div className="space-y-8">
-      <form className="card space-y-3 p-4" onSubmit={async (e) => {
-        e.preventDefault();
-        const value = String(new FormData(e.currentTarget).get('handle') ?? '').trim();
-        const { error } = await supabaseBrowser().from('profiles').update({ handle: value || null }).eq('user_id', userId);
-        setMsg(error ? (error.code === '23505' ? 'That name is taken.' : '3–24 letters, numbers or _.') : 'Saved.');
-        router.refresh();
-      }}>
-        <label className="space-y-1 block"><span className="label">Display name</span>
-          <input className="input" name="handle" defaultValue={handle ?? ''} pattern="[A-Za-z0-9_]{3,24}" /></label>
-        <button className="btn-primary">Save</button>
-        {msg && <p className="text-sm text-muted" role="status">{msg}</p>}
+    <div className="space-y-10">
+      <form className="space-y-8" onSubmit={save}>
+        <section className="card space-y-4 p-5">
+          <h2 className="text-3xl">About you</h2>
+          <label className="block space-y-1"><span className="font-bold">Display name</span>
+            <input className="input" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="How your name appears to others" /></label>
+          <label className="block space-y-1"><span className="font-bold">Handle</span>
+            <span className="block text-sm text-muted">Your profile link: /u/{handle || 'handle'}. 3–24 letters, numbers or _.</span>
+            <input className="input" value={handle} required pattern="[A-Za-z0-9_]{3,24}" onChange={(e) => setHandle(e.target.value)} /></label>
+          <label className="block space-y-1"><span className="font-bold">Bio</span>
+            <textarea className="input min-h-24" value={bio} maxLength={300} onChange={(e) => setBio(e.target.value)}
+              placeholder="Who's your strongest? What got you into anime?" />
+            <span className="block text-right text-xs text-muted">{bio.length}/300</span></label>
+        </section>
+
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-3xl">Favourite series</h2>
+            <p className="text-muted">Up to 10 of each, in the order you rank them. Shown on your profile.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {FAVOURITE_KINDS.map(([k, label]) => (
+              <FavouriteList key={k} label={label} items={favs[k] ?? []} onChange={(items) => setFavs((f) => ({ ...f, [k]: items }))} />
+            ))}
+          </div>
+        </section>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
+          {msg && <p role="status" className={msg.ok ? 'font-bold text-good' : 'font-bold text-bad'}>{msg.text}</p>}
+        </div>
       </form>
-      <section className="card space-y-3 p-4">
-        <h2 className="text-2xl">Your data</h2>
-        <a className="btn-ghost" href="/api/account/export">Download everything we hold (JSON)</a>
-        <button type="button" className="btn-ghost text-bad" onClick={async () => {
-          if (!confirm('Delete your account, votes and rankings permanently? This cannot be undone.')) return;
-          const res = await fetch('/api/account/delete', { method: 'POST' });
-          if (res.ok) { await supabaseBrowser().auth.signOut(); router.push('/'); } else setMsg('Could not delete the account. Try again.');
-        }}>Delete my account</button>
+
+      <section className="card space-y-3 p-5">
+        <h2 className="text-3xl">Your data</h2>
+        <p className="text-muted">Download a copy of everything we hold about you, or delete your account.</p>
+        <div className="flex flex-wrap gap-3">
+          <a className="btn-ghost" href="/api/account/export">Download my data (JSON)</a>
+          <button type="button" className="btn-ghost text-bad" onClick={async () => {
+            if (!confirm('Delete your account, votes, rankings and forum posts permanently? This cannot be undone.')) return;
+            const res = await fetch('/api/account/delete', { method: 'POST' });
+            if (res.ok) { await supabaseBrowser().auth.signOut(); router.push('/'); } else setMsg({ ok: false, text: 'Could not delete the account. Try again.' });
+          }}>Delete my account</button>
+        </div>
       </section>
+    </div>
+  );
+}
+
+function FavouriteList({ label, items, onChange }: { label: string; items: string[]; onChange: (items: string[]) => void }) {
+  const [draft, setDraft] = useState('');
+  const add = () => {
+    const t = draft.trim();
+    if (!t || items.length >= 10 || items.some((x) => x.toLowerCase() === t.toLowerCase())) return;
+    onChange([...items, t]); setDraft('');
+  };
+  const move = (i: number, d: number) => {
+    const j = i + d; if (j < 0 || j >= items.length) return;
+    const next = [...items]; [next[i], next[j]] = [next[j], next[i]]; onChange(next);
+  };
+  return (
+    <div className="card">
+      <h3 className="bg-ink px-4 py-2 text-2xl tracking-wide text-bg">{label}</h3>
+      <ol className="divide-y divide-rule">
+        {items.map((t, i) => (
+          <li key={t} className="flex items-center gap-2 px-3 py-1.5">
+            <span className="font-display w-5 text-lg text-accent">{i + 1}</span>
+            <span className="min-w-0 flex-1 truncate">{t}</span>
+            <button type="button" className="cursor-pointer px-2 py-1 font-bold hover:bg-raised disabled:opacity-30" disabled={i === 0}
+              aria-label={`Move ${t} up`} onClick={() => move(i, -1)}>↑</button>
+            <button type="button" className="cursor-pointer px-2 py-1 font-bold hover:bg-raised disabled:opacity-30" disabled={i === items.length - 1}
+              aria-label={`Move ${t} down`} onClick={() => move(i, 1)}>↓</button>
+            <button type="button" className="cursor-pointer px-2 py-1 font-bold text-bad hover:bg-raised" aria-label={`Remove ${t}`}
+              onClick={() => onChange(items.filter((_, j) => j !== i))}>✕</button>
+          </li>
+        ))}
+      </ol>
+      <div className="flex gap-2 border-t-2 border-ink p-3">
+        <input className="input" value={draft} maxLength={80} placeholder={items.length >= 10 ? 'List is full' : `Add a ${label.toLowerCase()} title`}
+          disabled={items.length >= 10} aria-label={`Add ${label} title`}
+          onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }} />
+        <button type="button" className="btn-ghost" onClick={add} disabled={!draft.trim() || items.length >= 10}>Add</button>
+      </div>
     </div>
   );
 }

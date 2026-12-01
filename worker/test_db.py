@@ -28,7 +28,7 @@ def dsn():
     with psycopg.connect(d, autocommit=True) as c:
         for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
                   'supabase/migrations/0002_functions_rls.sql',
-                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql',
+                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql',
                   'supabase/seed.sql']:
             c.execute((ROOT / f).read_text())
     rate.run_db(d)
@@ -236,3 +236,95 @@ def test_votes_move_rankings_and_brigades_do_not(conn, dsn):
     best, worst = conn.execute('select max(accuracy), min(accuracy) from voter_reputation where universe_id is null and n_gold > 0').fetchone()
     assert best > 0.75   # passed the Meruem vs Zenitsu gold check
     assert worst < 0.75  # brigade accounts also failed the Goku vs Levi gold check
+
+
+# ───────────────────────── Profiles and forum (migration 0005) ─────────────────────────
+
+def named_user(c, name, avatar='https://cdn.discordapp.com/a.png'):
+    uid = uuid.uuid4()
+    c.execute('insert into auth.users (id, raw_user_meta_data) values (%s, %s)',
+              (uid, psycopg.types.json.Jsonb({'full_name': name, 'avatar_url': avatar})))
+    return uid
+
+
+def test_new_accounts_get_name_avatar_and_handle(conn):
+    uid = named_user(conn, 'Stacy W')
+    h, name, av = conn.execute('select handle, display_name, avatar_url from profiles where user_id = %s', (uid,)).fetchone()
+    assert name == 'Stacy W' and av.startswith('https://')
+    assert h.startswith('stacy_w_') and len(h) <= 24
+
+
+def test_profile_edit_validates_and_keeps_order(conn):
+    uid = named_user(conn, 'Edit Me')
+    favs = {'anime': ['Naruto', ' naruto ', 'Bleach', ''], 'manhwa': ['Solo Leveling'], 'junk': ['x']}
+    with As(conn, uid) as s:
+        s.execute('select update_profile(%s, %s, %s, %s)', ('edit_me_1', 'Edit', 'Hi', psycopg.types.json.Jsonb(favs)))
+    got = conn.execute('select handle, favourites from profiles where user_id = %s', (uid,)).fetchone()
+    assert got[0] == 'edit_me_1'
+    assert got[1]['anime'] == ['Naruto', 'Bleach'] and got[1]['manhwa'] == ['Solo Leveling'] and 'junk' not in got[1]
+    with pytest.raises(psycopg.errors.InvalidParameterValue):
+        with As(conn, uid) as s:
+            s.execute('select update_profile(%s, %s, %s, %s)', ('bad handle!', 'x', '', psycopg.types.json.Jsonb({})))
+    with pytest.raises(psycopg.errors.InvalidParameterValue):
+        with As(conn, uid) as s:
+            s.execute('select update_profile(%s, %s, %s, %s)',
+                      ('edit_me_1', 'x', '', psycopg.types.json.Jsonb({'manga': [f't{i}' for i in range(11)]})))
+
+
+def test_profile_shows_top_picks_and_hides_recent_votes_from_others(conn):
+    me, other = named_user(conn, 'Picker'), named_user(conn, 'Viewer')
+    conn.execute("update profiles set created_at = now() - interval '30 days' where user_id in (%s, %s)", (me, other))
+    a, b = vid(conn, 'goku'), vid(conn, 'vegeta')
+    vote(conn, me, a, b, a)
+    handle = conn.execute('select handle from profiles where user_id = %s', (me,)).fetchone()[0]
+    with As(conn, me) as s:
+        mine = s.execute('select get_profile(%s)', (handle,)).fetchone()[0]
+    with As(conn, other) as s:
+        theirs = s.execute('select get_profile(%s)', (handle,)).fetchone()[0]
+    assert mine['votes'] == 1 and mine['top_picks'][0]['slug'] == 'goku' and len(mine['recent']) == 1
+    assert theirs['votes'] == 1 and theirs['top_picks'][0]['slug'] == 'goku' and theirs['recent'] is None
+
+
+def test_forum_post_reply_and_permissions(conn):
+    alice, bob = named_user(conn, 'Alice'), named_user(conn, 'Bob')
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):  # signed out
+        with As(conn) as s:
+            s.execute("select forum_create_thread('general', 'Hello', 'Body')")
+    with As(conn, alice) as s:
+        tid = s.execute("select forum_create_thread('matchups', 'Goku vs Saitama', 'Who wins?')").fetchone()[0]
+    with As(conn, bob) as s:
+        pid = s.execute('select forum_reply(%s, %s)', (tid, 'Saitama')).fetchone()[0]
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):  # cannot delete someone else's thread
+        with As(conn, bob) as s:
+            s.execute("select forum_set_status('thread', %s, 'deleted')", (tid,))
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):  # no direct writes
+        with As(conn, bob) as s:
+            s.execute("insert into forum_posts (thread_id, user_id, body) values (%s, %s, 'x')", (tid, bob))
+    with As(conn) as s:
+        t = s.execute('select forum_thread(%s)', (tid,)).fetchone()[0]
+        listing = s.execute("select forum_list('matchups')").fetchone()[0]
+    assert t['author']['display_name'] == 'Alice' and t['posts'][0]['body'] == 'Saitama'
+    assert any(x['id'] == tid and x['reply_count'] == 1 for x in listing)
+    with As(conn, bob) as s:
+        s.execute("select forum_set_status('post', %s, 'deleted')", (pid,))
+    with As(conn) as s:
+        t = s.execute('select forum_thread(%s)', (tid,)).fetchone()[0]
+    assert t['posts'] == []
+    assert conn.execute('select reply_count from forum_threads where id = %s', (tid,)).fetchone()[0] == 0
+
+
+def test_forum_rate_limits(conn):
+    uid = named_user(conn, 'Spammer')
+    with As(conn, uid) as s:
+        for i in range(5):
+            s.execute("select forum_create_thread('general', %s, 'x')", (f'Thread {i}',))
+    with pytest.raises(psycopg.errors.ProgramLimitExceeded):
+        with As(conn, uid) as s:
+            s.execute("select forum_create_thread('general', 'One more', 'x')")
+    tid = conn.execute('select id from forum_threads where user_id = %s limit 1', (uid,)).fetchone()[0]
+    with As(conn, uid) as s:
+        for i in range(10):
+            s.execute('select forum_reply(%s, %s)', (tid, f'r{i}'))
+    with pytest.raises(psycopg.errors.ProgramLimitExceeded):
+        with As(conn, uid) as s:
+            s.execute('select forum_reply(%s, %s)', (tid, 'too many'))

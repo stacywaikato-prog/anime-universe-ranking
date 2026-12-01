@@ -26,39 +26,66 @@ export function NavToggle({ items }: { items: { href: string; label: string }[] 
       {open && (
         <div id="mobile-nav" className="absolute inset-x-0 top-full flex flex-col border-b-[3px] border-ink bg-bg p-2 md:hidden">
           {links}
-          <Link href="/account" className="px-3 py-2 text-sm font-bold text-muted" onClick={() => setOpen(false)}>Account</Link>
         </div>
       )}
     </>
   );
 }
 
-type Viewer = { handle: string | null; role: string };
+type Viewer = { handle: string | null; display_name: string | null; avatar_url: string | null; role: string };
 
 /** Reads the session in the browser so the shared layout stays static and cacheable at the edge. */
 export function AccountMenu({ live }: { live: boolean }) {
   const router = useRouter();
   const [viewer, setViewer] = useState<Viewer | null | undefined>(undefined);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!live) return;
     const db = supabaseBrowser();
     const load = async (userId: string | undefined) => {
       if (!userId) return setViewer(null);
-      const { data } = await db.from('profiles').select('handle, role').eq('user_id', userId).maybeSingle();
-      setViewer({ handle: data?.handle ?? null, role: data?.role ?? 'member' });
+      const { data } = await db.from('profiles').select('handle, display_name, avatar_url, role').eq('user_id', userId).maybeSingle();
+      setViewer({ handle: data?.handle ?? null, display_name: data?.display_name ?? null, avatar_url: data?.avatar_url ?? null, role: data?.role ?? 'member' });
     };
     db.auth.getSession().then(({ data }: { data: { session: Session | null } }) => load(data.session?.user.id));
     const { data: sub } = db.auth.onAuthStateChange((_e: AuthChangeEvent, session: Session | null) => { load(session?.user.id); });
     return () => sub.subscription.unsubscribe();
   }, [live]);
   if (!live) return <span className="chip">Demo</span>;
-  if (viewer === undefined) return <span className="inline-block h-9 w-20" aria-hidden />;
+  if (viewer === undefined) return <span className="inline-block h-10 w-24" aria-hidden />;
   if (!viewer) return <Link href="/signin" className="btn-ghost">Sign in</Link>;
+  const name = viewer.display_name || viewer.handle || 'Account';
   return (
-    <div className="flex items-center gap-2">
-      {viewer.role !== 'member' && <Link href="/moderate" className="btn-ghost">Moderate</Link>}
-      <Link href="/account" className="btn-ghost">{viewer.handle ?? 'Account'}</Link>
-      <button type="button" className="btn-ghost" onClick={async () => { await signOut(); setViewer(null); router.refresh(); }}>Sign out</button>
+    <div className="relative">
+      <button type="button" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)}
+        className="flex min-h-11 cursor-pointer items-center gap-2 border-2 border-ink bg-surface py-1 pl-1 pr-3 hover:bg-raised">
+        <UserAvatar src={viewer.avatar_url} name={name} size={32} />
+        <span className="hidden max-w-[9rem] truncate text-sm font-bold sm:inline">{name}</span>
+        <svg aria-hidden viewBox="0 0 12 8" className="h-2 w-3"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+      </button>
+      {open && (
+        <div role="menu" className="card absolute right-0 top-full z-50 mt-2 flex w-56 flex-col p-1 text-sm">
+          {viewer.handle && <Link role="menuitem" href={`/u/${viewer.handle}`} onClick={() => setOpen(false)} className="px-3 py-2.5 font-bold hover:bg-raised">My profile</Link>}
+          <Link role="menuitem" href="/account" onClick={() => setOpen(false)} className="px-3 py-2.5 font-bold hover:bg-raised">Edit profile</Link>
+          <Link role="menuitem" href="/rankings" onClick={() => setOpen(false)} className="px-3 py-2.5 font-bold hover:bg-raised">My rankings</Link>
+          {viewer.role !== 'member' && <Link role="menuitem" href="/moderate" onClick={() => setOpen(false)} className="px-3 py-2.5 font-bold hover:bg-raised">Moderate</Link>}
+          <button role="menuitem" type="button" className="cursor-pointer border-t border-rule px-3 py-2.5 text-left font-bold hover:bg-raised"
+            onClick={async () => { await signOut(); setViewer(null); setOpen(false); router.refresh(); }}>Sign out</button>
+        </div>
+      )}
     </div>
+  );
+}
+
+/** Round-free, ink-framed avatar for people (characters use Avatar in ui.tsx). */
+export function UserAvatar({ src, name, size = 40 }: { src: string | null; name: string; size?: number }) {
+  return (
+    <span className="relative grid shrink-0 place-items-center overflow-hidden border-2 border-ink bg-caption font-display text-ink"
+      style={{ width: size, height: size, fontSize: size * 0.5 }}>
+      {src
+        // eslint-disable-next-line @next/next/no-img-element
+        ? <img src={src} alt="" width={size} height={size} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+        : name.slice(0, 1).toUpperCase()}
+    </span>
   );
 }

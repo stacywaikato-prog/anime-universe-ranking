@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { AlertActions, FeatReview } from '@/components/moderation';
 import { IS_LIVE } from '@/lib/config';
@@ -25,6 +26,9 @@ export default async function Moderate() {
     getRoster(),
   ]);
   const name = new Map(roster.characters.flatMap((c) => c.versions.map((v) => [v.id, `${c.name} (${v.label})`] as const)));
+  const postIds = (reports ?? []).filter((r) => r.target_type === 'forum_post').map((r) => Number(r.target_id)).filter(Number.isSafeInteger);
+  const { data: posts } = postIds.length ? await db.from('forum_posts').select('id, thread_id').in('id', postIds) : { data: [] };
+  const postThread = new Map((posts ?? []).map((p: { id: number; thread_id: number }) => [p.id, p.thread_id] as const));
   const evidence = new Map(roster.characters.flatMap((c) => c.versions.map((v) => [v.id, v.entry.dimensions] as const)));
 
   return (
@@ -63,7 +67,15 @@ export default async function Moderate() {
       <section>
         <h2 className="mb-3 text-xl">Reports ({reports?.length ?? 0})</h2>
         <ul className="space-y-2 text-sm">
-          {(reports ?? []).map((r) => <li key={r.id} className="card p-3">{r.target_type} {r.target_id}: {r.reason}</li>)}
+          {(reports ?? []).map((r) => {
+            const href = r.target_type === 'forum_thread' ? `/forum/t/${r.target_id}`
+              : r.target_type === 'forum_post' && postThread.get(Number(r.target_id)) ? `/forum/t/${postThread.get(Number(r.target_id))}#post-${r.target_id}` : null;
+            return (
+              <li key={r.id} className="card p-3">
+                {href ? <Link className="link" href={href}>{r.target_type.replace('_', ' ')} {r.target_id}</Link> : <span>{r.target_type} {r.target_id}</span>}: {r.reason}
+              </li>
+            );
+          })}
         </ul>
       </section>
 

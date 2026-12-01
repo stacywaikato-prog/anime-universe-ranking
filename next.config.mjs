@@ -9,7 +9,7 @@ const securityHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "img-src 'self' data: https://s4.anilist.co https://*.supabase.co",
+      "img-src 'self' data: https://s4.anilist.co https://*.supabase.co https://lh3.googleusercontent.com https://cdn.discordapp.com",
       "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''),
       "style-src 'self' 'unsafe-inline'",
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
