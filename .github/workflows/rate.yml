@@ -1,0 +1,24 @@
+name: Nightly rating refit
+# Lives on main because GitHub only runs scheduled and manual workflows from the default branch.
+# It runs the rating worker from the rebuild branch, where the site's code is.
+on:
+  schedule:
+    - cron: '17 14 * * *'   # 14:17 UTC = 03:17 NZDT
+  workflow_dispatch: {}
+concurrency: { group: rating, cancel-in-progress: false }
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: rebuild }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r worker/requirements.txt
+      - name: Refit scores
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REVALIDATE_URL: ${{ secrets.REVALIDATE_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: python worker/rate.py --db "$DATABASE_URL"
