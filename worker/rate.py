@@ -226,9 +226,13 @@ def run_db(dsn: str, today: date | None = None):
         trust = {}
         for uid, age, strikes, days, unis, nv in cur.fetchall():
             trust[uid] = trust_score(float(age), days, unis, nv, strikes)
+        # Deleted accounts: their votes live on under an unlinked id with the trust they had.
+        cur.execute('select voter_id, trust_score from retired_voters')
+        retired = dict(cur.fetchall())
         # executemany pipelines the writes: one network round trip per batch, not per row
         cur.executemany('update profiles set trust_score = %s where user_id = %s',
                         [(t, uid) for uid, t in trust.items()])
+        trust.update(retired)
 
         cur.execute("""
           select v.user_id, c.universe_id,

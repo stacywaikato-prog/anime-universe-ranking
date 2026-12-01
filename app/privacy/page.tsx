@@ -13,7 +13,10 @@ export default function Privacy() {
         characters you pick most often. Rankings are private unless you make them unlisted (link only) or public.</p>
       <p>Your profile (display name, handle, picture from Discord or Google, bio and favourite series) and your forum posts are public.
         Your email address is never shown.</p>
-      <p>You can download everything we hold about you, or delete your account and all of it, from your <Link className="link" href="/account">account page</Link>.
+      <p>You can download everything we hold about you, or delete your account, from your <Link className="link" href="/account">account page</Link>.
+        Deleting removes your profile, rankings, forum threads and posts (including replies in your threads), and evidence still under review.
+        Your votes and any evidence already approved stay, because they are part of the published rankings, but they are permanently
+        unlinked from you: they are moved to a random id that cannot be traced back to you.
         This follows the New Zealand Privacy Act 2020 and the GDPR.</p>
       <p>Analytics, if enabled, record page views and feature use without advertising cookies.</p>
     </article>

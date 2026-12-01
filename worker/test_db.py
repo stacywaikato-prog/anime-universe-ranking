@@ -28,7 +28,7 @@ def dsn():
     with psycopg.connect(d, autocommit=True) as c:
         for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
                   'supabase/migrations/0002_functions_rls.sql',
-                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql',
+                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql',
                   'supabase/seed.sql']:
             c.execute((ROOT / f).read_text())
     rate.run_db(d)
@@ -345,3 +345,31 @@ def test_character_avatar_replaces_sign_in_photo(conn):
     with As(conn) as s:
         p = s.execute('select get_profile(%s)', (handle,)).fetchone()[0]
     assert p['avatar_url'].startswith('https://lh3') and p['signin_avatar_url'] is None
+
+
+def test_deleting_account_keeps_votes_unlinked_and_removes_the_rest(conn):
+    uid = named_user(conn, 'Leaving Soon')
+    conn.execute("update profiles set created_at = now() - interval '30 days', trust_score = 0.8 where user_id = %s", (uid,))
+    a, b = vid(conn, 'goku'), vid(conn, 'vegeta')
+    vote(conn, uid, a, b, a)
+    with As(conn, uid) as s:
+        tid = s.execute("select forum_create_thread('general', 'Bye thread', 'x')").fetchone()[0]
+    conn.execute("""insert into feats (version_id, dimension, description, source_ref, submitted_by, status)
+                    values (%s, 'overall', 'pending feat', 'ch 1', %s, 'pending'),
+                           (%s, 'overall', 'approved feat', 'ch 2', %s, 'approved')""", (a, uid, a, uid))
+    before = conn.execute('select count(*) from votes_pairwise where a_version = %s and b_version = %s', (min(a, b), max(a, b))).fetchone()[0]
+
+    conn.execute('delete from auth.users where id = %s', (uid,))
+
+    assert conn.execute('select count(*) from votes_pairwise where a_version = %s and b_version = %s', (min(a, b), max(a, b))).fetchone()[0] == before
+    assert conn.execute('select count(*) from votes_pairwise where user_id = %s', (uid,)).fetchone()[0] == 0
+    tomb = conn.execute("""select v.user_id, r.trust_score from votes_pairwise v join retired_voters r on r.voter_id = v.user_id
+                            where v.a_version = %s and v.b_version = %s order by v.created_at desc limit 1""", (min(a, b), max(a, b))).fetchone()
+    assert tomb is not None and tomb[1] == 0.8
+    assert conn.execute('select count(*) from profiles where user_id = %s', (uid,)).fetchone()[0] == 0
+    assert conn.execute('select count(*) from forum_threads where id = %s', (tid,)).fetchone()[0] == 0
+    feats = conn.execute("select description, submitted_by from feats where description in ('pending feat', 'approved feat')").fetchall()
+    assert feats == [('approved feat', None)]
+    with As(conn) as s:  # clients can't see the mapping table
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            s.execute('select * from retired_voters')

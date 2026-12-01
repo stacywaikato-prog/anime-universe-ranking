@@ -76,11 +76,11 @@ export function AccountForm({ initial }: {
 
       <section className="card space-y-3 p-5">
         <h2 className="text-3xl">Your data</h2>
-        <p className="text-muted">Download a copy of everything we hold about you, or delete your account.</p>
+        <p className="text-muted">Download a copy of everything we hold about you, or delete your account. Deleting removes your profile, rankings, forum threads and posts, and evidence still under review. Your votes stay in the rankings but are permanently unlinked from you, so nobody (including us) can trace them back.</p>
         <div className="flex flex-wrap gap-3">
           <a className="btn-ghost" href="/api/account/export">Download my data (JSON)</a>
           <button type="button" className="btn-ghost text-bad" onClick={async () => {
-            if (!confirm('Delete your account, votes, rankings and forum posts permanently? This cannot be undone.')) return;
+            if (!confirm('Delete your account permanently? Your profile, rankings, forum threads and posts are deleted. Your votes stay in the rankings but are no longer linked to you. This cannot be undone.')) return;
             const res = await fetch('/api/account/delete', { method: 'POST' });
             if (res.ok) { await supabaseBrowser().auth.signOut(); router.push('/'); } else setMsg({ ok: false, text: 'Could not delete the account. Try again.' });
           }}>Delete my account</button>
