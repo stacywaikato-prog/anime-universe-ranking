@@ -226,7 +226,9 @@ def run_db(dsn: str, today: date | None = None):
         trust = {}
         for uid, age, strikes, days, unis, nv in cur.fetchall():
             trust[uid] = trust_score(float(age), days, unis, nv, strikes)
-            cur.execute('update profiles set trust_score = %s where user_id = %s', (trust[uid], uid))
+        # executemany pipelines the writes: one network round trip per batch, not per row
+        cur.executemany('update profiles set trust_score = %s where user_id = %s',
+                        [(t, uid) for uid, t in trust.items()])
 
         cur.execute("""
           select v.user_id, c.universe_id,
@@ -240,17 +242,20 @@ def run_db(dsn: str, today: date | None = None):
            where not v.superseded
            group by grouping sets ((v.user_id, c.universe_id), (v.user_id))""")
         rep = {}
+        rep_rows = []
         for uid, uni, correct, total in cur.fetchall():
             # the universe join doubles each vote in the overall grouping; halve it
             if uni is None:
                 correct, total = correct // 2, total // 2
             acc, weight = reputation(correct, total)
             rep[(uid, uni)] = (weight, total)
-            cur.execute("""insert into voter_reputation (user_id, universe_id, accuracy, n_gold, updated_at)
+            rep_rows.append((uid, uni, acc, total))
+        if rep_rows:
+            cur.executemany("""insert into voter_reputation (user_id, universe_id, accuracy, n_gold, updated_at)
                            values (%s, %s, %s, %s, now())
                            on conflict (user_id, universe_id) do update
                            set accuracy = excluded.accuracy, n_gold = excluded.n_gold, updated_at = now()""",
-                        (uid, uni, acc, total))
+                            rep_rows)
 
         def rep_weight(uid, uni):
             w, n_ = rep.get((uid, uni), (None, 0))
@@ -310,18 +315,22 @@ def run_db(dsn: str, today: date | None = None):
         # 5. Write results.
         cur.execute('delete from dimension_scores where source in (%s, %s)', ('posterior', 'community'))
         char_of = {v['id']: v['character_id'] for v in versions}
+        score_rows, history_rows, board_rows = [], [], []
         for vid, e in entries.items():
             for d, s in e['dimensions'].items():
                 sigma = (s['high'] - s['low']) / (2 * M.Z80)
-                cur.execute("""insert into dimension_scores (version_id, dimension, source, mu, sigma, n_votes)
-                               values (%s, %s, 'posterior', %s, %s, %s)""", (vid, d, s['mu'], sigma, e['n_votes']))
+                score_rows.append((vid, d, 'posterior', s['mu'], sigma, e['n_votes']))
                 if s['community'] is not None:
-                    cur.execute("""insert into dimension_scores (version_id, dimension, source, mu, sigma, n_votes)
-                                   values (%s, %s, 'community', %s, %s, %s)""", (vid, d, s['community'], sigma, e['n_votes']))
-                cur.execute("""insert into score_history (run_id, version_id, dimension, mu, sigma, rank)
-                               values (%s, %s, %s, %s, %s, %s)""",
-                            (run_id, vid, d, s['mu'], sigma, e['rank'] if d == 'overall' else None))
-            cur.execute("""insert into leaderboard_entries (version_id, character_id, rank, overall, overall_low, overall_high,
+                    score_rows.append((vid, d, 'community', s['community'], sigma, e['n_votes']))
+                history_rows.append((run_id, vid, d, s['mu'], sigma, e['rank'] if d == 'overall' else None))
+            board_rows.append((vid, char_of[vid], e['rank'], e['overall'], e['overall_low'], e['overall_high'],
+                               e['power_rating'], e['community_rating'], e['lore_rating'], e['lore_gap'], e['confidence'],
+                               e['dispute'], e['tier'], e['rank_change_7d'], e['n_votes'], json.dumps(e['dimensions'])))
+        cur.executemany("""insert into dimension_scores (version_id, dimension, source, mu, sigma, n_votes)
+                           values (%s, %s, %s, %s, %s, %s)""", score_rows)
+        cur.executemany("""insert into score_history (run_id, version_id, dimension, mu, sigma, rank)
+                           values (%s, %s, %s, %s, %s, %s)""", history_rows)
+        cur.executemany("""insert into leaderboard_entries (version_id, character_id, rank, overall, overall_low, overall_high,
                              power_rating, community_rating, lore_rating, lore_gap, confidence, dispute, tier,
                              rank_change_7d, n_votes, dimensions, updated_at)
                            values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
@@ -331,10 +340,10 @@ def run_db(dsn: str, today: date | None = None):
                              community_rating = excluded.community_rating, lore_rating = excluded.lore_rating,
                              lore_gap = excluded.lore_gap, confidence = excluded.confidence, dispute = excluded.dispute,
                              tier = excluded.tier, rank_change_7d = excluded.rank_change_7d, n_votes = excluded.n_votes,
-                             dimensions = excluded.dimensions, updated_at = now()""",
-                        (vid, char_of[vid], e['rank'], e['overall'], e['overall_low'], e['overall_high'],
-                         e['power_rating'], e['community_rating'], e['lore_rating'], e['lore_gap'], e['confidence'],
-                         e['dispute'], e['tier'], e['rank_change_7d'], e['n_votes'], json.dumps(e['dimensions'])))
+                             dimensions = excluded.dimensions, updated_at = now()""", board_rows)
+        # versions removed from the roster drop off the board instead of lingering with stale scores
+        if entries:
+            cur.execute('delete from leaderboard_entries where not (version_id = any(%s))', (list(entries.keys()),))
         cur.execute('update rating_runs set finished_at = now(), n_votes = %s where id = %s', (len(votes), run_id))
         conn.commit()
     refresh_site()
@@ -352,7 +361,8 @@ def refresh_site():
         return
     req = urllib.request.Request(url, method='POST', headers={'Authorization': f'Bearer {secret}'})
     try:
-        urllib.request.urlopen(req, timeout=15).read()
+        with urllib.request.urlopen(req, timeout=15) as r:
+            print(f'revalidate: HTTP {r.status}')
     except Exception as e:  # scores are saved either way; pages refresh within 10 minutes
         print(f'revalidate failed: {e}', file=sys.stderr)
 

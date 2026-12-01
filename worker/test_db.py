@@ -27,7 +27,9 @@ def dsn():
     d = f'{ADMIN} dbname={DB}'
     with psycopg.connect(d, autocommit=True) as c:
         for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
-                  'supabase/migrations/0002_functions_rls.sql', 'supabase/seed.sql']:
+                  'supabase/migrations/0002_functions_rls.sql',
+                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql',
+                  'supabase/seed.sql']:
             c.execute((ROOT / f).read_text())
     rate.run_db(d)
     return d

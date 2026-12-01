@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { IS_LIVE, SITE_NAME, SITE_URL } from '@/lib/config';
-import { getViewer } from '@/lib/repo';
 import { AccountMenu, NavToggle } from '@/components/nav';
 import './globals.css';
 
@@ -25,8 +24,7 @@ const NAV = [
   ['/about', 'Method'],
 ] as const;
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const viewer = await getViewer().catch(() => null);
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className="min-h-screen">
@@ -39,7 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Link>
             <NavToggle items={NAV.map(([href, label]) => ({ href, label }))} />
             <div className="ml-auto hidden md:block">
-              <AccountMenu live={IS_LIVE} viewer={viewer} />
+              <AccountMenu live={IS_LIVE} />
             </div>
           </nav>
         </header>

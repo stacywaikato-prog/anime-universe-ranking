@@ -74,7 +74,23 @@ async function liveRoster(): Promise<Roster> {
 }
 
 /** The whole roster, cached; the rating worker refreshes it via /api/revalidate after each refit. */
-export const getRoster = unstable_cache(async () => (IS_LIVE ? liveRoster() : demoRoster()), ['roster'], {
+/** Live roster; during a build with the database unreachable, fall back to seed data so the
+ *  deploy still succeeds (pages revalidate with live data within minutes). At runtime errors
+ *  still throw, so a cached good page is kept rather than replaced with stale seed data. */
+async function rosterSafe(): Promise<Roster> {
+  if (!IS_LIVE) return demoRoster();
+  try {
+    return await liveRoster();
+  } catch (e) {
+    if (process.env.NEXT_PHASE === 'phase-production-build') {
+      console.warn('build: database unreachable, using seed data —', e);
+      return demoRoster();
+    }
+    throw e;
+  }
+}
+
+export const getRoster = unstable_cache(rosterSafe, ['roster'], {
   tags: ['roster'],
   revalidate: 600,
 });

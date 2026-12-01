@@ -1,8 +1,10 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { signOut } from '@/lib/client';
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
+import { supabaseBrowser } from '@/lib/supabase/browser';
 
 export function NavToggle({ items }: { items: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
@@ -31,16 +33,32 @@ export function NavToggle({ items }: { items: { href: string; label: string }[] 
   );
 }
 
-export function AccountMenu({ live, viewer }: { live: boolean;
-  viewer: { handle: string | null; email: string | null; role: string } | null }) {
+type Viewer = { handle: string | null; role: string };
+
+/** Reads the session in the browser so the shared layout stays static and cacheable at the edge. */
+export function AccountMenu({ live }: { live: boolean }) {
   const router = useRouter();
+  const [viewer, setViewer] = useState<Viewer | null | undefined>(undefined);
+  useEffect(() => {
+    if (!live) return;
+    const db = supabaseBrowser();
+    const load = async (userId: string | undefined) => {
+      if (!userId) return setViewer(null);
+      const { data } = await db.from('profiles').select('handle, role').eq('user_id', userId).maybeSingle();
+      setViewer({ handle: data?.handle ?? null, role: data?.role ?? 'member' });
+    };
+    db.auth.getSession().then(({ data }: { data: { session: Session | null } }) => load(data.session?.user.id));
+    const { data: sub } = db.auth.onAuthStateChange((_e: AuthChangeEvent, session: Session | null) => { load(session?.user.id); });
+    return () => sub.subscription.unsubscribe();
+  }, [live]);
   if (!live) return <span className="chip">Demo</span>;
+  if (viewer === undefined) return <span className="inline-block h-9 w-20" aria-hidden />;
   if (!viewer) return <Link href="/signin" className="btn-ghost">Sign in</Link>;
   return (
     <div className="flex items-center gap-2">
       {viewer.role !== 'member' && <Link href="/moderate" className="btn-ghost">Moderate</Link>}
       <Link href="/account" className="btn-ghost">{viewer.handle ?? 'Account'}</Link>
-      <button type="button" className="btn-ghost" onClick={async () => { await signOut(); router.refresh(); }}>Sign out</button>
+      <button type="button" className="btn-ghost" onClick={async () => { await signOut(); setViewer(null); router.refresh(); }}>Sign out</button>
     </div>
   );
 }

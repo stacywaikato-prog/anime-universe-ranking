@@ -20,6 +20,8 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
+// Only routes that read the session on the server. Public pages stay static; the browser
+// client refreshes its own token, so running auth on every page view is unnecessary cost.
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|og|.*\\.(?:png|jpg|svg|webp)$).*)'],
+  matcher: ['/account/:path*', '/moderate/:path*', '/rankings/:path*', '/api/account/:path*', '/auth/:path*'],
 };

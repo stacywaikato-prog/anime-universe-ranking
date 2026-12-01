@@ -15,7 +15,13 @@ type SP = Promise<{ v?: string }>;
 export const revalidate = 600;
 
 export async function generateStaticParams() {
-  return (await getRoster()).characters.map((c) => ({ slug: c.slug }));
+  // If the database is unreachable at build time, deploy anyway: pages render on first request.
+  try {
+    return (await getRoster()).characters.map((c) => ({ slug: c.slug }));
+  } catch (e) {
+    console.warn('prerender skipped:', e);
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

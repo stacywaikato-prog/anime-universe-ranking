@@ -7,8 +7,8 @@ import { supabaseBrowser } from '@/lib/supabase/browser';
 export function SignInButtons({ next }: { next: string }) {
   return (
     <div className="flex flex-col gap-3">
-      <button type="button" className="btn-primary" onClick={() => signIn('discord', next)}>Continue with Discord</button>
-      <button type="button" className="btn-ghost" onClick={() => signIn('google', next)}>Continue with Google</button>
+      <button type="button" className="btn-primary" onClick={() => signIn('google', next)}>Continue with Google</button>
+      <button type="button" className="btn-ghost" onClick={() => signIn('discord', next)}>Continue with Discord</button>
     </div>
   );
 }
