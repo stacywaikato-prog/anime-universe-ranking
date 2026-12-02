@@ -1,9 +1,9 @@
-name: Nightly rating refit
+name: Rating refit
 # Lives on main because GitHub only runs scheduled and manual workflows from the default branch.
 # It runs the rating worker from the rebuild branch, where the site's code is.
 on:
   schedule:
-    - cron: '17 14 * * *'   # 14:17 UTC = 03:17 NZDT
+    - cron: '17 * * * *'    # hourly, so the Fan Vote board and Power Index follow votes closely
   workflow_dispatch: {}
 concurrency: { group: rating, cancel-in-progress: false }
 jobs:
