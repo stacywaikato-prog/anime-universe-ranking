@@ -16,6 +16,7 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
   pool: VersionRef[]; dimension?: Dimension; compact?: boolean;
 }) {
   const [pair, setPair] = useState<Pair | null>(null);
+  const [done, setDone] = useState(false);
   const [result, setResult] = useState<{ picked: number | null; stats: VoteResult } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [needsSignIn, setNeedsSignIn] = useState(false);
@@ -24,10 +25,15 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
   const shownAt = useRef(0);
 
   const load = useCallback(async () => {
-    setResult(null); setError(null);
-    const p = await nextMatchup(pool, dimension, localKnownUniverses());
-    setPair(p);
-    shownAt.current = performance.now();
+    setResult(null); setError(null); setDone(false);
+    try {
+      const p = await nextMatchup(pool, dimension, localKnownUniverses());
+      if (!p) { setPair(null); setDone(true); return; }
+      setPair(p);
+      shownAt.current = performance.now();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not load the next fight. Try again.');
+    }
   }, [pool, dimension]);
 
   useEffect(() => { void load(); }, [load]);
@@ -72,6 +78,22 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
       </div>
     );
   }
+  if (done) return (
+    <div className="card space-y-3 p-6" role="status">
+      <p className="font-display text-4xl tracking-wide">You&apos;ve voted on every fight</p>
+      <p className="text-muted">There are no matchups left for this question{localKnownUniverses().length ? ' in the series you picked' : ''}. Try another question or add more series.</p>
+      <div className="flex flex-wrap gap-3">
+        <Link className="btn-primary" href="/leaderboard">See the leaderboard</Link>
+        <Link className="btn-ghost" href="/vote">Change question</Link>
+      </div>
+    </div>
+  );
+  if (!pair && error) return (
+    <div className="card space-y-3 p-6" role="alert">
+      <p className="font-bold">{error}</p>
+      <button type="button" className="btn-primary" onClick={() => void load()}>Try again</button>
+    </div>
+  );
   if (!pair) return <div className={`tone-light border-[3px] border-ink opacity-40 ${compact ? 'h-80' : 'h-[28rem]'}`} aria-busy="true" aria-label="Loading matchup" />;
 
   const total = result ? result.stats.a_wins + result.stats.b_wins + result.stats.ties : 0;

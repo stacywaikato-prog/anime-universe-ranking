@@ -28,7 +28,7 @@ def dsn():
     with psycopg.connect(d, autocommit=True) as c:
         for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
                   'supabase/migrations/0002_functions_rls.sql',
-                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql',
+                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql', 'supabase/migrations/0008_matchup_coverage.sql',
                   'supabase/seed.sql']:
             c.execute((ROOT / f).read_text())
     rate.run_db(d)
@@ -194,12 +194,65 @@ def test_feats_need_moderator_review(conn):
         assert s.execute("select status from feats where id = %s", (fid,)).fetchone()[0] == 'approved'
 
 
-def test_next_matchup_returns_close_pair(conn):
+def pool_size(conn, universes=None):
+    q = """select count(*) from character_versions cv join characters c on c.id = cv.character_id
+            join leaderboard_entries le on le.version_id = cv.id where cv.is_default and c.is_combatant"""
+    if universes:
+        q += ' and c.universe_id = any(%s)'
+        return conn.execute(q, (universes,)).fetchone()[0]
+    return conn.execute(q).fetchone()[0]
+
+
+def test_matchups_are_main_versions_of_two_different_characters(conn):
     with As(conn) as s:
-        a, b, served = s.execute("select * from next_matchup('overall')").fetchone()
-        assert a != b and served == 'sampler'
-        oa, ob = (s.execute('select overall from leaderboard_entries where version_id = %s', (x,)).fetchone()[0] for x in (a, b))
-        assert abs(oa - ob) < 15
+        for _ in range(30):
+            a, b, served = s.execute("select * from next_matchup('overall')").fetchone()
+            ca, cb = (s.execute('select character_id, is_default from character_versions where id = %s', (x,)).fetchone() for x in (a, b))
+            assert ca[0] != cb[0] and ca[1] and cb[1] and served == 'sampler'
+
+
+def test_signed_in_user_sees_every_pair_once_before_any_repeat(conn):
+    uid = new_user(conn, age_days=60)
+    unis = [r[0] for r in conn.execute("""select c.universe_id from characters c join character_versions cv on cv.character_id = c.id
+                                           where cv.is_default and c.is_combatant group by c.universe_id
+                                           having count(*) >= 2 order by count(*) desc limit 2""").fetchall()]
+    conn.execute('insert into known_universes (user_id, universe_id) select %s, unnest(%s::bigint[])', (uid, unis))
+    n = pool_size(conn, unis)
+    total = n * (n - 1) // 2
+    seen = []
+    for _ in range(total):
+        with As(conn, uid) as s:
+            a, b, _served = s.execute("select * from next_matchup('overall')").fetchone()
+        seen.append((min(a, b), max(a, b)))
+    assert len(set(seen)) == total, 'a pair repeated before all pairs were shown'
+    with As(conn, uid) as s:  # cycle restarts with the pair seen longest ago
+        a, b, _ = s.execute("select * from next_matchup('overall')").fetchone()
+    assert (min(a, b), max(a, b)) == seen[0]
+
+
+def test_voted_pairs_never_come_back_and_all_voted_means_done(conn):
+    uid = new_user(conn, age_days=60)
+    uni = conn.execute("""select c.universe_id from characters c join character_versions cv on cv.character_id = c.id
+                           where cv.is_default and c.is_combatant group by c.universe_id having count(*) = 2 limit 1""").fetchone()
+    if uni is None:
+        pytest.skip('seed has no series with exactly two combatants')
+    conn.execute('insert into known_universes (user_id, universe_id) values (%s, %s)', (uid, uni[0]))
+    with As(conn, uid) as s:
+        a, b, _ = s.execute("select * from next_matchup('overall')").fetchone()
+    vote(conn, uid, a, b, a)
+    with As(conn, uid) as s:
+        assert s.execute("select * from next_matchup('overall')").fetchone() is None
+        assert s.execute("select * from next_matchup('speed')").fetchone() is not None  # other questions still open
+
+
+def test_signed_out_visitors_are_not_shown_excluded_pairs(conn):
+    with As(conn) as s:
+        excluded = []
+        for _ in range(40):
+            a, b, _ = s.execute("select * from next_matchup('overall', %s)", (excluded,)).fetchone()
+            key = f'{min(a, b)}-{max(a, b)}'
+            assert key not in excluded
+            excluded.append(key)
 
 
 def test_votes_move_rankings_and_brigades_do_not(conn, dsn):

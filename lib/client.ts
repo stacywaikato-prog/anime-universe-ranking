@@ -51,26 +51,67 @@ export function localVoteCount() {
 }
 
 /** Next pair to judge. Live: server sampler (close ratings, high uncertainty, known universes, gold checks). */
-export async function nextMatchup(pool: VersionRef[], dimension: Dimension = 'overall', known: number[] = []):
-  Promise<{ a: VersionRef; b: VersionRef; servedBy: 'sampler' | 'gold' } | null> {
+// ───────────── Matchups ─────────────
+// Every pair of characters can come up. A pair is not shown again until every other pair has been
+// shown (then the oldest returns first), and pairs you voted on never return. Signed-in users are
+// tracked on the server; this browser also remembers what it has shown, for signed-out visitors.
+const pairKey = (a: number, b: number) => `${Math.min(a, b)}-${Math.max(a, b)}`;
+const seenKey = (d: Dimension) => `api.seen.${d}`;
+const SEEN_CAP = 500;
+
+function rememberSeen(d: Dimension, a: number, b: number) {
+  const key = pairKey(a, b);
+  const list = LS.get<string[]>(seenKey(d), []).filter((k) => k !== key);
+  list.push(key);
+  LS.set(seenKey(d), list.slice(-SEEN_CAP));
+}
+
+export type Matchup = { a: VersionRef; b: VersionRef; servedBy: 'sampler' | 'gold' };
+
+/** Next fight, or null when every possible pair has been voted on. Throws if the server can't be reached. */
+export async function nextMatchup(pool: VersionRef[], dimension: Dimension = 'overall', known: number[] = []): Promise<Matchup | null> {
   const byId = new Map(pool.map((v) => [v.id, v]));
+  const seen = LS.get<string[]>(seenKey(dimension), []);
+
   if (IS_LIVE) {
-    const { data } = await supabaseBrowser().rpc('next_matchup', { p_dimension: dimension });
-    const row = (data as { a_version: number; b_version: number; served_by: 'sampler' | 'gold' }[] | null)?.[0];
-    const a = row && byId.get(row.a_version), b = row && byId.get(row.b_version);
-    if (a && b) return { a, b, servedBy: row.served_by };
+    // Retry once if the server picks someone this page doesn't know about yet (roster cache is a few minutes behind).
+    const exclude = [...seen];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const { data, error } = await supabaseBrowser().rpc('next_matchup', { p_dimension: dimension, p_exclude: exclude.slice(-SEEN_CAP) });
+      if (error) throw new Error('Could not load the next fight. Check your connection and try again.');
+      const row = (data as { a_version: number; b_version: number; served_by: 'sampler' | 'gold' }[] | null)?.[0];
+      if (!row) return seen.length ? retryWithoutLocalMemory(dimension, pool) : null;
+      const a = byId.get(row.a_version), b = byId.get(row.b_version);
+      if (a && b) { rememberSeen(dimension, a.id, b.id); return { a, b, servedBy: row.served_by }; }
+      exclude.push(pairKey(row.a_version, row.b_version));
+    }
+    throw new Error('Could not load the next fight. Refresh the page and try again.');
   }
-  // Demo (or fallback): same idea in the browser.
+
+  // Demo mode: the same rules, in the browser.
   const candidates = known.length ? pool.filter((v) => known.includes(v.universe_id)) : pool;
-  if (candidates.length < 2) return null;
-  const weights = candidates.map((v) => Math.random() * (1 + v.sigma));
-  const a = candidates[weights.indexOf(Math.max(...weights))];
-  const seen = new Set(LS.get<LocalVote[]>('api.votes', []).filter((v) => v.dimension === dimension)
-    .flatMap((v) => (v.a === a.id ? [v.b] : v.b === a.id ? [v.a] : [])));
-  const near = candidates.filter((v) => v.id !== a.id && !seen.has(v.id) && Math.abs(v.overall - a.overall) < 15);
-  const list = near.length ? near : candidates.filter((v) => v.id !== a.id);
-  const b = list[Math.floor(Math.random() * list.length)];
-  return Math.random() < 0.5 ? { a, b, servedBy: 'sampler' } : { a: b, b: a, servedBy: 'sampler' };
+  const voted = new Set(LS.get<LocalVote[]>('api.votes', []).filter((v) => v.dimension === dimension).map((v) => pairKey(v.a, v.b)));
+  const seenAt = new Map(seen.map((k, i) => [k, i]));  // older = smaller index
+  let best: { a: VersionRef; b: VersionRef; rank: number; age: number } | null = null;
+  for (let i = 0; i < candidates.length; i++) {
+    for (let j = i + 1; j < candidates.length; j++) {
+      const a = candidates[i], b = candidates[j], key = pairKey(a.id, b.id);
+      if (voted.has(key)) continue;
+      const age = seenAt.has(key) ? seenAt.get(key)! : -1;  // unseen (-1) beats any seen pair
+      const weight = (0.35 + Math.exp(-Math.abs(a.overall - b.overall) / 12)) * (1 + (a.sigma + b.sigma) / 20);
+      const rank = -Math.log(1 - Math.random()) / weight;
+      if (!best || age < best.age || (age === best.age && rank < best.rank)) best = { a, b, rank, age };
+    }
+  }
+  if (!best) return null;
+  rememberSeen(dimension, best.a.id, best.b.id);
+  return Math.random() < 0.5 ? { a: best.a, b: best.b, servedBy: 'sampler' } : { a: best.b, b: best.a, servedBy: 'sampler' };
+}
+
+/** Live: everything this browser has seen is excluded. Start a new cycle (oldest first) instead of ending. */
+async function retryWithoutLocalMemory(dimension: Dimension, pool: VersionRef[]): Promise<Matchup | null> {
+  LS.set(seenKey(dimension), []);
+  return nextMatchup(pool, dimension);
 }
 
 // ───────────── Rankings ─────────────
