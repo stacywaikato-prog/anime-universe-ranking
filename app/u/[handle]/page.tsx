@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { UserAvatar } from '@/components/nav';
 import { IS_LIVE } from '@/lib/config';
 import { FAVOURITE_KINDS, categoryLabel, timeAgo } from '@/lib/social';
-import { forumByUser, getProfile } from '@/lib/social-server';
+import { forumByUser, getMyHandle, getProfile } from '@/lib/social-server';
 
 type Params = Promise<{ handle: string }>;
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ProfilePage({ params }: { params: Params }) {
   const { handle } = await params;
   if (!IS_LIVE) return <p className="text-muted">Profiles need the live site.</p>;
-  const [p, threads] = await Promise.all([getProfile(handle), forumByUser(handle)]);
+  const [p, threads, me] = await Promise.all([getProfile(handle), forumByUser(handle), getMyHandle().catch(() => null)]);
   if (!p) notFound();
   const name = p.display_name || p.handle;
   const favCount = FAVOURITE_KINDS.reduce((n, [k]) => n + (p.favourites[k]?.length ?? 0), 0);
@@ -44,7 +44,11 @@ export default async function ProfilePage({ params }: { params: Params }) {
               </div>
             ))}
           </dl>
-          {p.is_owner && <Link href="/account" className="btn-primary">Edit profile</Link>}
+          <div className="flex flex-wrap gap-3">
+            <Link href={`/u/${p.handle}/ranking`} className="btn-ghost">{p.is_owner ? 'My ranking' : 'Their ranking'}</Link>
+            {me && !p.is_owner && <Link href={`/versus?a=${me}&b=${p.handle}`} className="btn-primary">Compare with me</Link>}
+            {p.is_owner && <Link href="/account" className="btn-primary">Edit profile</Link>}
+          </div>
         </div>
       </header>
 

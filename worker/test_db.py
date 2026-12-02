@@ -28,7 +28,7 @@ def dsn():
     with psycopg.connect(d, autocommit=True) as c:
         for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
                   'supabase/migrations/0002_functions_rls.sql',
-                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql', 'supabase/migrations/0008_matchup_coverage.sql',
+                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql', 'supabase/migrations/0008_matchup_coverage.sql', 'supabase/migrations/0009_fan_rankings.sql',
                   'supabase/seed.sql']:
             c.execute((ROOT / f).read_text())
     rate.run_db(d)
@@ -286,6 +286,11 @@ def test_votes_move_rankings_and_brigades_do_not(conn, dsn):
     community = conn.execute("""select mu from dimension_scores where version_id = %s and dimension = 'overall'
                                 and source = 'community'""", (tanjiro,)).fetchone()
     assert community is not None
+    # Fan Vote board: votes-only ratings stored, and the crowd's pick ranks above the loser.
+    t_fan, m_fan = (conn.execute('select fan_mu, fan_n, fan_rank from leaderboard_entries where version_id = %s', (x,)).fetchone()
+                    for x in (tanjiro, muzan))
+    assert t_fan[1] >= 40 and m_fan[1] >= 40 and t_fan[0] > m_fan[0]
+    assert t_fan[2] is not None and m_fan[2] is not None and t_fan[2] < m_fan[2]
     best, worst = conn.execute('select max(accuracy), min(accuracy) from voter_reputation where universe_id is null and n_gold > 0').fetchone()
     assert best > 0.75   # passed the Meruem vs Zenitsu gold check
     assert worst < 0.75  # brigade accounts also failed the Goku vs Levi gold check
@@ -426,3 +431,53 @@ def test_deleting_account_keeps_votes_unlinked_and_removes_the_rest(conn):
     with As(conn) as s:  # clients can't see the mapping table
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             s.execute('select * from retired_voters')
+
+
+# ───────────────────────── Fan rankings and comparisons (migration 0009) ─────────────────────────
+
+def voter_with_handle(conn, name):
+    uid = named_user(conn, name)
+    conn.execute("update profiles set created_at = now() - interval '60 days' where user_id = %s", (uid,))
+    return uid, conn.execute('select handle from profiles where user_id = %s', (uid,)).fetchone()[0]
+
+
+def test_personal_ranking_follows_your_own_votes(conn):
+    uid, handle = voter_with_handle(conn, 'Ranker One')
+    goku, vegeta, levi = vid(conn, 'goku'), vid(conn, 'vegeta'), vid(conn, 'levi-ackerman')
+    vote(conn, uid, levi, goku, levi)      # deliberately against the evidence
+    vote(conn, uid, levi, vegeta, levi)
+    vote(conn, uid, goku, vegeta, goku)
+    with As(conn) as s:
+        r = s.execute('select get_vote_ranking(%s)', (handle,)).fetchone()[0]
+    order = [x['slug'] for x in r['rows']]
+    assert order == ['levi-ackerman', 'goku', 'vegeta']
+    assert r['rows'][0]['wins'] == 2 and r['rows'][0]['games'] == 2 and r['votes'] == 3
+
+
+def test_compare_two_people_agreement_and_privacy(conn):
+    a, ha = voter_with_handle(conn, 'Agree A')
+    b, hb = voter_with_handle(conn, 'Agree B')
+    goku, vegeta, levi = vid(conn, 'goku'), vid(conn, 'vegeta'), vid(conn, 'levi-ackerman')
+    for u in (a, b):
+        vote(conn, u, goku, vegeta, goku)
+        vote(conn, u, goku, levi, goku)
+    vote(conn, a, vegeta, levi, vegeta)
+    vote(conn, b, vegeta, levi, levi)       # one disagreement
+    with As(conn) as s:
+        c = s.execute('select compare_rankings(%s, %s)', (ha, hb)).fetchone()[0]
+    assert c['together']['shared'] == 3 and c['together']['pairs'] == 3
+    assert c['together']['agreement'] == 67  # 2 of 3 character pairs ordered the same way
+    rows = {x['slug']: x for x in c['rows']}
+    assert rows['goku']['a_rank'] == 1 and rows['goku']['b_rank'] == 1
+    assert rows['vegeta']['gap'] == 1
+    # B hides their rankings: others can't compare, B still can.
+    with As(conn, b) as s:
+        s.execute('select set_rankings_private(true)')
+    with As(conn, a) as s:
+        assert s.execute('select compare_rankings(%s, %s)', (ha, hb)).fetchone()[0] is None
+        assert s.execute('select get_vote_ranking(%s)', (hb,)).fetchone()[0] is None
+    with As(conn, b) as s:
+        assert s.execute('select get_vote_ranking(%s)', (hb,)).fetchone()[0] is not None
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):  # raw votes stay private
+        with As(conn, a) as s:
+            s.execute('select * from personal_ranking(%s)', (b,))

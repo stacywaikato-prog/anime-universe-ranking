@@ -9,8 +9,9 @@ export default function Privacy() {
       <h1 className="text-5xl sm:text-6xl">Privacy</h1>
       <p>We store what we need to count your votes fairly: your sign-in identity from Discord or Google, your votes, rankings,
         submitted evidence, comments, forum posts, your profile, and a trust score computed from your account&apos;s activity. We do not sell data or use it to train models.</p>
-      <p>Your individual votes are private. Others see totals, and your public profile shows how many votes you have cast and the
-        characters you pick most often. Rankings are private unless you make them unlisted (link only) or public.</p>
+      <p>Your individual votes are private. Others see totals, and your public profile shows how many votes you have cast, the
+        characters you pick most often, and the ranking worked out from your votes, which others can compare with theirs. You can
+        hide your ranking on your profile settings; your individual votes are never shown either way. Rankings are private unless you make them unlisted (link only) or public.</p>
       <p>Your profile (display name, handle, picture from Discord or Google, bio and favourite series) and your forum posts are public.
         Your email address is never shown.</p>
       <p>You can download everything we hold about you, or delete your account, from your <Link className="link" href="/account">account page</Link>.

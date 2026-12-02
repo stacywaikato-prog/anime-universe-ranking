@@ -23,5 +23,5 @@ export async function middleware(request: NextRequest) {
 // Only routes that read the session on the server. Public pages stay static; the browser
 // client refreshes its own token, so running auth on every page view is unnecessary cost.
 export const config = {
-  matcher: ['/account/:path*', '/moderate/:path*', '/rankings/:path*', '/forum/:path*', '/u/:path*', '/api/account/:path*', '/auth/:path*'],
+  matcher: ['/account/:path*', '/moderate/:path*', '/rankings/:path*', '/forum/:path*', '/u/:path*', '/versus', '/leaderboard/fans', '/api/account/:path*', '/auth/:path*'],
 };

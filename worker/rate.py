@@ -21,6 +21,7 @@ import model as M
 
 DIMENSIONS = ['overall', 'attack', 'speed', 'durability', 'intelligence', 'battle_iq', 'hax', 'reality', 'immortality']
 COMMUNITY_MIN_VOTES = 10          # below this, no community rating is shown
+FAN_MIN_VOTES = 5                 # below this, a character is listed as 'needs more votes' on the Fan Vote board
 COMMUNITY_PRIOR_SIGMA = 4.0       # logits; weak prior for the votes-only fit
 TIER_INDEX = {'S+': 0, 'S': 1, 'A': 2, 'B': 3, 'C': 4, 'D': 5}
 
@@ -111,18 +112,28 @@ def compute(versions, evidence, votes, rankings=(), tier_lists=(), approved_feat
             c = None
             if comm is not None and comm.n_obs[k] >= COMMUNITY_MIN_VOTES:
                 c = float(comm.pi[k])
+            fan = None  # votes-only fit for every character with any votes (Fan Vote leaderboard)
+            if comm is not None and comm.n_obs[k] > 0:
+                fm, fs = float(comm.pi[k]), float(comm.pi_sigma[k])
+                fl, fh = M.interval(fm, fs)
+                fan = {'mu': round(fm, 1), 'low': round(fl, 1), 'high': round(fh, 1), 'n': int(comm.n_obs[k])}
             results.setdefault(v['id'], {})[dim] = {
                 'mu': round(m, 1), 'sigma': round(s, 2), 'low': round(low, 1), 'high': round(high, 1),
                 'power': round(float(mu_pi[k]), 1), 'power_sigma': float(sg_pi[k]),
                 'community': None if c is None else round(c, 1),
                 'n_votes': int(post.n_obs[k]),
                 'split': float(np.mean(split[v['id']])) if split[v['id']] else 0.0,
+                'fan': fan,
             }
 
     # Ranks: one entry per character (its default version), combatants only.
     ranked = sorted((v for v in versions if v['is_default'] and v['is_combatant']),
                     key=lambda v: -results[v['id']]['overall']['mu'])
     rank = {v['id']: r + 1 for r, v in enumerate(ranked)}
+    # Fan Vote ranks: same set, votes only, once a character has FAN_MIN_VOTES votes.
+    fan_ranked = sorted((v for v in ranked if (results[v['id']]['overall']['fan'] or {}).get('n', 0) >= FAN_MIN_VOTES),
+                        key=lambda v: -results[v['id']]['overall']['fan']['mu'])
+    fan_rank = {v['id']: r + 1 for r, v in enumerate(fan_ranked)}
 
     entries = {}
     for v in versions:
@@ -139,6 +150,9 @@ def compute(versions, evidence, votes, rankings=(), tier_lists=(), approved_feat
             'tier': M.tier_label(o['mu'], o['sigma']),
             'rank_change_7d': (prev_ranks[v['id']] - rank[v['id']]) if v['id'] in prev_ranks and v['id'] in rank else None,
             'n_votes': o['n_votes'],
+            'fan_mu': (o['fan'] or {}).get('mu'), 'fan_low': (o['fan'] or {}).get('low'),
+            'fan_high': (o['fan'] or {}).get('high'), 'fan_n': (o['fan'] or {}).get('n', 0),
+            'fan_rank': fan_rank.get(v['id']),
             'dimensions': {d: {k: results[v['id']][d][k] for k in ('mu', 'low', 'high', 'power', 'community')}
                            for d in DIMENSIONS},
         }
@@ -329,22 +343,25 @@ def run_db(dsn: str, today: date | None = None):
                 history_rows.append((run_id, vid, d, s['mu'], sigma, e['rank'] if d == 'overall' else None))
             board_rows.append((vid, char_of[vid], e['rank'], e['overall'], e['overall_low'], e['overall_high'],
                                e['power_rating'], e['community_rating'], e['lore_rating'], e['lore_gap'], e['confidence'],
-                               e['dispute'], e['tier'], e['rank_change_7d'], e['n_votes'], json.dumps(e['dimensions'])))
+                               e['dispute'], e['tier'], e['rank_change_7d'], e['n_votes'], json.dumps(e['dimensions']),
+                               e['fan_mu'], e['fan_low'], e['fan_high'], e['fan_n'], e['fan_rank']))
         cur.executemany("""insert into dimension_scores (version_id, dimension, source, mu, sigma, n_votes)
                            values (%s, %s, %s, %s, %s, %s)""", score_rows)
         cur.executemany("""insert into score_history (run_id, version_id, dimension, mu, sigma, rank)
                            values (%s, %s, %s, %s, %s, %s)""", history_rows)
         cur.executemany("""insert into leaderboard_entries (version_id, character_id, rank, overall, overall_low, overall_high,
                              power_rating, community_rating, lore_rating, lore_gap, confidence, dispute, tier,
-                             rank_change_7d, n_votes, dimensions, updated_at)
-                           values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
+                             rank_change_7d, n_votes, dimensions, fan_mu, fan_low, fan_high, fan_n, fan_rank, updated_at)
+                           values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
                            on conflict (version_id) do update set
                              rank = excluded.rank, overall = excluded.overall, overall_low = excluded.overall_low,
                              overall_high = excluded.overall_high, power_rating = excluded.power_rating,
                              community_rating = excluded.community_rating, lore_rating = excluded.lore_rating,
                              lore_gap = excluded.lore_gap, confidence = excluded.confidence, dispute = excluded.dispute,
                              tier = excluded.tier, rank_change_7d = excluded.rank_change_7d, n_votes = excluded.n_votes,
-                             dimensions = excluded.dimensions, updated_at = now()""", board_rows)
+                             dimensions = excluded.dimensions, fan_mu = excluded.fan_mu, fan_low = excluded.fan_low,
+                             fan_high = excluded.fan_high, fan_n = excluded.fan_n, fan_rank = excluded.fan_rank,
+                             updated_at = now()""", board_rows)
         # versions removed from the roster drop off the board instead of lingering with stale scores
         if entries:
             cur.execute('delete from leaderboard_entries where not (version_id = any(%s))', (list(entries.keys()),))

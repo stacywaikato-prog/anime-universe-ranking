@@ -63,6 +63,23 @@ export async function setAvatar(characterId: number | null) {
   if (error) fail(error);
 }
 
+export type RankOwner = { handle: string; display_name: string | null; avatar_url: string | null; is_owner: boolean; private: boolean; votes: number };
+export type VoteRanking = RankOwner & {
+  rows: { rank: number; slug: string; name: string; image_url: string | null; universe: string; rating: number;
+          games: number; wins: number; losses: number; ties: number; fan_rank: number | null; power_rank: number | null }[];
+};
+export type Agreement = { shared: number; pairs: number; agreement: number | null };
+export type Comparison = {
+  a: RankOwner; b: RankOwner; together: Agreement; a_vs_crowd: Agreement; b_vs_crowd: Agreement;
+  rows: { slug: string; name: string; image_url: string | null; universe: string; a_rank: number | null; b_rank: number | null;
+          a_rating: number | null; b_rating: number | null; fan_rank: number | null; gap: number | null }[];
+};
+
+export async function setRankingsPrivate(value: boolean) {
+  const { error } = await supabaseBrowser().rpc('set_rankings_private', { p_private: value });
+  if (error) fail(error);
+}
+
 export async function createThread(category: ForumCategory, title: string, body: string): Promise<number> {
   const { data, error } = await supabaseBrowser().rpc('forum_create_thread', { p_category: category, p_title: title, p_body: body });
   if (error) fail(error);

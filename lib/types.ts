@@ -53,6 +53,12 @@ export type Entry = {
   rank_change_7d: number | null;
   n_votes: number;
   dimensions: Record<Dimension, DimensionScore>;
+  /** Fan Vote leaderboard: votes only. fan_rank is null until a character has enough votes. */
+  fan_mu?: number | null;
+  fan_low?: number | null;
+  fan_high?: number | null;
+  fan_n?: number;
+  fan_rank?: number | null;
 };
 
 export type Universe = { id: number; slug: string; name: string; cosmology: string };

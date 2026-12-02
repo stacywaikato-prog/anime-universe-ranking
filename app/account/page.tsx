@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { AccountForm, AvatarPicker, type AvatarOption } from '@/components/account';
+import { AccountForm, AvatarPicker, RankingPrivacy, type AvatarOption } from '@/components/account';
 import { IS_LIVE } from '@/lib/config';
 import { getRoster, getViewer } from '@/lib/repo';
 import { getProfile } from '@/lib/social-server';
@@ -28,6 +28,7 @@ export default async function Account() {
       </header>
       <AvatarPicker options={options} current={profile?.avatar_character_id ?? null}
         signinPhoto={profile?.signin_avatar_url ?? null} name={profile?.display_name || viewer.handle || 'You'} />
+      <RankingPrivacy initial={viewer.rankingsPrivate ?? false} />
       <AccountForm initial={{
         handle: viewer.handle ?? '', display_name: profile?.display_name ?? null,
         bio: profile?.bio ?? null, favourites: profile?.favourites ?? {},

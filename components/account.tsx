@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { signIn } from '@/lib/client';
 import { supabaseBrowser } from '@/lib/supabase/browser';
-import { FAVOURITE_KINDS, setAvatar, updateProfile, type Favourites } from '@/lib/social';
+import { FAVOURITE_KINDS, setAvatar, setRankingsPrivate, updateProfile, type Favourites } from '@/lib/social';
 import { UserAvatar } from './nav';
 
 export function SignInButtons({ next }: { next: string }) {
@@ -183,6 +183,30 @@ export function AvatarPicker({ options, current, signinPhoto, name }: {
         {!shown.length && <li className="col-span-full text-muted">No characters match “{query}”.</li>}
       </ul>
       <p className="text-xs text-faint">Character art courtesy of AniList; characters belong to their rights holders.</p>
+    </section>
+  );
+}
+
+/** Whether others can see and compare your ranking. Saves on change. */
+export function RankingPrivacy({ initial }: { initial: boolean }) {
+  const [priv, setPriv] = useState(initial);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  return (
+    <section className="card space-y-3 p-5">
+      <h2 className="text-3xl">Ranking privacy</h2>
+      <label className="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" className="mt-1 h-5 w-5 accent-[var(--color-accent)]" checked={!priv} onChange={async (e) => {
+          const next = !e.target.checked;
+          setPriv(next); setMsg(null);
+          try { await setRankingsPrivate(next); setMsg({ ok: true, text: next ? 'Your ranking is now private.' : 'Your ranking is now public.' }); }
+          catch (err) { setPriv(!next); setMsg({ ok: false, text: err instanceof Error ? err.message : 'Could not save. Try again.' }); }
+        }} />
+        <span>
+          <span className="block font-bold">Let others see and compare my ranking</span>
+          <span className="block text-sm text-muted">Shows the ranking built from your votes and lets people compare with you. Your individual votes are never shown either way.</span>
+        </span>
+      </label>
+      {msg && <p role="status" className={msg.ok ? 'font-bold text-good' : 'font-bold text-bad'}>{msg.text}</p>}
     </section>
   );
 }

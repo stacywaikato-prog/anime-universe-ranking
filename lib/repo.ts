@@ -159,7 +159,8 @@ export async function getViewer() {
   const db = await supabaseServer();
   const { data: { user } } = await db.auth.getUser();
   if (!user) return null;
-  const { data: profile } = await db.from('profiles').select('handle, role, trust_score').eq('user_id', user.id).single();
+  const { data: profile } = await db.from('profiles').select('handle, role, trust_score, rankings_private').eq('user_id', user.id).single();
   return { id: user.id, email: user.email ?? null, handle: profile?.handle ?? null,
-           role: (profile?.role ?? 'member') as 'member' | 'moderator' | 'admin', trust: profile?.trust_score ?? 0.3 };
+           role: (profile?.role ?? 'member') as 'member' | 'moderator' | 'admin', trust: profile?.trust_score ?? 0.3,
+           rankingsPrivate: (profile?.rankings_private ?? false) as boolean };
 }

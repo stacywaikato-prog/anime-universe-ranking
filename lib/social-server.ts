@@ -1,7 +1,7 @@
 import 'server-only';
 import { IS_LIVE } from './config';
 import { supabaseServer } from './supabase/server';
-import type { Profile, Thread, ThreadSummary } from './social';
+import type { Comparison, Profile, Thread, ThreadSummary, VoteRanking } from './social';
 
 // Run as the signed-in viewer so "is this mine?" and moderator views come out right.
 export async function getProfile(handle: string): Promise<Profile | null> {
@@ -40,4 +40,18 @@ export async function forumByUser(handle: string): Promise<{ id: number; title: 
   if (!IS_LIVE) return [];
   const { data } = await (await supabaseServer()).rpc('forum_by_user', { p_handle: handle });
   return data ?? [];
+}
+
+export async function getVoteRanking(handle: string): Promise<VoteRanking | null> {
+  if (!IS_LIVE) return null;
+  const { data, error } = await (await supabaseServer()).rpc('get_vote_ranking', { p_handle: handle });
+  if (error) throw new Error(`ranking query failed: ${error.message}`);
+  return data as VoteRanking | null;
+}
+
+export async function compareRankings(a: string, b: string): Promise<Comparison | null> {
+  if (!IS_LIVE) return null;
+  const { data, error } = await (await supabaseServer()).rpc('compare_rankings', { p_a: a, p_b: b });
+  if (error) throw new Error(`comparison query failed: ${error.message}`);
+  return data as Comparison | null;
 }

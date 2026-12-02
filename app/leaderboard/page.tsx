@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BoardTabs } from '@/components/board-tabs';
 import { Avatar, ClassScale, ConfidenceBadge, DisputeBadge, RankChange, ScoreRange, TierBadge } from '@/components/ui';
 import { getRoster } from '@/lib/repo';
 import { CLASSES, classOf } from '@/lib/scale';
@@ -29,9 +30,10 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
 
   return (
     <div className="space-y-6">
-      <header>
+      <header className="space-y-4">
         <h1 className="text-5xl sm:text-6xl">Leaderboard</h1>
-        <p className="mt-2 text-muted">Sorted by {DIMENSION_LABELS[dim]}. The bar shows the score and its likely range (80%).</p>
+        <BoardTabs current="power" />
+        <p className="text-muted">Power Index: canon evidence and fan votes combined. Sorted by {DIMENSION_LABELS[dim]}. The bar shows the score and its likely range (80%).</p>
       </header>
 
       <form className="card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5" role="search" aria-label="Filter the leaderboard">
