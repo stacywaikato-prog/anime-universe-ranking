@@ -16,6 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -r worker/requirements.txt
+      - name: Fetch news
+        continue-on-error: true   # a broken feed must never block the ranking update
+        run: python worker/news.py --db "$DATABASE_URL"
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Refit scores
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
