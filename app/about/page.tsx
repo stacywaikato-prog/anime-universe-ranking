@@ -50,7 +50,7 @@ export default async function About() {
 
       <section className="space-y-3">
         <h2 className="text-xl text-ink">4. The model</h2>
-        <p>A Bayesian Bradley-Terry model, refitted nightly. Each version has a strength. The evidence score is the prior;
+        <p>A Bayesian Bradley-Terry model, refitted every hour. Each version has a strength. The evidence score is the prior;
           every vote is evidence about the gap between two strengths. With few votes the evidence dominates; with many good
           votes the community does. A version with a tight, well-sourced evidence score is hard to drag around.</p>
         <ul className="list-disc space-y-1 pl-5">

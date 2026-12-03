@@ -1,3 +1,5 @@
+import { NewsList } from '@/components/news';
+import { getNews } from '@/lib/news';
 import Link from 'next/link';
 import { VoteCard } from '@/components/vote-card';
 import { Avatar, ClassScale, DisputeBadge, RankChange, ScoreRange, SectionTitle, TierBadge } from '@/components/ui';
@@ -17,7 +19,8 @@ export default async function Home() {
     Math.abs(b.v.entry.rank_change_7d!) - Math.abs(a.v.entry.rank_change_7d!)).slice(0, 5);
   const disputed = [...ranked].sort((a, b) =>
     (b.v.entry.overall_high - b.v.entry.overall_low) - (a.v.entry.overall_high - a.v.entry.overall_low)).slice(0, 5);
-  const pool = await allRefs({ combatantsOnly: true });
+  const [pool, news] = await Promise.all([allRefs({ combatantsOnly: true }), getNews({ limit: 5 })]);
+  const chars = roster.characters.map((c) => ({ id: c.id, slug: c.slug, name: c.name }));
 
   return (
     <div className="space-y-12">
@@ -64,6 +67,15 @@ export default async function Home() {
         </section>
 
         <aside className="min-w-0 space-y-8">
+          {news.length > 0 && (
+            <section>
+              <div className="mb-3 flex items-baseline justify-between gap-2">
+                <h2 className="text-2xl">Latest news</h2>
+                <Link className="link text-sm" href="/news">All news</Link>
+              </div>
+              <NewsList items={news} characters={chars} compact />
+            </section>
+          )}
           {movers.length > 0 && (
             <section>
               <h2 className="mb-3 text-2xl">Biggest movers this week</h2>

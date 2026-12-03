@@ -37,9 +37,9 @@ export function Radar({ dims, compare }: { dims: Record<Dimension, DimensionScor
   );
 }
 
-/** Score history from each nightly refit. */
+/** Score history from each hourly refit. */
 export function Sparkline({ points }: { points: HistoryPoint[] }) {
-  if (points.length < 2) return <p className="text-sm text-faint">History appears after a few nightly refits.</p>;
+  if (points.length < 2) return <p className="text-sm text-faint">History appears after a few hourly updates.</p>;
   const W = 600, H = 120, pad = 8;
   const ys = points.map((p) => p.mu);
   const lo = Math.min(...ys) - 1, hi = Math.max(...ys) + 1;

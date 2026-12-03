@@ -4,6 +4,7 @@ Needs PG_ADMIN_DSN (superuser on a scratch server), e.g.
   PG_ADMIN_DSN="host=/tmp/pg port=5433 user=postgres" pytest worker/test_db.py
 """
 import json
+import time
 import os
 import pathlib
 import uuid
@@ -28,7 +29,7 @@ def dsn():
     with psycopg.connect(d, autocommit=True) as c:
         for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
                   'supabase/migrations/0002_functions_rls.sql',
-                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql', 'supabase/migrations/0008_matchup_coverage.sql', 'supabase/migrations/0009_fan_rankings.sql',
+                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql', 'supabase/migrations/0008_matchup_coverage.sql', 'supabase/migrations/0009_fan_rankings.sql', 'supabase/migrations/0011_news.sql',
                   'supabase/seed.sql']:
             c.execute((ROOT / f).read_text())
     rate.run_db(d)
@@ -481,3 +482,25 @@ def test_compare_two_people_agreement_and_privacy(conn):
     with pytest.raises(psycopg.errors.InsufficientPrivilege):  # raw votes stay private
         with As(conn, a) as s:
             s.execute('select * from personal_ranking(%s)', (b,))
+
+
+def test_news_worker_saves_tags_dedupes_and_is_read_only(conn, dsn):
+    import news
+    goku_uni = conn.execute("select universe_id from characters where slug = 'goku'").fetchone()[0]
+    uni_name = conn.execute('select name from universes where id = %s', (goku_uni,)).fetchone()[0]
+    date = time.strftime('%a, %d %b %Y %H:%M:%S GMT', time.gmtime(time.time() - 600))
+    feed = f"""<?xml version="1.0"?><rss version="2.0"><channel>
+      <item><title>{uni_name} movie announced, Goku returns</title><link>https://news.example/goku</link>
+        <description>Big news.</description><pubDate>{date}</pubDate></item></channel></rss>""".encode()
+    conn.commit()
+    assert news.run(dsn, fetcher=lambda url: feed) == 1   # same story in every feed is saved once
+    news.run(dsn, fetcher=lambda url: feed)                # and re-running doesn't duplicate it
+    row = conn.execute("select source, universe_ids, character_ids from news_items where url = 'https://news.example/goku'").fetchone()
+    goku = conn.execute("select id from characters where slug = 'goku'").fetchone()[0]
+    assert goku_uni in row[1] and goku in row[2]
+    assert conn.execute('select count(*) from news_items').fetchone()[0] == 1
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        with As(conn) as s:
+            s.execute("insert into news_items (url, title, source, published_at) values ('https://x.y/z', 't', 's', now())")
+    conn.execute('delete from news_items')
+    conn.commit()

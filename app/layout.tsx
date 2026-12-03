@@ -29,6 +29,7 @@ const NAV = [
   ['/universes', 'Universes'],
   ['/rankings', 'Rankings'],
   ['/forum', 'Forum'],
+  ['/news', 'News'],
   ['/about', 'Method'],
 ] as const;
 

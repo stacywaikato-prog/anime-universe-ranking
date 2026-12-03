@@ -1,3 +1,5 @@
+import { NewsList } from '@/components/news';
+import { getCharacterNews } from '@/lib/news';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -43,7 +45,7 @@ export default async function CharacterPage({ params, searchParams }: { params: 
   if (!c) notFound();
   const v = c.versions.find((x) => x.key === sp.v) ?? defaultVersion(c);
   const e = v.entry;
-  const [history, feats, roster] = await Promise.all([getHistory(v.id), getFeats(v.id), getRoster()]);
+  const [history, feats, roster, news] = await Promise.all([getHistory(v.id), getFeats(v.id), getRoster(), getCharacterNews(c.id, c.universe.id)]);
 
   const me = { mu: e.overall, sigma: sigmaOf(e.overall_low, e.overall_high) };
   const others = roster.characters
@@ -177,9 +179,19 @@ export default async function CharacterPage({ params, searchParams }: { params: 
         </section>
       )}
 
+      {news.length > 0 && (
+        <section>
+          <div className="mb-3 flex items-baseline justify-between gap-2">
+            <h2 className="text-2xl">In the news</h2>
+            <Link className="link text-sm" href="/news">All news</Link>
+          </div>
+          <NewsList items={news} characters={roster.characters.map((x) => ({ id: x.id, slug: x.slug, name: x.name }))} />
+        </section>
+      )}
+
       <section>
         <h2 className="mb-3 text-xl">Score history</h2>
-        {IS_LIVE ? <Sparkline points={history} /> : <p className="text-sm text-faint">History is recorded after each nightly refit on the live site.</p>}
+        {IS_LIVE ? <Sparkline points={history} /> : <p className="text-sm text-faint">History is recorded after each hourly update on the live site.</p>}
       </section>
 
       <section>
