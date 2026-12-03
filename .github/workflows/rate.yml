@@ -27,3 +27,9 @@ jobs:
           REVALIDATE_URL: ${{ secrets.REVALIDATE_URL }}
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
         run: python worker/rate.py --db "$DATABASE_URL"
+      - name: Alert on failure
+        if: failure()
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DISCORD_ALERT_WEBHOOK: ${{ secrets.DISCORD_ALERT_WEBHOOK }}
+        run: python worker/alert.py "Hourly update failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
