@@ -3,7 +3,7 @@ name: Rating refit
 # It runs the rating worker from the rebuild branch, where the site's code is.
 on:
   schedule:
-    - cron: '17 * * * *'    # hourly, so the Fan Vote board and Power Index follow votes closely
+    - cron: '47 13 * * *'   # daily backup; the hourly run is started by Supabase's timer (pg_cron)
   workflow_dispatch: {}
 concurrency: { group: rating, cancel-in-progress: false }
 jobs:
