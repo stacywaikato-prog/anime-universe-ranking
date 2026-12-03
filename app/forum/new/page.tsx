@@ -12,7 +12,7 @@ export default async function NewThread({ searchParams }: { searchParams: Promis
     <div className="mx-auto max-w-3xl space-y-6">
       <p><Link className="link" href="/forum">Back to the forum</Link></p>
       <h1 className="text-5xl sm:text-6xl">Start a thread</h1>
-      <p className="caption-box text-sm">Keep it about the characters, not the people. Spoilers: say which arc in the title.</p>
+      <p className="caption-box text-sm">Argue the fight, not the person. Mark spoilers in the title, like [Spoilers: JJK ch. 236]. No piracy links. <Link className="link" href="/rules">Forum rules</Link></p>
       <NewThreadForm initialCategory={initial} />
     </div>
   );

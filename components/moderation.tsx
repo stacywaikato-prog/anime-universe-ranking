@@ -40,3 +40,32 @@ export function AlertActions({ id }: { id: number }) {
     </div>
   );
 }
+
+/** Add or remove words the forum refuses. */
+export function BlockedWords({ initial }: { initial: string[] }) {
+  const router = useRouter();
+  const [word, setWord] = useState('');
+  const [err, setErr] = useState<string | null>(null);
+  const call = async (fn: 'add_blocked_term' | 'remove_blocked_term', term: string) => {
+    setErr(null);
+    const { error } = await supabaseBrowser().rpc(fn, { p_term: term });
+    if (error) setErr(error.message); else { setWord(''); router.refresh(); }
+  };
+  return (
+    <div className="space-y-3">
+      <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (word.trim()) void call('add_blocked_term', word); }}>
+        <input className="input max-w-xs" value={word} onChange={(e) => setWord(e.target.value)} placeholder="Word to block" aria-label="Word to block" maxLength={40} />
+        <button className="btn-primary" disabled={!word.trim()}>Block word</button>
+      </form>
+      <ul className="flex flex-wrap gap-2">
+        {initial.map((t) => (
+          <li key={t} className="chip gap-2 py-1">
+            <span className="blur-[3px] hover:blur-none focus-within:blur-none" tabIndex={0}>{t}</span>
+            <button type="button" className="cursor-pointer font-bold text-bad" aria-label={`Unblock ${t}`} onClick={() => void call('remove_blocked_term', t)}>✕</button>
+          </li>
+        ))}
+      </ul>
+      {err && <p role="alert" className="text-sm font-bold text-bad">{err}</p>}
+    </div>
+  );
+}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { IS_LIVE, SITE_NAME, SITE_URL } from '@/lib/config';
+import { ErrorReporter } from '@/components/error-reporter';
 import { AccountMenu, NavToggle, ThemeToggle } from '@/components/nav';
 import '@fontsource/noto-sans-jp/latin-400.css';
 import '@fontsource/noto-sans-jp/latin-700.css';
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-screen">
+        <ErrorReporter />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
         <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-bg">
           <nav className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-6" aria-label="Main">
@@ -66,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="mt-20 border-t-[3px] border-ink">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-faint sm:flex-row sm:justify-between">
             <p>Character data and art courtesy of <a className="link" href="https://anilist.co" rel="noopener">AniList</a>; characters belong to their rights holders.</p>
-            <p className="flex gap-4"><Link className="link" href="/about">Methodology</Link><Link className="link" href="/icons">Icons list</Link><Link className="link" href="/privacy">Privacy</Link></p>
+            <p className="flex flex-wrap gap-x-4 gap-y-1"><Link className="link" href="/about">Methodology</Link><Link className="link" href="/rules">Forum rules</Link><Link className="link" href="/terms">Terms</Link><Link className="link" href="/privacy">Privacy</Link><Link className="link" href="/icons">Icons list</Link></p>
           </div>
         </footer>
       </body>

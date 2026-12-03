@@ -21,7 +21,7 @@ export default async function Forum({ searchParams }: { searchParams: SP }) {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-3">
           <h1 className="text-5xl sm:text-6xl">Forum</h1>
-          <p className="text-muted">Argue matchups, share rankings and recommend series.</p>
+          <p className="text-muted">Argue matchups, share rankings and recommend series. Read the <Link className="link" href="/rules">forum rules</Link> before posting.</p>
         </div>
         <Link href={`/forum/new${category ? `?c=${category}` : ''}`} className="btn-primary">Start a thread</Link>
       </header>

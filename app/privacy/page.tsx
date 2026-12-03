@@ -20,6 +20,7 @@ export default function Privacy() {
         unlinked from you: they are moved to a random id that cannot be traced back to you.
         This follows the New Zealand Privacy Act 2020 and the GDPR.</p>
       <p>Analytics, if enabled, record page views and feature use without advertising cookies.</p>
+      <p className="text-sm text-muted">See also the <Link className="link" href="/terms">Terms of Use</Link>.</p>
     </article>
   );
 }

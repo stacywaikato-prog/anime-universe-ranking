@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { AlertActions, FeatReview } from '@/components/moderation';
+import { AlertActions, BlockedWords, FeatReview } from '@/components/moderation';
 import { IS_LIVE } from '@/lib/config';
 import { getRoster, getViewer } from '@/lib/repo';
 import { supabaseServer } from '@/lib/supabase/server';
@@ -24,6 +24,10 @@ export default async function Moderate() {
     db.from('reports').select('id, target_type, target_id, reason, created_at').eq('status', 'open').order('created_at').limit(50),
     db.from('moderation_actions').select('action, target_type, target_id, reason, created_at').order('created_at', { ascending: false }).limit(20),
     getRoster(),
+  ]);
+  const [{ data: errors }, { data: terms }] = await Promise.all([
+    db.from('error_events').select('fingerprint, source, message, url, count, first_seen, last_seen').order('last_seen', { ascending: false }).limit(20),
+    db.from('blocked_terms').select('term').order('term'),
   ]);
   const name = new Map(roster.characters.flatMap((c) => c.versions.map((v) => [v.id, `${c.name} (${v.label})`] as const)));
   const postIds = (reports ?? []).filter((r) => r.target_type === 'forum_post').map((r) => Number(r.target_id)).filter(Number.isSafeInteger);
@@ -77,6 +81,31 @@ export default async function Moderate() {
             );
           })}
         </ul>
+      </section>
+
+      <section id="errors" className="scroll-mt-24">
+        <h2 className="mb-1 text-xl">Errors ({errors?.length ?? 0})</h2>
+        <p className="mb-3 text-sm text-muted">Site errors from the last 30 days, newest first. Repeats are counted, not listed again.
+          Alerts go to Discord when DISCORD_ALERT_WEBHOOK is set in Vercel.</p>
+        {errors?.length ? (
+          <ul className="card divide-y divide-rule text-sm">
+            {errors.map((e) => (
+              <li key={e.fingerprint} className="space-y-0.5 px-4 py-2">
+                <p className="flex flex-wrap items-center gap-2">
+                  <span className="bg-ink px-1.5 text-xs font-bold text-bg">{e.source}</span>
+                  <span className="font-bold break-all">{e.message}</span>
+                </p>
+                <p className="text-xs text-muted">{e.count}× · last {new Date(e.last_seen).toLocaleString('en-NZ')}{e.url ? ` · ${e.url}` : ''}</p>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="text-sm text-muted">No errors. Nice.</p>}
+      </section>
+
+      <section>
+        <h2 className="mb-1 text-xl">Blocked words</h2>
+        <p className="mb-3 text-sm text-muted">Posts containing these whole words are refused with a message pointing to the rules. Hover a word to read it.</p>
+        <BlockedWords initial={(terms ?? []).map((t) => t.term)} />
       </section>
 
       <section>

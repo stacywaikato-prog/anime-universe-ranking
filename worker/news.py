@@ -134,6 +134,9 @@ def run(dsn: str, fetcher=fetch) -> int:
         cur.execute("delete from news_items where published_at < now() - make_interval(days => %s)", (MAX_AGE_DAYS,))
         conn.commit()
         print(f'news: {len(rows)} stories saved from {ok}/{len(FEEDS)} feeds')
+        if ok == 0:
+            cur.execute("select log_error(%s, 'worker', %s, null, '/news')", ('news-all-feeds-failed', 'News: every feed failed this hour'))
+            conn.commit()
         return len(rows)
 
 

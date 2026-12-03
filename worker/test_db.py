@@ -29,7 +29,7 @@ def dsn():
     with psycopg.connect(d, autocommit=True) as c:
         for f in ['tests/sql/00_supabase_stub.sql', 'supabase/migrations/0001_schema.sql',
                   'supabase/migrations/0002_functions_rls.sql',
-                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql', 'supabase/migrations/0008_matchup_coverage.sql', 'supabase/migrations/0009_fan_rankings.sql', 'supabase/migrations/0011_news.sql',
+                  'supabase/migrations/0003_drop_public_profiles_view.sql', 'supabase/migrations/0004_rls_perf_indexes.sql', 'supabase/migrations/0005_profiles_forum.sql', 'supabase/migrations/0006_character_avatars.sql', 'supabase/migrations/0007_keep_votes_on_delete.sql', 'supabase/migrations/0008_matchup_coverage.sql', 'supabase/migrations/0009_fan_rankings.sql', 'supabase/migrations/0011_news.sql', 'supabase/migrations/0012_moderation_errors.sql',
                   'supabase/seed.sql']:
             c.execute((ROOT / f).read_text())
     rate.run_db(d)
@@ -504,3 +504,49 @@ def test_news_worker_saves_tags_dedupes_and_is_read_only(conn, dsn):
             s.execute("insert into news_items (url, title, source, published_at) values ('https://x.y/z', 't', 's', now())")
     conn.execute('delete from news_items')
     conn.commit()
+
+
+# ───────────────────────── Automod, strikes, error log (migration 0012) ─────────────────────────
+
+def test_automod_blocks_slurs_and_new_account_links(conn):
+    new = named_user(conn, 'Fresh Account')
+    old = named_user(conn, 'Old Account')
+    conn.execute("update profiles set created_at = now() - interval '10 days' where user_id = %s", (old,))
+    with pytest.raises(psycopg.errors.InvalidParameterValue):
+        with As(conn, new) as s:
+            s.execute("select forum_create_thread('general', 'Hello', 'you are a RETARD')")
+    with pytest.raises(psycopg.errors.InvalidParameterValue):
+        with As(conn, new) as s:
+            s.execute("select forum_create_thread('general', 'My site', 'check https://spam.example')")
+    with As(conn, old) as s:  # established accounts can link; 'retardant' is not the word
+        s.execute("select forum_create_thread('general', 'Fire retardant feats', 'see https://example.com/ch1')")
+
+
+def test_three_reports_hide_a_post_and_mod_hide_gives_a_strike(conn):
+    author = named_user(conn, 'Reported Author')
+    with As(conn, author) as s:
+        tid = s.execute("select forum_create_thread('general', 'Hot take', 'Saitama loses')").fetchone()[0]
+    for i in range(3):
+        r = named_user(conn, f'Reporter {i}')
+        with As(conn, r) as s:
+            s.execute("insert into reports (reporter_id, target_type, target_id, reason) values (%s, 'forum_thread', %s, 'rude')", (r, str(tid)))
+    assert conn.execute('select status from forum_threads where id = %s', (tid,)).fetchone()[0] == 'hidden'
+    assert conn.execute('select strikes from profiles where user_id = %s', (author,)).fetchone()[0] == 0  # auto-hide is no strike
+
+    mod = named_user(conn, 'The Mod')
+    conn.execute("update profiles set role = 'moderator' where user_id = %s", (mod,))
+    with As(conn, mod) as s:
+        s.execute("select forum_set_status('thread', %s, 'visible')", (tid,))
+        s.execute("select forum_set_status('thread', %s, 'hidden')", (tid,))
+    assert conn.execute('select strikes from profiles where user_id = %s', (author,)).fetchone()[0] == 1
+    assert conn.execute("select count(*) from reports where target_id = %s and status = 'open'", (str(tid),)).fetchone()[0] == 0
+
+
+def test_error_log_alerts_once_an_hour_per_error(conn):
+    first = conn.execute("select log_error('fp-test', 'server', 'boom', null, '/x')").fetchone()[0]
+    again = conn.execute("select log_error('fp-test', 'server', 'boom', null, '/x')").fetchone()[0]
+    assert first is True and again is False
+    assert conn.execute("select count from error_events where fingerprint = 'fp-test'").fetchone()[0] == 2
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        with As(conn) as s:
+            s.execute("select log_error('x', 'server', 'y', null, null)")
