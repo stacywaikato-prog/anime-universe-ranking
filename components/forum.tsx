@@ -1,20 +1,19 @@
 'use client';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { NeedsSignIn } from '@/lib/client';
+import { goToSignIn, NeedsSignIn, type SignInReason } from '@/lib/client';
 import {
   FORUM_CATEGORIES, createThread, replyToThread, reportContent, setForumStatus, setThreadFlags, type ForumCategory,
 } from '@/lib/social';
 
-function useAction() {
+function useAction(reason: SignInReason) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [signIn, setSignIn] = useState(false);
   const run = async (fn: () => Promise<void>) => {
     setBusy(true); setError(null);
     try { await fn(); } catch (e) {
-      if (e instanceof NeedsSignIn) setSignIn(true);
+      if (e instanceof NeedsSignIn) { setSignIn(true); goToSignIn(reason); }
       else setError(e instanceof Error ? e.message : 'Something went wrong. Try again.');
     } finally { setBusy(false); }
   };
@@ -23,7 +22,7 @@ function useAction() {
 
 export function NewThreadForm({ initialCategory }: { initialCategory: ForumCategory }) {
   const router = useRouter();
-  const { busy, error, signIn, run } = useAction();
+  const { busy, error, signIn, run } = useAction('post');
   const [category, setCategory] = useState<ForumCategory>(initialCategory);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
@@ -45,7 +44,7 @@ export function NewThreadForm({ initialCategory }: { initialCategory: ForumCateg
         <span className="block text-right text-xs text-muted">{body.length}/5000</span></label>
       <div className="flex flex-wrap items-center gap-4">
         <button className="btn-primary" disabled={busy}>{busy ? 'Posting…' : 'Post thread'}</button>
-        {signIn && <p className="font-bold">You need to <Link className="link" href="/signin?next=/forum/new">sign in</Link> to post.</p>}
+        {signIn && <p className="font-bold">Taking you to sign in…</p>}
         {error && <p role="alert" className="font-bold text-bad">{error}</p>}
       </div>
     </form>
@@ -54,7 +53,7 @@ export function NewThreadForm({ initialCategory }: { initialCategory: ForumCateg
 
 export function ReplyForm({ threadId, locked }: { threadId: number; locked: boolean }) {
   const router = useRouter();
-  const { busy, error, signIn, run } = useAction();
+  const { busy, error, signIn, run } = useAction('reply');
   const [body, setBody] = useState('');
   if (locked) return <p className="caption-box">This thread is locked. No new replies.</p>;
   return (
@@ -66,7 +65,7 @@ export function ReplyForm({ threadId, locked }: { threadId: number; locked: bool
         <textarea className="input min-h-28" value={body} required maxLength={5000} onChange={(e) => setBody(e.target.value)} /></label>
       <div className="flex flex-wrap items-center gap-4">
         <button className="btn-primary" disabled={busy || !body.trim()}>{busy ? 'Posting…' : 'Post reply'}</button>
-        {signIn && <p className="font-bold">You need to <Link className="link" href={`/signin?next=/forum/t/${threadId}`}>sign in</Link> to reply.</p>}
+        {signIn && <p className="font-bold">Taking you to sign in…</p>}
         {error && <p role="alert" className="font-bold text-bad">{error}</p>}
       </div>
     </form>
@@ -78,7 +77,7 @@ export function PostActions({ kind, id, mine, canModerate, status }: {
   kind: 'thread' | 'post'; id: number; mine: boolean; canModerate: boolean; status: string;
 }) {
   const router = useRouter();
-  const { busy, error, signIn, run } = useAction();
+  const { busy, error, signIn, run } = useAction('report');
   const [reported, setReported] = useState(false);
   const btn = 'cursor-pointer text-sm font-bold underline decoration-2 underline-offset-2 hover:text-accent disabled:opacity-50';
   return (
@@ -101,7 +100,7 @@ export function PostActions({ kind, id, mine, canModerate, status }: {
             if (!reason || reason.trim().length < 3) return;
             void run(async () => { await reportContent(kind === 'thread' ? 'forum_thread' : 'forum_post', id, reason.trim()); setReported(true); });
           }}>Report</button>)}
-      {signIn && <span className="text-sm"><Link className="link" href="/signin">Sign in</Link> first.</span>}
+      {signIn && <span className="text-sm">Taking you to sign in…</span>}
       {error && <span role="alert" className="text-sm font-bold text-bad">{error}</span>}
     </div>
   );
@@ -109,7 +108,7 @@ export function PostActions({ kind, id, mine, canModerate, status }: {
 
 export function ThreadFlags({ id, locked, pinned }: { id: number; locked: boolean; pinned: boolean }) {
   const router = useRouter();
-  const { busy, error, run } = useAction();
+  const { busy, error, run } = useAction('post');
   return (
     <div className="flex flex-wrap items-center gap-3">
       <button type="button" className="btn-ghost" disabled={busy}

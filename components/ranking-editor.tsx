@@ -7,7 +7,7 @@ import { CSS } from '@dnd-kit/utilities';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { deleteRanking, getMyRanking, NeedsSignIn, rankingHistory, saveRanking } from '@/lib/client';
+import { deleteRanking, getMyRanking, goToSignIn, NeedsSignIn, rankingHistory, saveRanking } from '@/lib/client';
 import { IS_LIVE } from '@/lib/config';
 import { TIERS, type Ranking, type Tier, type VersionRef } from '@/lib/types';
 import { Avatar } from './ui';
@@ -108,7 +108,8 @@ export function RankingEditor({ pool, id }: { pool: VersionRef[]; id: string | n
       setStatus(IS_LIVE ? 'Saved. Every save is kept in your history.' : 'Saved in this browser (demo mode).');
       if (rid === null) router.replace(`/rankings/edit?id=${res.id}`);
     } catch (e) {
-      setStatus(e instanceof NeedsSignIn ? <><Link className="link" href="/signin?next=/rankings">Sign in</Link> to save rankings.</> : (e as Error).message);
+      if (e instanceof NeedsSignIn) { setStatus('Taking you to sign in…'); goToSignIn('rank'); }
+      else setStatus((e as Error).message);
     }
   };
 

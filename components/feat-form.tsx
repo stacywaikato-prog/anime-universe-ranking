@@ -1,7 +1,6 @@
 'use client';
-import Link from 'next/link';
 import { useState } from 'react';
-import { NeedsSignIn, submitFeat } from '@/lib/client';
+import { goToSignIn, NeedsSignIn, submitFeat } from '@/lib/client';
 import { DIMENSIONS, DIMENSION_LABELS, type Dimension } from '@/lib/types';
 
 export function FeatForm({ versionId, live }: { versionId: number; live: boolean }) {
@@ -11,7 +10,7 @@ export function FeatForm({ versionId, live }: { versionId: number; live: boolean
 
   if (!live) return <p className="mt-3 text-xs text-faint">Evidence submissions open on the live site.</p>;
   if (state === 'sent') return <p className="mt-3 text-sm text-good" role="status">Thanks. A moderator will check the source before it counts.</p>;
-  if (state === 'signin') return <p className="mt-3 text-sm"><Link className="link" href="/signin">Sign in</Link> to submit evidence.</p>;
+  if (state === 'signin') return <p className="mt-3 text-sm">Taking you to sign in…</p>;
   if (!open) return <button type="button" className="btn-ghost mt-3" onClick={() => setOpen(true)}>Submit a feat</button>;
 
   return (
@@ -27,7 +26,7 @@ export function FeatForm({ versionId, live }: { versionId: number; live: boolean
         });
         setState('sent');
       } catch (e) {
-        if (e instanceof NeedsSignIn) setState('signin');
+        if (e instanceof NeedsSignIn) { setState('signin'); goToSignIn('feat'); }
         else { setError(e instanceof Error ? e.message : 'Could not submit'); setState('idle'); }
       }
     }}>

@@ -1,7 +1,6 @@
 'use client';
-import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { castVote, NeedsSignIn } from '@/lib/client';
+import { castVote, goToSignIn, NeedsSignIn } from '@/lib/client';
 
 export function CompareVote({ a, b }: { a: { id: number; name: string }; b: { id: number; name: string } }) {
   const [msg, setMsg] = useState<React.ReactNode>(null);
@@ -11,7 +10,8 @@ export function CompareVote({ a, b }: { a: { id: number; name: string }; b: { id
       await castVote(a.id, b.id, winner, { servedBy: 'compare', decidedMs: Math.round(performance.now() - shown.current) });
       setMsg('Vote saved. It counts from the next refit.');
     } catch (e) {
-      setMsg(e instanceof NeedsSignIn ? <><Link className="link" href="/signin">Sign in</Link> to vote.</> : String((e as Error).message));
+      if (e instanceof NeedsSignIn) { setMsg('Taking you to sign in…'); goToSignIn('vote'); }
+      else setMsg(String((e as Error).message));
     }
   };
   return (

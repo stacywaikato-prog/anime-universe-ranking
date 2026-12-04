@@ -10,6 +10,13 @@ import type { Dimension, Ranking, RankingItem, VersionRef } from './types';
 export type VoteResult = { a_wins: number; b_wins: number; ties: number; confidence?: number };
 export class NeedsSignIn extends Error {}
 
+export type SignInReason = 'vote' | 'post' | 'reply' | 'report' | 'rank' | 'feat';
+/** Send a signed-out visitor to the sign-in screen, then back to this page afterwards. */
+export function goToSignIn(reason: SignInReason) {
+  const next = window.location.pathname + window.location.search;
+  window.location.assign(`/signin?next=${encodeURIComponent(next)}&reason=${reason}`);
+}
+
 const LS = {
   get<T>(key: string, fallback: T): T {
     try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : fallback; } catch { return fallback; }

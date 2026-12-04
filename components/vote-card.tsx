@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { castVote, localKnownUniverses, nextMatchup, NeedsSignIn, type VoteResult } from '@/lib/client';
+import { castVote, goToSignIn, localKnownUniverses, nextMatchup, NeedsSignIn, type VoteResult } from '@/lib/client';
 import { IS_LIVE } from '@/lib/config';
 import { DIMENSION_LABELS, type Dimension, type VersionRef } from '@/lib/types';
 
@@ -49,7 +49,7 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
       setResult({ picked: winner, stats });
       setStreak((s) => s + 1);
     } catch (e) {
-      if (e instanceof NeedsSignIn) setNeedsSignIn(true);
+      if (e instanceof NeedsSignIn) { setNeedsSignIn(true); goToSignIn('vote'); }
       else setError(e instanceof Error ? e.message : 'Vote failed');
     } finally {
       setBusy(false);
@@ -72,9 +72,8 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
   if (needsSignIn) {
     return (
       <div className="card p-6 text-center">
-        <p className="font-semibold">Sign in to vote</p>
-        <p className="mt-1 text-sm text-muted">Signed-in votes count toward the global ranking. It takes one click with Google or Discord.</p>
-        <Link href="/signin?next=/vote" className="btn-primary mt-4">Sign in</Link>
+        <p className="font-semibold">Taking you to sign in…</p>
+        <p className="mt-1 text-sm text-muted">Signed-in votes count toward the global ranking. <Link href="/signin?next=/vote&reason=vote" className="link">Go now</Link></p>
       </div>
     );
   }
