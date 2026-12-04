@@ -20,7 +20,7 @@ export default async function MediaPage() {
         <ul className="divide-y divide-rule">
           {[
             { name: 'ReAniMe', url: 'https://reanime.cz/' },
-            { name: 'AnimePahe', url: 'https://animepahe.pw/' },
+            { name: 'AniKotoTV', url: 'https://anikototv.bz/' },
             { name: 'AniKotoTV', url: 'https://anikototv.bz/' },
             { name: 'Enma', url: 'https://www.enma.lol' },
             { name: 'Miruro', url: 'https://www.miruro.to' },
