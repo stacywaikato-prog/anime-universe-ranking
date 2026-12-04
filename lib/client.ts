@@ -10,6 +10,14 @@ import type { Dimension, Ranking, RankingItem, VersionRef } from './types';
 export type VoteResult = { a_wins: number; b_wins: number; ties: number; confidence?: number };
 export class NeedsSignIn extends Error {}
 
+/**
+ * True when the database refused because nobody is signed in: either our own "sign in first"
+ * error, or Postgres refusing a signed-out visitor permission to call the function at all.
+ */
+export function isSignInError(error: { code?: string; message?: string }) {
+  return error.code === '28000' || (error.code === '42501' && /permission denied for function/i.test(error.message ?? ''));
+}
+
 export type SignInReason = 'vote' | 'post' | 'reply' | 'report' | 'rank' | 'feat';
 /** Send a signed-out visitor to the sign-in screen, then back to this page afterwards. */
 export function goToSignIn(reason: SignInReason) {
@@ -38,7 +46,7 @@ export async function castVote(a: number, b: number, winner: number | null, opts
       p_served_by: opts.servedBy ?? 'sampler', p_known: opts.known ?? true,
     });
     if (error) {
-      if (error.code === '28000') throw new NeedsSignIn(error.message);
+      if (isSignInError(error)) throw new NeedsSignIn(error.message);
       throw new Error(error.message);
     }
     return data as VoteResult;
@@ -150,7 +158,7 @@ export async function saveRanking(r: { id: string | number | null; title: string
       p_items: r.items,
     });
     if (error) {
-      if (error.code === '28000') throw new NeedsSignIn(error.message);
+      if (isSignInError(error)) throw new NeedsSignIn(error.message);
       throw new Error(error.message);
     }
     return data as { id: number; share_slug: string };
@@ -207,7 +215,8 @@ export async function signOut() {
 export async function setKnownUniverses(ids: number[]) {
   if (IS_LIVE) {
     const { error } = await supabaseBrowser().rpc('set_known_universes', { p_ids: ids });
-    if (error) throw new Error(error.message);
+    // Signed out: keep the choice in this browser only.
+    if (error && !isSignInError(error)) throw new Error(error.message);
   }
   LS.set('api.known', ids);
 }

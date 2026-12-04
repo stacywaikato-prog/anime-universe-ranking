@@ -1,7 +1,7 @@
 // Types and browser-side calls for profiles and the forum. Reads that need the session
 // on the server live in lib/social-server.ts.
 import { supabaseBrowser } from './supabase/browser';
-import { NeedsSignIn } from './client';
+import { isSignInError, NeedsSignIn } from './client';
 
 export const FAVOURITE_KINDS = [
   ['anime', 'Anime'],
@@ -45,7 +45,7 @@ export type Thread = Omit<ThreadSummary, 'excerpt' | 'reply_count' | 'last_post_
 
 /** Turn a database error into something a person can act on. */
 function fail(error: { code?: string; message: string }): never {
-  if (error.code === '28000') throw new NeedsSignIn(error.message);
+  if (isSignInError(error)) throw new NeedsSignIn(error.message);
   if (error.code === '23505') throw new Error('That handle is taken. Try another.');
   if (error.code === '23514') throw new Error('Check the lengths: titles need 3–120 characters, posts up to 5,000.');
   throw new Error(error.message);
