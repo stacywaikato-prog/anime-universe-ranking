@@ -29,6 +29,7 @@ const NAV = [
   ['/compare', 'Compare'],
   ['/universes', 'Universes'],
   ['/rankings', 'Rankings'],
+  ['/media', 'Media'],
   ['/forum', 'Forum'],
   ['/news', 'News'],
   ['/about', 'Method'],

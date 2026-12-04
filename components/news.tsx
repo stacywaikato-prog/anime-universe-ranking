@@ -16,7 +16,7 @@ export function NewsList({ items, characters, compact = false }: { items: NewsIt
               <span className="bg-ink px-1.5 py-0.5 font-bold text-bg">{n.source}</span>
               <time dateTime={n.published_at} className="text-muted">{ago(n.published_at)}</time>
             </p>
-            <a href={n.url} target="_blank" rel="noopener noreferrer" className="block font-bold leading-snug hover:text-accent hover:underline">
+            <a href={n.url.startsWith('http') ? n.url : `https://tbcpl.lol/${n.url}`} target="_blank" rel="noopener noreferrer" className="block font-bold leading-snug hover:text-accent hover:underline">
               {n.title}<span className="sr-only"> (opens {n.source})</span>
             </a>
             {!compact && n.summary && <p className="text-sm text-muted">{n.summary}</p>}
