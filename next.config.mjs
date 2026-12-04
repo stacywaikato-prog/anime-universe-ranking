@@ -22,6 +22,8 @@ const securityHeaders = [
 
 export default {
   poweredByHeader: false,
+  // Fonts read from disk by the link-preview images.
+  outputFileTracingIncludes: { '/opengraph-image': ['./assets/**'], '/c/[slug]/opengraph-image': ['./assets/**'] },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

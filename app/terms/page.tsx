@@ -80,7 +80,7 @@ export default function Terms() {
         <p>Characters and their artwork belong to their creators and rights holders. Character data and images come from{' '}
           <a className="link" href="https://anilist.co" target="_blank" rel="noopener noreferrer">AniList</a>. News shows headlines and short
           excerpts with a link to each publisher; the stories belong to them. If you hold rights in something shown here and want it
-          changed or removed, tell us in Site feedback and we&apos;ll act promptly.</p>
+          changed or removed, send a <Link className="link" href="/contact?about=takedown">takedown request</Link> and we&apos;ll remove it, usually within 48 hours.</p>
       </Section>
 
       <Section id="liability" title="No guarantees">

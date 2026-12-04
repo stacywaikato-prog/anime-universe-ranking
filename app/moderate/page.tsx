@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { ContactActions } from '@/components/contact';
 import { AlertActions, BlockedWords, FeatReview } from '@/components/moderation';
 import { IS_LIVE } from '@/lib/config';
 import { getRoster, getViewer } from '@/lib/repo';
@@ -25,9 +26,10 @@ export default async function Moderate() {
     db.from('moderation_actions').select('action, target_type, target_id, reason, created_at').order('created_at', { ascending: false }).limit(20),
     getRoster(),
   ]);
-  const [{ data: errors }, { data: terms }] = await Promise.all([
+  const [{ data: errors }, { data: terms }, { data: contacts }] = await Promise.all([
     db.from('error_events').select('fingerprint, source, message, url, count, first_seen, last_seen').order('last_seen', { ascending: false }).limit(20),
     db.from('blocked_terms').select('term').order('term'),
+    db.from('contact_requests').select('id, created_at, kind, name, email, message, page_url').eq('status', 'open').order('created_at').limit(50),
   ]);
   const name = new Map(roster.characters.flatMap((c) => c.versions.map((v) => [v.id, `${c.name} (${v.label})`] as const)));
   const postIds = (reports ?? []).filter((r) => r.target_type === 'forum_post').map((r) => Number(r.target_id)).filter(Number.isSafeInteger);
@@ -38,6 +40,28 @@ export default async function Moderate() {
   return (
     <div className="space-y-10">
       <h1 className="text-5xl sm:text-6xl">Moderation</h1>
+
+      <section id="contact" className="scroll-mt-24">
+        <h2 className="mb-1 text-xl">Messages ({contacts?.length ?? 0})</h2>
+        <p className="mb-3 text-sm text-muted">From the Contact page. Takedown requests come first: remove the content, reply by email, then mark done.</p>
+        {contacts?.length ? (
+          <ul className="space-y-2 text-sm">
+            {[...contacts].sort((a, b) => Number(b.kind === 'takedown') - Number(a.kind === 'takedown')).map((m) => (
+              <li key={m.id} className="card space-y-2 p-4">
+                <p className="flex flex-wrap items-center gap-2">
+                  <span className={`px-1.5 text-xs font-bold ${m.kind === 'takedown' ? 'bg-accent text-accent-ink' : 'bg-ink text-bg'}`}>
+                    {m.kind === 'takedown' ? 'Takedown' : m.kind === 'bug' ? 'Bug' : 'Message'}</span>
+                  <a className="link font-bold" href={`mailto:${m.email}`}>{m.name ? `${m.name} <${m.email}>` : m.email}</a>
+                  <span className="text-xs text-muted">{new Date(m.created_at).toLocaleString('en-NZ')}</span>
+                </p>
+                <p className="whitespace-pre-wrap break-words">{m.message}</p>
+                {m.page_url && <p className="text-xs text-muted break-all">Page: {m.page_url}</p>}
+                <ContactActions id={m.id} />
+              </li>
+            ))}
+          </ul>
+        ) : <p className="text-sm text-muted">No open messages.</p>}
+      </section>
 
       <section>
         <h2 className="mb-1 text-xl">Evidence queue ({feats?.length ?? 0})</h2>

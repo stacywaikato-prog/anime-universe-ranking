@@ -67,8 +67,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="mx-auto max-w-6xl px-4 py-8">{children}</main>
         <footer className="mt-20 border-t-[3px] border-ink">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-faint sm:flex-row sm:justify-between">
-            <p>Character data and art courtesy of <a className="link" href="https://anilist.co" rel="noopener">AniList</a>; characters belong to their rights holders.</p>
-            <p className="flex flex-wrap gap-x-4 gap-y-1"><Link className="link" href="/about">Methodology</Link><Link className="link" href="/rules">Forum rules</Link><Link className="link" href="/terms">Terms</Link><Link className="link" href="/privacy">Privacy</Link><Link className="link" href="/icons">Icons list</Link></p>
+            <p className="max-w-md">Fan site, not affiliated with any publisher or studio. Characters and their art © their respective owners; data via <a className="link" href="https://anilist.co" rel="noopener">AniList</a>. Rights holder? <Link className="link" href="/contact?about=takedown">Request a takedown</Link>.</p>
+            <p className="flex flex-wrap gap-x-4 gap-y-1"><Link className="link" href="/about">Methodology</Link><Link className="link" href="/rules">Forum rules</Link><Link className="link" href="/terms">Terms</Link><Link className="link" href="/privacy">Privacy</Link><Link className="link" href="/icons">Icons list</Link><Link className="link" href="/contact">Contact</Link></p>
           </div>
         </footer>
       </body>
