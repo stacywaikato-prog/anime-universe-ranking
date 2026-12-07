@@ -36,3 +36,16 @@ describe('matchups', () => {
     expect(await nextMatchup(pool, 'speed')).not.toBeNull();  // other questions still open
   });
 });
+
+describe('series picked before new ones were added', () => {
+  beforeEach(() => store.clear());
+  it('counts series added after the pick as picked', async () => {
+    const { setKnownUniverses, localKnownUniverses } = await import('../lib/client');
+    await setKnownUniverses([1, 2], [1, 2, 3]);
+    expect(localKnownUniverses([1, 2, 3, 4, 5]).sort()).toEqual([1, 2, 4, 5]);
+  });
+  it('leaves an empty pick meaning everything', async () => {
+    const { localKnownUniverses } = await import('../lib/client');
+    expect(localKnownUniverses([1, 2, 3])).toEqual([]);
+  });
+});

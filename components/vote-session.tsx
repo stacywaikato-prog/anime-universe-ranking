@@ -11,7 +11,7 @@ export function VoteSession({ pool, universes }: { pool: VersionRef[]; universes
   const [known, setKnown] = useState<number[]>([]);
   const [picking, setPicking] = useState(false);
   const [key, setKey] = useState(0);
-  useEffect(() => setKnown(localKnownUniverses()), []);
+  useEffect(() => setKnown(localKnownUniverses(universes.map((u) => u.id))), [universes]);
   const filtered = known.length ? pool.filter((p) => known.includes(p.universe_id)) : pool;
 
   return (
@@ -39,7 +39,7 @@ export function VoteSession({ pool, universes }: { pool: VersionRef[]; universes
             ))}
           </div>
           <button type="button" className="btn-primary mt-3" onClick={async () => {
-            await setKnownUniverses(known).catch(() => undefined);
+            await setKnownUniverses(known, universes.map((u) => u.id)).catch(() => undefined);
             setPicking(false); setKey((k) => k + 1);
           }}>Save</button>
         </fieldset>

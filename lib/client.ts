@@ -212,17 +212,26 @@ export async function signOut() {
   await supabaseBrowser().auth.signOut();
 }
 
-export async function setKnownUniverses(ids: number[]) {
+export async function setKnownUniverses(ids: number[], offered: number[] = []) {
   if (IS_LIVE) {
     const { error } = await supabaseBrowser().rpc('set_known_universes', { p_ids: ids });
     // Signed out: keep the choice in this browser only.
     if (error && !isSignInError(error)) throw new Error(error.message);
   }
   LS.set('api.known', ids);
+  LS.set('api.known.offered', offered);
 }
 
-export function localKnownUniverses(): number[] {
-  return LS.get<number[]>('api.known', []);
+/**
+ * The series this browser picked. Series added to the site after the pick (not in the list that
+ * was offered at the time) count as picked, so new characters show up without re-ticking.
+ */
+export function localKnownUniverses(allIds: number[] = []): number[] {
+  const known = LS.get<number[]>('api.known', []);
+  if (!known.length) return known;
+  const offered = new Set(LS.get<number[]>('api.known.offered', []));
+  const added = offered.size ? allIds.filter((id) => !offered.has(id)) : [];
+  return [...new Set([...known, ...added])];
 }
 
 export async function rankingHistory(id: string | number): Promise<{ at: string; items: RankingItem[] }[]> {

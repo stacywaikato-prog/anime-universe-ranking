@@ -27,7 +27,7 @@ export function VoteCard({ pool, dimension = 'overall', compact = false }: {
   const load = useCallback(async () => {
     setResult(null); setError(null); setDone(false);
     try {
-      const p = await nextMatchup(pool, dimension, localKnownUniverses());
+      const p = await nextMatchup(pool, dimension, localKnownUniverses(pool.map((p) => p.universe_id)));
       if (!p) { setPair(null); setDone(true); return; }
       setPair(p);
       shownAt.current = performance.now();
