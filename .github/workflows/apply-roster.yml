@@ -1,0 +1,25 @@
+name: Apply roster
+# Run by hand after data/seed.json changes: loads the roster into the live database, then refits scores.
+on:
+  workflow_dispatch: {}
+concurrency: { group: rating, cancel-in-progress: false }
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: rebuild }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r worker/requirements.txt
+      - name: Load roster
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python worker/apply_seed.py --db "$DATABASE_URL"
+      - name: Refit scores
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REVALIDATE_URL: ${{ secrets.REVALIDATE_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: python worker/rate.py --db "$DATABASE_URL"
