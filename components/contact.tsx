@@ -67,7 +67,7 @@ export function ContactForm({ initialKind = 'other' }: { initialKind?: Kind }) {
           <input className="input" name="email" type="email" required maxLength={200} autoComplete="email" /></label>
       </div>
       <label className="block space-y-1"><span className="label">Page link (optional)</span>
-        <input className="input" name="page" maxLength={500} placeholder="https://anime-power-index.vercel.app/c/…" /></label>
+        <input className="input" name="page" maxLength={500} placeholder="https://www.animepowerindex.xyz/c/…" /></label>
       <label className="block space-y-1"><span className="label">Message</span>
         <textarea className="input min-h-36" name="message" required minLength={10} maxLength={4000} /></label>
       {/* Left empty by people; bots fill it in. */}

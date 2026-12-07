@@ -29,7 +29,7 @@ ANIME_WORDS = re.compile(
     r'viz media|isekai|mangaka|seinen|shojo|shoujo|otaku)\b', re.I)
 MAX_AGE_DAYS = 30
 SUMMARY_CHARS = 220
-USER_AGENT = 'AnimePowerIndexNews/1.0 (+https://anime-power-index.vercel.app)'
+USER_AGENT = 'AnimePowerIndexNews/1.0 (+https://www.animepowerindex.xyz)'
 
 
 def clean(text: str | None) -> str:

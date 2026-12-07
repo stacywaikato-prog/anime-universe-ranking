@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { SITE_URL } from '@/lib/config';
+import { isSameSite } from '@/lib/config';
 import { reportError } from '@/lib/errors';
 
 // Browser errors from our own pages. Small, same-site payloads only.
 export async function POST(request: NextRequest) {
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(SITE_URL).origin && !origin.endsWith('.vercel.app')) {
+  if (!isSameSite(origin, request.headers.get('host'))) {
     return new NextResponse(null, { status: 403 });
   }
   const text = await request.text();

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { SITE_URL } from '@/lib/config';
+import { isSameSite, SITE_URL } from '@/lib/config';
 import { reportError } from '@/lib/errors';
 import { supabaseAdmin } from '@/lib/supabase/server';
 
@@ -18,7 +18,7 @@ const fail = (error: string, status = 400) => NextResponse.json({ error }, { sta
 // Contact form. Saves the message for moderators and, if set up, pings Discord.
 export async function POST(request: NextRequest) {
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(SITE_URL).origin && !origin.endsWith('.vercel.app')) return fail('Not allowed.', 403);
+  if (!isSameSite(origin, request.headers.get('host'))) return fail('Not allowed.', 403);
   const text = await request.text();
   if (text.length > 6000) return fail('That message is too long.', 413);
 

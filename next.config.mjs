@@ -24,6 +24,15 @@ export default {
   poweredByHeader: false,
   // Fonts read from disk by the link-preview images.
   outputFileTracingIncludes: { '/opengraph-image': ['./assets/**'], '/c/[slug]/opengraph-image': ['./assets/**'] },
+  // The old vercel.app address forwards to the real domain (sign-in and API routes keep working on both).
+  async redirects() {
+    return [{
+      source: '/:path((?!api/|auth/).*)',
+      has: [{ type: 'host', value: 'anime-power-index.vercel.app' }],
+      destination: 'https://www.animepowerindex.xyz/:path',
+      permanent: true,
+    }];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
