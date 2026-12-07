@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { VoteCard } from '@/components/vote-card';
 import { Avatar, ClassScale, DisputeBadge, RankChange, ScoreRange, SectionTitle, TierBadge } from '@/components/ui';
 import { allRefs, defaultVersion, getRoster } from '@/lib/repo';
+import { ldJson, siteJsonLd } from '@/lib/seo';
 
 export const revalidate = 600;
 
@@ -24,6 +25,7 @@ export default async function Home() {
 
   return (
     <div className="space-y-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(siteJsonLd) }} />
       <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="max-w-xl">
           <h1 className="text-5xl sm:text-6xl">Who would actually win?</h1>

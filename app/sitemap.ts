@@ -4,7 +4,7 @@ import { getRoster } from '@/lib/repo';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { characters } = await getRoster();
-  const pages = ['', '/leaderboard', '/vote', '/compare', '/universes', '/rankings', '/leaderboard/fans', '/versus', '/news', '/forum', '/rules', '/terms', '/about', '/icons', '/contact'];
+  const pages = ['', '/leaderboard', '/compare', '/universes', '/rankings', '/leaderboard/fans', '/versus', '/news', '/forum', '/rules', '/terms', '/about', '/icons', '/contact'];
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: 'daily' as const, priority: p ? 0.8 : 1 })),
     ...characters.map((c) => ({ url: `${SITE_URL}/c/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.6 })),

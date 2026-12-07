@@ -12,7 +12,8 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   appleWebApp: { title: 'Power Index', capable: true, statusBarStyle: 'default' },
-  title: { default: `${SITE_NAME} — community-ranked anime power scaling`, template: `%s · ${SITE_NAME}` },
+  alternates: { canonical: './' },
+  title: { default: `${SITE_NAME}: Who Would Win? Anime Power Levels Ranked`, template: `%s · ${SITE_NAME}` },
   description:
     'Who would win? Anime characters ranked by evidence from canon and weighted community votes, with every score shown as a range.',
   openGraph: { siteName: SITE_NAME, type: 'website' },

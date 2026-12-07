@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-11-30T22:43:05+00:00",
+ "generated_at": "2026-12-07T18:25:09+00:00",
  "source": "evidence priors only (demo mode)",
  "entries": {
   "goku:super-manga": {
-   "rank": 7,
+   "rank": 9,
    "overall": 86.0,
    "overall_low": 79.6,
    "overall_high": 92.4,
@@ -16,6 +16,11 @@
    "tier": "Universe",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 86.0,
@@ -96,6 +101,11 @@
    "tier": "Star–Galaxy",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 72.0,
@@ -163,7 +173,7 @@
    }
   },
   "vegeta:super-manga": {
-   "rank": 8,
+   "rank": 12,
    "overall": 84.0,
    "overall_low": 77.6,
    "overall_high": 90.4,
@@ -176,6 +186,11 @@
    "tier": "Universe",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 84.0,
@@ -256,6 +271,11 @@
    "tier": "Multiverse–Outerversal",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 95.0,
@@ -323,7 +343,7 @@
    }
   },
   "saitama:manga-latest": {
-   "rank": 10,
+   "rank": 18,
    "overall": 70.0,
    "overall_low": 54.6,
    "overall_high": 85.4,
@@ -336,6 +356,11 @@
    "tier": "Star–Galaxy",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 70.0,
@@ -403,7 +428,7 @@
    }
   },
   "naruto-uzumaki:war-final": {
-   "rank": 13,
+   "rank": 24,
    "overall": 56.0,
    "overall_low": 49.6,
    "overall_high": 62.4,
@@ -416,6 +441,11 @@
    "tier": "Planet",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 56.0,
@@ -496,6 +526,11 @@
    "tier": "Planet–Star",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 60.0,
@@ -563,7 +598,7 @@
    }
   },
   "sasuke-uchiha:war-final": {
-   "rank": 14,
+   "rank": 25,
    "overall": 56.0,
    "overall_low": 49.6,
    "overall_high": 62.4,
@@ -576,6 +611,11 @@
    "tier": "Planet",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 56.0,
@@ -643,7 +683,7 @@
    }
   },
   "itachi-uchiha:prime": {
-   "rank": 28,
+   "rank": 62,
    "overall": 36.0,
    "overall_low": 28.3,
    "overall_high": 43.7,
@@ -656,6 +696,11 @@
    "tier": "City–Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 36.0,
@@ -723,7 +768,7 @@
    }
   },
   "kakashi-hatake:dms": {
-   "rank": 16,
+   "rank": 35,
    "overall": 46.0,
    "overall_low": 38.3,
    "overall_high": 53.7,
@@ -736,6 +781,11 @@
    "tier": "Continent–Planet",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 46.0,
@@ -816,6 +866,11 @@
    "tier": "City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 34.0,
@@ -883,7 +938,7 @@
    }
   },
   "monkey-d-luffy:gear-5": {
-   "rank": 17,
+   "rank": 36,
    "overall": 46.0,
    "overall_low": 38.3,
    "overall_high": 53.7,
@@ -896,6 +951,11 @@
    "tier": "Continent–Planet",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 46.0,
@@ -963,7 +1023,7 @@
    }
   },
   "roronoa-zoro:wano-plus": {
-   "rank": 20,
+   "rank": 41,
    "overall": 44.0,
    "overall_low": 37.6,
    "overall_high": 50.4,
@@ -976,6 +1036,11 @@
    "tier": "Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 44.0,
@@ -1043,7 +1108,7 @@
    }
   },
   "trafalgar-law:awakened": {
-   "rank": 21,
+   "rank": 48,
    "overall": 42.0,
    "overall_low": 34.3,
    "overall_high": 49.7,
@@ -1056,6 +1121,11 @@
    "tier": "City–Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 42.0,
@@ -1123,7 +1193,7 @@
    }
   },
   "gojo-satoru:shinjuku": {
-   "rank": 25,
+   "rank": 53,
    "overall": 40.0,
    "overall_low": 32.3,
    "overall_high": 47.7,
@@ -1136,6 +1206,11 @@
    "tier": "City–Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 40.0,
@@ -1203,7 +1278,7 @@
    }
   },
   "ryomen-sukuna:full": {
-   "rank": 22,
+   "rank": 49,
    "overall": 42.0,
    "overall_low": 35.6,
    "overall_high": 48.4,
@@ -1216,6 +1291,11 @@
    "tier": "City–Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 42.0,
@@ -1283,7 +1363,7 @@
    }
   },
   "yuji-itadori:shinjuku": {
-   "rank": 29,
+   "rank": 63,
    "overall": 36.0,
    "overall_low": 29.6,
    "overall_high": 42.4,
@@ -1296,6 +1376,11 @@
    "tier": "City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 36.0,
@@ -1363,7 +1448,7 @@
    }
   },
   "tanjiro-kamado:final": {
-   "rank": 37,
+   "rank": 81,
    "overall": 26.0,
    "overall_low": 20.9,
    "overall_high": 31.1,
@@ -1376,6 +1461,11 @@
    "tier": "Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 26.0,
@@ -1443,7 +1533,7 @@
    }
   },
   "nezuko-kamado:demon": {
-   "rank": 40,
+   "rank": 85,
    "overall": 22.0,
    "overall_low": 16.9,
    "overall_high": 27.1,
@@ -1456,6 +1546,11 @@
    "tier": "Street–Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 22.0,
@@ -1523,7 +1618,7 @@
    }
   },
   "kyojuro-rengoku:mugen-train": {
-   "rank": 41,
+   "rank": 86,
    "overall": 22.0,
    "overall_low": 18.2,
    "overall_high": 25.8,
@@ -1536,6 +1631,11 @@
    "tier": "Street–Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 22.0,
@@ -1603,7 +1703,7 @@
    }
   },
   "giyu-tomioka:final": {
-   "rank": 38,
+   "rank": 82,
    "overall": 25.0,
    "overall_low": 21.2,
    "overall_high": 28.8,
@@ -1616,6 +1716,11 @@
    "tier": "Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 25.0,
@@ -1683,7 +1788,7 @@
    }
   },
   "zenitsu-agatsuma:final": {
-   "rank": 42,
+   "rank": 87,
    "overall": 22.0,
    "overall_low": 16.9,
    "overall_high": 27.1,
@@ -1696,6 +1801,11 @@
    "tier": "Street–Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 22.0,
@@ -1763,7 +1873,7 @@
    }
   },
   "muzan-kibutsuji:final": {
-   "rank": 34,
+   "rank": 70,
    "overall": 30.0,
    "overall_low": 24.9,
    "overall_high": 35.1,
@@ -1776,6 +1886,11 @@
    "tier": "Building–City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 30.0,
@@ -1843,7 +1958,7 @@
    }
   },
   "meruem:post-rose": {
-   "rank": 32,
+   "rank": 68,
    "overall": 32.0,
    "overall_low": 25.6,
    "overall_high": 38.4,
@@ -1856,6 +1971,11 @@
    "tier": "Building–City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 32.0,
@@ -1923,7 +2043,7 @@
    }
   },
   "killua-zoldyck:godspeed": {
-   "rank": 39,
+   "rank": 84,
    "overall": 24.0,
    "overall_low": 18.9,
    "overall_high": 29.1,
@@ -1936,6 +2056,11 @@
    "tier": "Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 24.0,
@@ -2003,7 +2128,7 @@
    }
   },
   "gon-freecss:adult": {
-   "rank": 35,
+   "rank": 71,
    "overall": 30.0,
    "overall_low": 23.6,
    "overall_high": 36.4,
@@ -2016,6 +2141,11 @@
    "tier": "Building–City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 30.0,
@@ -2083,7 +2213,7 @@
    }
   },
   "hisoka-morow:post-death": {
-   "rank": 43,
+   "rank": 88,
    "overall": 22.0,
    "overall_low": 16.9,
    "overall_high": 27.1,
@@ -2096,6 +2226,11 @@
    "tier": "Street–Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 22.0,
@@ -2163,7 +2298,7 @@
    }
   },
   "ichigo-kurosaki:tybw-final": {
-   "rank": 12,
+   "rank": 21,
    "overall": 62.0,
    "overall_low": 51.7,
    "overall_high": 72.3,
@@ -2176,6 +2311,11 @@
    "tier": "Planet–Star",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 62.0,
@@ -2243,7 +2383,7 @@
    }
   },
   "sosuke-aizen:hogyoku": {
-   "rank": 11,
+   "rank": 20,
    "overall": 64.0,
    "overall_low": 53.7,
    "overall_high": 74.3,
@@ -2256,6 +2396,11 @@
    "tier": "Planet–Star",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 64.0,
@@ -2323,7 +2468,7 @@
    }
   },
   "sung-jin-woo:shadow-monarch": {
-   "rank": 9,
+   "rank": 13,
    "overall": 82.0,
    "overall_low": 71.7,
    "overall_high": 92.3,
@@ -2336,6 +2481,11 @@
    "tier": "Galaxy–Universe",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 82.0,
@@ -2403,7 +2553,7 @@
    }
   },
   "natsu-dragneel:final": {
-   "rank": 23,
+   "rank": 50,
    "overall": 42.0,
    "overall_low": 34.3,
    "overall_high": 49.7,
@@ -2416,6 +2566,11 @@
    "tier": "City–Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 42.0,
@@ -2483,7 +2638,7 @@
    }
   },
   "erza-scarlet:final": {
-   "rank": 27,
+   "rank": 58,
    "overall": 38.0,
    "overall_low": 30.3,
    "overall_high": 45.7,
@@ -2496,6 +2651,11 @@
    "tier": "City–Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 38.0,
@@ -2563,7 +2723,7 @@
    }
   },
   "izuku-midoriya:final": {
-   "rank": 30,
+   "rank": 64,
    "overall": 36.0,
    "overall_low": 29.6,
    "overall_high": 42.4,
@@ -2576,6 +2736,11 @@
    "tier": "City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 36.0,
@@ -2643,7 +2808,7 @@
    }
   },
   "shoto-todoroki:final": {
-   "rank": 36,
+   "rank": 72,
    "overall": 30.0,
    "overall_low": 24.9,
    "overall_high": 35.1,
@@ -2656,6 +2821,11 @@
    "tier": "Building–City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 30.0,
@@ -2723,7 +2893,7 @@
    }
   },
   "katsuki-bakugo:final": {
-   "rank": 33,
+   "rank": 69,
    "overall": 32.0,
    "overall_low": 26.9,
    "overall_high": 37.1,
@@ -2736,6 +2906,11 @@
    "tier": "Building–City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 32.0,
@@ -2803,7 +2978,7 @@
    }
   },
   "all-might:prime": {
-   "rank": 31,
+   "rank": 65,
    "overall": 36.0,
    "overall_low": 29.6,
    "overall_high": 42.4,
@@ -2816,6 +2991,11 @@
    "tier": "City",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 36.0,
@@ -2883,7 +3063,7 @@
    }
   },
   "asta:latest": {
-   "rank": 18,
+   "rank": 37,
    "overall": 46.0,
    "overall_low": 38.3,
    "overall_high": 53.7,
@@ -2896,6 +3076,11 @@
    "tier": "Continent–Planet",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 46.0,
@@ -2963,7 +3148,7 @@
    }
   },
   "lelouch-vi-britannia:r2": {
-   "rank": 49,
+   "rank": 99,
    "overall": 8.0,
    "overall_low": 4.2,
    "overall_high": 11.8,
@@ -2976,6 +3161,11 @@
    "tier": "Human–Street",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 8.0,
@@ -3043,7 +3233,7 @@
    }
   },
   "ainz-ooal-gown:latest": {
-   "rank": 19,
+   "rank": 38,
    "overall": 46.0,
    "overall_low": 38.3,
    "overall_high": 53.7,
@@ -3056,6 +3246,11 @@
    "tier": "Continent–Planet",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 46.0,
@@ -3123,7 +3318,7 @@
    }
   },
   "eren-yeager:founding": {
-   "rank": 26,
+   "rank": 54,
    "overall": 40.0,
    "overall_low": 33.6,
    "overall_high": 46.4,
@@ -3136,6 +3331,11 @@
    "tier": "City–Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 40.0,
@@ -3203,7 +3403,7 @@
    }
   },
   "levi-ackerman:prime": {
-   "rank": 47,
+   "rank": 96,
    "overall": 14.0,
    "overall_low": 10.2,
    "overall_high": 17.8,
@@ -3216,6 +3416,11 @@
    "tier": "Street",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 14.0,
@@ -3283,7 +3488,7 @@
    }
   },
   "mikasa-ackerman:final": {
-   "rank": 48,
+   "rank": 97,
    "overall": 13.0,
    "overall_low": 9.2,
    "overall_high": 16.8,
@@ -3296,6 +3501,11 @@
    "tier": "Street",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 13.0,
@@ -3363,7 +3573,7 @@
    }
   },
   "rimuru-tempest:ln-end": {
-   "rank": 6,
+   "rank": 7,
    "overall": 88.0,
    "overall_low": 80.3,
    "overall_high": 95.7,
@@ -3376,6 +3586,11 @@
    "tier": "Universe–Multiverse",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 88.0,
@@ -3456,6 +3671,11 @@
    "tier": "Continent–Planet",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 48.0,
@@ -3523,7 +3743,7 @@
    }
   },
   "shigeo-kageyama:100-percent": {
-   "rank": 24,
+   "rank": 51,
    "overall": 42.0,
    "overall_low": 31.7,
    "overall_high": 52.3,
@@ -3536,6 +3756,11 @@
    "tier": "City–Continent",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 42.0,
@@ -3603,7 +3828,7 @@
    }
   },
   "korosensei:canon": {
-   "rank": 15,
+   "rank": 31,
    "overall": 50.0,
    "overall_low": 42.3,
    "overall_high": 57.7,
@@ -3616,6 +3841,11 @@
    "tier": "Continent–Planet",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 50.0,
@@ -3683,7 +3913,7 @@
    }
   },
   "jotaro-kujo:part-3": {
-   "rank": 44,
+   "rank": 89,
    "overall": 22.0,
    "overall_low": 15.6,
    "overall_high": 28.4,
@@ -3696,6 +3926,11 @@
    "tier": "Street–Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 22.0,
@@ -3763,7 +3998,7 @@
    }
   },
   "edward-elric:brotherhood": {
-   "rank": 45,
+   "rank": 92,
    "overall": 18.0,
    "overall_low": 12.9,
    "overall_high": 23.1,
@@ -3776,6 +4011,11 @@
    "tier": "Street–Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 18.0,
@@ -3843,7 +4083,7 @@
    }
   },
   "yato:latest": {
-   "rank": 46,
+   "rank": 93,
    "overall": 18.0,
    "overall_low": 12.9,
    "overall_high": 23.1,
@@ -3856,6 +4096,11 @@
    "tier": "Street–Building",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 18.0,
@@ -3936,6 +4181,11 @@
    "tier": "Multiverse–Outerversal",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 96.0,
@@ -4016,6 +4266,11 @@
    "tier": "Outerversal",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 99.0,
@@ -4096,6 +4351,11 @@
    "tier": "Multiverse–Outerversal",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 94.0,
@@ -4176,6 +4436,11 @@
    "tier": "Universe–Multiverse",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 92.0,
@@ -4256,6 +4521,11 @@
    "tier": "Human",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 3.0,
@@ -4336,6 +4606,11 @@
    "tier": "Human",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 6.0,
@@ -4416,6 +4691,11 @@
    "tier": "Human",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 4.0,
@@ -4496,6 +4776,11 @@
    "tier": "Human",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 3.0,
@@ -4576,6 +4861,11 @@
    "tier": "Human–Street",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 12.0,
@@ -4656,6 +4946,11 @@
    "tier": "Human",
    "rank_change_7d": null,
    "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
    "dimensions": {
     "overall": {
      "mu": 1.0,
@@ -4718,6 +5013,4341 @@
      "low": 0.0,
      "high": 12.8,
      "power": 0.0,
+     "community": null
+    }
+   }
+  },
+  "son-gohan:beast": {
+   "rank": 11,
+   "overall": 85.0,
+   "overall_low": 78.6,
+   "overall_high": 91.4,
+   "power_rating": 85.0,
+   "community_rating": null,
+   "lore_rating": 70.0,
+   "lore_gap": null,
+   "confidence": 0.872,
+   "dispute": "Low",
+   "tier": "Universe",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 85.0,
+     "low": 78.6,
+     "high": 91.4,
+     "power": 85.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 85.0,
+     "low": 78.6,
+     "high": 91.4,
+     "power": 85.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 85.0,
+     "low": 78.6,
+     "high": 91.4,
+     "power": 85.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 83.0,
+     "low": 76.6,
+     "high": 89.4,
+     "power": 83.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 25.0,
+     "low": 12.2,
+     "high": 37.8,
+     "power": 25.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 5.0,
+     "low": 0.0,
+     "high": 17.8,
+     "power": 5.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    }
+   }
+  },
+  "frieza:black": {
+   "rank": 10,
+   "overall": 86.0,
+   "overall_low": 79.6,
+   "overall_high": 92.4,
+   "power_rating": 86.0,
+   "community_rating": null,
+   "lore_rating": 70.0,
+   "lore_gap": null,
+   "confidence": 0.872,
+   "dispute": "Low",
+   "tier": "Universe",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 86.0,
+     "low": 79.6,
+     "high": 92.4,
+     "power": 86.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 86.0,
+     "low": 79.6,
+     "high": 92.4,
+     "power": 86.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 86.0,
+     "low": 79.6,
+     "high": 92.4,
+     "power": 86.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 86.0,
+     "low": 79.6,
+     "high": 92.4,
+     "power": 86.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 5.0,
+     "low": 0.0,
+     "high": 17.8,
+     "power": 5.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 25.0,
+     "low": 12.2,
+     "high": 37.8,
+     "power": 25.0,
+     "community": null
+    }
+   }
+  },
+  "beerus:super": {
+   "rank": 8,
+   "overall": 87.0,
+   "overall_low": 80.6,
+   "overall_high": 93.4,
+   "power_rating": 87.0,
+   "community_rating": null,
+   "lore_rating": 70.0,
+   "lore_gap": null,
+   "confidence": 0.872,
+   "dispute": "Low",
+   "tier": "Universe–Multiverse",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 87.0,
+     "low": 80.6,
+     "high": 93.4,
+     "power": 87.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 87.0,
+     "low": 80.6,
+     "high": 93.4,
+     "power": 87.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 87.0,
+     "low": 80.6,
+     "high": 93.4,
+     "power": 87.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 87.0,
+     "low": 80.6,
+     "high": 93.4,
+     "power": 87.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 65.0,
+     "low": 52.2,
+     "high": 77.8,
+     "power": 65.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    }
+   }
+  },
+  "jiren:top": {
+   "rank": 14,
+   "overall": 82.0,
+   "overall_low": 75.6,
+   "overall_high": 88.4,
+   "power_rating": 82.0,
+   "community_rating": null,
+   "lore_rating": 70.0,
+   "lore_gap": null,
+   "confidence": 0.872,
+   "dispute": "Low",
+   "tier": "Galaxy–Universe",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 82.0,
+     "low": 75.6,
+     "high": 88.4,
+     "power": 82.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 82.0,
+     "low": 75.6,
+     "high": 88.4,
+     "power": 82.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 82.0,
+     "low": 75.6,
+     "high": 88.4,
+     "power": 82.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 84.0,
+     "low": 77.6,
+     "high": 90.4,
+     "power": 84.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    }
+   }
+  },
+  "garou:cosmic-fear": {
+   "rank": 17,
+   "overall": 72.0,
+   "overall_low": 59.2,
+   "overall_high": 84.8,
+   "power_rating": 72.0,
+   "community_rating": null,
+   "lore_rating": 40.0,
+   "lore_gap": null,
+   "confidence": 0.744,
+   "dispute": "Medium",
+   "tier": "Star–Galaxy",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 72.0,
+     "low": 59.2,
+     "high": 84.8,
+     "power": 72.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 72.0,
+     "low": 59.2,
+     "high": 84.8,
+     "power": 72.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 74.0,
+     "low": 61.2,
+     "high": 86.8,
+     "power": 74.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 72.0,
+     "low": 59.2,
+     "high": 84.8,
+     "power": 72.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 55.0,
+     "low": 42.2,
+     "high": 67.8,
+     "power": 55.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 55.0,
+     "low": 42.2,
+     "high": 67.8,
+     "power": 55.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    }
+   }
+  },
+  "tatsumaki:full": {
+   "rank": 33,
+   "overall": 48.0,
+   "overall_low": 37.7,
+   "overall_high": 58.3,
+   "power_rating": 48.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Continent–Planet",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 48.0,
+     "low": 37.7,
+     "high": 58.3,
+     "power": 48.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 48.0,
+     "low": 37.7,
+     "high": 58.3,
+     "power": 48.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 48.0,
+     "low": 37.7,
+     "high": 58.3,
+     "power": 48.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 44.0,
+     "low": 33.7,
+     "high": 54.3,
+     "power": 44.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "boros:meteoric-burst": {
+   "rank": 29,
+   "overall": 52.0,
+   "overall_low": 41.7,
+   "overall_high": 62.3,
+   "power_rating": 52.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Continent–Planet",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 52.0,
+     "low": 41.7,
+     "high": 62.3,
+     "power": 52.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 52.0,
+     "low": 41.7,
+     "high": 62.3,
+     "power": 52.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 54.0,
+     "low": 43.7,
+     "high": 64.3,
+     "power": 54.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 54.0,
+     "low": 43.7,
+     "high": 64.3,
+     "power": 54.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    }
+   }
+  },
+  "madara-uchiha:ten-tails": {
+   "rank": 28,
+   "overall": 54.0,
+   "overall_low": 46.3,
+   "overall_high": 61.7,
+   "power_rating": 54.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "Continent–Planet",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 54.0,
+     "low": 46.3,
+     "high": 61.7,
+     "power": 54.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 54.0,
+     "low": 46.3,
+     "high": 61.7,
+     "power": 54.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 54.0,
+     "low": 46.3,
+     "high": 61.7,
+     "power": 54.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 56.0,
+     "low": 48.3,
+     "high": 63.7,
+     "power": 56.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 55.0,
+     "low": 42.2,
+     "high": 67.8,
+     "power": 55.0,
+     "community": null
+    }
+   }
+  },
+  "minato-namikaze:kcm": {
+   "rank": 42,
+   "overall": 44.0,
+   "overall_low": 36.3,
+   "overall_high": 51.7,
+   "power_rating": 44.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 52.0,
+     "low": 44.3,
+     "high": 59.7,
+     "power": 52.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 40.0,
+     "low": 32.3,
+     "high": 47.7,
+     "power": 40.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "hashirama-senju:sage": {
+   "rank": 39,
+   "overall": 46.0,
+   "overall_low": 38.3,
+   "overall_high": 53.7,
+   "power_rating": 46.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "Continent–Planet",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 46.0,
+     "low": 38.3,
+     "high": 53.7,
+     "power": 46.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 46.0,
+     "low": 38.3,
+     "high": 53.7,
+     "power": 46.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 46.0,
+     "low": 38.3,
+     "high": 53.7,
+     "power": 46.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 48.0,
+     "low": 40.3,
+     "high": 55.7,
+     "power": 48.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 88.0,
+     "low": 75.2,
+     "high": 100.0,
+     "power": 88.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 45.0,
+     "low": 32.2,
+     "high": 57.8,
+     "power": 45.0,
+     "community": null
+    }
+   }
+  },
+  "kaguya-otsutsuki:war": {
+   "rank": 22,
+   "overall": 58.0,
+   "overall_low": 47.7,
+   "overall_high": 68.3,
+   "power_rating": 58.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Planet–Star",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 58.0,
+     "low": 47.7,
+     "high": 68.3,
+     "power": 58.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 58.0,
+     "low": 47.7,
+     "high": 68.3,
+     "power": 58.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 56.0,
+     "low": 45.7,
+     "high": 66.3,
+     "power": 56.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 60.0,
+     "low": 49.7,
+     "high": 70.3,
+     "power": 60.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 45.0,
+     "low": 32.2,
+     "high": 57.8,
+     "power": 45.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    }
+   }
+  },
+  "kaido:hybrid": {
+   "rank": 43,
+   "overall": 44.0,
+   "overall_low": 36.3,
+   "overall_high": 51.7,
+   "power_rating": 44.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 42.0,
+     "low": 34.3,
+     "high": 49.7,
+     "power": 42.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 50.0,
+     "low": 42.3,
+     "high": 57.7,
+     "power": 50.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    }
+   }
+  },
+  "shanks:emperor": {
+   "rank": 44,
+   "overall": 44.0,
+   "overall_low": 33.7,
+   "overall_high": 54.3,
+   "power_rating": 44.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 44.0,
+     "low": 33.7,
+     "high": 54.3,
+     "power": 44.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 44.0,
+     "low": 33.7,
+     "high": 54.3,
+     "power": 44.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 44.0,
+     "low": 33.7,
+     "high": 54.3,
+     "power": 44.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 44.0,
+     "low": 33.7,
+     "high": 54.3,
+     "power": 44.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "edward-newgate:prime": {
+   "rank": 45,
+   "overall": 44.0,
+   "overall_low": 36.3,
+   "overall_high": 51.7,
+   "power_rating": 44.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 46.0,
+     "low": 38.3,
+     "high": 53.7,
+     "power": 46.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 15.0,
+     "low": 2.2,
+     "high": 27.8,
+     "power": 15.0,
+     "community": null
+    }
+   }
+  },
+  "marshall-d-teach:emperor": {
+   "rank": 46,
+   "overall": 44.0,
+   "overall_low": 33.7,
+   "overall_high": 54.3,
+   "power_rating": 44.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 44.0,
+     "low": 33.7,
+     "high": 54.3,
+     "power": 44.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 44.0,
+     "low": 33.7,
+     "high": 54.3,
+     "power": 44.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 42.0,
+     "low": 31.7,
+     "high": 52.3,
+     "power": 42.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 46.0,
+     "low": 35.7,
+     "high": 56.3,
+     "power": 46.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    }
+   }
+  },
+  "akainu:fleet-admiral": {
+   "rank": 52,
+   "overall": 42.0,
+   "overall_low": 34.3,
+   "overall_high": 49.7,
+   "power_rating": 42.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 42.0,
+     "low": 34.3,
+     "high": 49.7,
+     "power": 42.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 42.0,
+     "low": 34.3,
+     "high": 49.7,
+     "power": 42.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 42.0,
+     "low": 34.3,
+     "high": 49.7,
+     "power": 42.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 25.0,
+     "low": 12.2,
+     "high": 37.8,
+     "power": 25.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    }
+   }
+  },
+  "yuta-okkotsu:culling": {
+   "rank": 59,
+   "overall": 38.0,
+   "overall_low": 30.3,
+   "overall_high": 45.7,
+   "power_rating": 38.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 38.0,
+     "low": 30.3,
+     "high": 45.7,
+     "power": 38.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 38.0,
+     "low": 30.3,
+     "high": 45.7,
+     "power": 38.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 38.0,
+     "low": 30.3,
+     "high": 45.7,
+     "power": 38.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 36.0,
+     "low": 28.3,
+     "high": 43.7,
+     "power": 36.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    }
+   }
+  },
+  "megumi-fushiguro:shibuya": {
+   "rank": 77,
+   "overall": 28.0,
+   "overall_low": 20.3,
+   "overall_high": 35.7,
+   "power_rating": 28.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "Building–City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 28.0,
+     "low": 20.3,
+     "high": 35.7,
+     "power": 28.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 28.0,
+     "low": 20.3,
+     "high": 35.7,
+     "power": 28.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 28.0,
+     "low": 20.3,
+     "high": 35.7,
+     "power": 28.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 24.0,
+     "low": 16.3,
+     "high": 31.7,
+     "power": 24.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "kokushibo:upper-moon-one": {
+   "rank": 78,
+   "overall": 28.0,
+   "overall_low": 22.9,
+   "overall_high": 33.1,
+   "power_rating": 28.0,
+   "community_rating": null,
+   "lore_rating": 76.0,
+   "lore_gap": null,
+   "confidence": 0.898,
+   "dispute": "Low",
+   "tier": "Building–City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 28.0,
+     "low": 22.9,
+     "high": 33.1,
+     "power": 28.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 28.0,
+     "low": 22.9,
+     "high": 33.1,
+     "power": 28.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 30.0,
+     "low": 24.9,
+     "high": 35.1,
+     "power": 30.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 28.0,
+     "low": 22.9,
+     "high": 33.1,
+     "power": 28.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 35.0,
+     "low": 22.2,
+     "high": 47.8,
+     "power": 35.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    }
+   }
+  },
+  "yoriichi-tsugikuni:prime": {
+   "rank": 66,
+   "overall": 34.0,
+   "overall_low": 27.6,
+   "overall_high": 40.4,
+   "power_rating": 34.0,
+   "community_rating": null,
+   "lore_rating": 70.0,
+   "lore_gap": null,
+   "confidence": 0.872,
+   "dispute": "Low",
+   "tier": "City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 34.0,
+     "low": 27.6,
+     "high": 40.4,
+     "power": 34.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 34.0,
+     "low": 27.6,
+     "high": 40.4,
+     "power": 34.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 38.0,
+     "low": 31.6,
+     "high": 44.4,
+     "power": 38.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 32.0,
+     "low": 25.6,
+     "high": 38.4,
+     "power": 32.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 99.0,
+     "low": 86.2,
+     "high": 100.0,
+     "power": 99.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 45.0,
+     "low": 32.2,
+     "high": 57.8,
+     "power": 45.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    }
+   }
+  },
+  "akaza:upper-moon-three": {
+   "rank": 83,
+   "overall": 25.0,
+   "overall_low": 19.9,
+   "overall_high": 30.1,
+   "power_rating": 25.0,
+   "community_rating": null,
+   "lore_rating": 76.0,
+   "lore_gap": null,
+   "confidence": 0.898,
+   "dispute": "Low",
+   "tier": "Building",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 25.0,
+     "low": 19.9,
+     "high": 30.1,
+     "power": 25.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 25.0,
+     "low": 19.9,
+     "high": 30.1,
+     "power": 25.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 25.0,
+     "low": 19.9,
+     "high": 30.1,
+     "power": 25.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 25.0,
+     "low": 19.9,
+     "high": 30.1,
+     "power": 25.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 88.0,
+     "low": 75.2,
+     "high": 100.0,
+     "power": 88.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    }
+   }
+  },
+  "isaac-netero:prime": {
+   "rank": 73,
+   "overall": 30.0,
+   "overall_low": 23.6,
+   "overall_high": 36.4,
+   "power_rating": 30.0,
+   "community_rating": null,
+   "lore_rating": 70.0,
+   "lore_gap": null,
+   "confidence": 0.872,
+   "dispute": "Low",
+   "tier": "Building–City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 30.0,
+     "low": 23.6,
+     "high": 36.4,
+     "power": 30.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 30.0,
+     "low": 23.6,
+     "high": 36.4,
+     "power": 30.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 34.0,
+     "low": 27.6,
+     "high": 40.4,
+     "power": 34.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 28.0,
+     "low": 21.6,
+     "high": 34.4,
+     "power": 28.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    }
+   }
+  },
+  "chrollo-lucilfer:succession": {
+   "rank": 90,
+   "overall": 22.0,
+   "overall_low": 15.6,
+   "overall_high": 28.4,
+   "power_rating": 22.0,
+   "community_rating": null,
+   "lore_rating": 70.0,
+   "lore_gap": null,
+   "confidence": 0.872,
+   "dispute": "Low",
+   "tier": "Street–Building",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 22.0,
+     "low": 15.6,
+     "high": 28.4,
+     "power": 22.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 22.0,
+     "low": 15.6,
+     "high": 28.4,
+     "power": 22.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 22.0,
+     "low": 15.6,
+     "high": 28.4,
+     "power": 22.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 18.0,
+     "low": 11.6,
+     "high": 24.4,
+     "power": 18.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "yhwach:almighty": {
+   "rank": 19,
+   "overall": 70.0,
+   "overall_low": 57.2,
+   "overall_high": 82.8,
+   "power_rating": 70.0,
+   "community_rating": null,
+   "lore_rating": 40.0,
+   "lore_gap": null,
+   "confidence": 0.744,
+   "dispute": "Medium",
+   "tier": "Star–Galaxy",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 98.0,
+     "low": 85.2,
+     "high": 100.0,
+     "power": 98.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    }
+   }
+  },
+  "kenpachi-zaraki:bankai": {
+   "rank": 23,
+   "overall": 58.0,
+   "overall_low": 47.7,
+   "overall_high": 68.3,
+   "power_rating": 58.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Planet–Star",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 58.0,
+     "low": 47.7,
+     "high": 68.3,
+     "power": 58.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 58.0,
+     "low": 47.7,
+     "high": 68.3,
+     "power": 58.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 56.0,
+     "low": 45.7,
+     "high": 66.3,
+     "power": 56.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 62.0,
+     "low": 51.7,
+     "high": 72.3,
+     "power": 62.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 15.0,
+     "low": 2.2,
+     "high": 27.8,
+     "power": 15.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    }
+   }
+  },
+  "genryusai-yamamoto:bankai": {
+   "rank": 26,
+   "overall": 56.0,
+   "overall_low": 45.7,
+   "overall_high": 66.3,
+   "power_rating": 56.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Planet–Star",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 56.0,
+     "low": 45.7,
+     "high": 66.3,
+     "power": 56.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 56.0,
+     "low": 45.7,
+     "high": 66.3,
+     "power": 56.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 52.0,
+     "low": 41.7,
+     "high": 62.3,
+     "power": 52.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 58.0,
+     "low": 47.7,
+     "high": 68.3,
+     "power": 58.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    }
+   }
+  },
+  "byakuya-kuchiki:tybw": {
+   "rank": 40,
+   "overall": 46.0,
+   "overall_low": 38.3,
+   "overall_high": 53.7,
+   "power_rating": 46.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "Continent–Planet",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 46.0,
+     "low": 38.3,
+     "high": 53.7,
+     "power": 46.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 46.0,
+     "low": 38.3,
+     "high": 53.7,
+     "power": 46.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 48.0,
+     "low": 40.3,
+     "high": 55.7,
+     "power": 48.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "acnologia:dragon-god": {
+   "rank": 32,
+   "overall": 50.0,
+   "overall_low": 39.7,
+   "overall_high": 60.3,
+   "power_rating": 50.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Continent–Planet",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 50.0,
+     "low": 39.7,
+     "high": 60.3,
+     "power": 50.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 50.0,
+     "low": 39.7,
+     "high": 60.3,
+     "power": 50.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 50.0,
+     "low": 39.7,
+     "high": 60.3,
+     "power": 50.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 52.0,
+     "low": 41.7,
+     "high": 62.3,
+     "power": 52.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 55.0,
+     "low": 42.2,
+     "high": 67.8,
+     "power": 55.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 45.0,
+     "low": 32.2,
+     "high": 57.8,
+     "power": 45.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    }
+   }
+  },
+  "zeref-dragneel:emperor": {
+   "rank": 34,
+   "overall": 48.0,
+   "overall_low": 37.7,
+   "overall_high": 58.3,
+   "power_rating": 48.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Continent–Planet",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 48.0,
+     "low": 37.7,
+     "high": 58.3,
+     "power": 48.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 48.0,
+     "low": 37.7,
+     "high": 58.3,
+     "power": 48.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 46.0,
+     "low": 35.7,
+     "high": 56.3,
+     "power": 46.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 52.0,
+     "low": 41.7,
+     "high": 62.3,
+     "power": 52.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 99.0,
+     "low": 86.2,
+     "high": 100.0,
+     "power": 99.0,
+     "community": null
+    }
+   }
+  },
+  "all-for-one:prime": {
+   "rank": 60,
+   "overall": 38.0,
+   "overall_low": 30.3,
+   "overall_high": 45.7,
+   "power_rating": 38.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 38.0,
+     "low": 30.3,
+     "high": 45.7,
+     "power": 38.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 38.0,
+     "low": 30.3,
+     "high": 45.7,
+     "power": 38.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 38.0,
+     "low": 30.3,
+     "high": 45.7,
+     "power": 38.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 38.0,
+     "low": 30.3,
+     "high": 45.7,
+     "power": 38.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 88.0,
+     "low": 75.2,
+     "high": 100.0,
+     "power": 88.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    }
+   }
+  },
+  "tomura-shigaraki:final": {
+   "rank": 47,
+   "overall": 44.0,
+   "overall_low": 36.3,
+   "overall_high": 51.7,
+   "power_rating": 44.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 44.0,
+     "low": 36.3,
+     "high": 51.7,
+     "power": 44.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 46.0,
+     "low": 38.3,
+     "high": 53.7,
+     "power": 46.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 45.0,
+     "low": 32.2,
+     "high": 57.8,
+     "power": 45.0,
+     "community": null
+    }
+   }
+  },
+  "yuno-grinberryall:spirit": {
+   "rank": 55,
+   "overall": 40.0,
+   "overall_low": 32.3,
+   "overall_high": 47.7,
+   "power_rating": 40.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 40.0,
+     "low": 32.3,
+     "high": 47.7,
+     "power": 40.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 40.0,
+     "low": 32.3,
+     "high": 47.7,
+     "power": 40.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 42.0,
+     "low": 34.3,
+     "high": 49.7,
+     "power": 42.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 38.0,
+     "low": 30.3,
+     "high": 45.7,
+     "power": 38.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 55.0,
+     "low": 42.2,
+     "high": 67.8,
+     "power": 55.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "dio-brando:part-3": {
+   "rank": 91,
+   "overall": 22.0,
+   "overall_low": 16.9,
+   "overall_high": 27.1,
+   "power_rating": 22.0,
+   "community_rating": null,
+   "lore_rating": 76.0,
+   "lore_gap": null,
+   "confidence": 0.898,
+   "dispute": "Low",
+   "tier": "Street–Building",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 22.0,
+     "low": 16.9,
+     "high": 27.1,
+     "power": 22.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 22.0,
+     "low": 16.9,
+     "high": 27.1,
+     "power": 22.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 26.0,
+     "low": 20.9,
+     "high": 31.1,
+     "power": 26.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 20.0,
+     "low": 14.9,
+     "high": 25.1,
+     "power": 20.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    }
+   }
+  },
+  "giorno-giovanna:requiem": {
+   "rank": 74,
+   "overall": 30.0,
+   "overall_low": 17.2,
+   "overall_high": 42.8,
+   "power_rating": 30.0,
+   "community_rating": null,
+   "lore_rating": 40.0,
+   "lore_gap": null,
+   "confidence": 0.744,
+   "dispute": "Medium",
+   "tier": "Building–City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 99.0,
+     "low": 86.2,
+     "high": 100.0,
+     "power": 99.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    }
+   }
+  },
+  "father:god": {
+   "rank": 27,
+   "overall": 56.0,
+   "overall_low": 43.2,
+   "overall_high": 68.8,
+   "power_rating": 56.0,
+   "community_rating": null,
+   "lore_rating": 40.0,
+   "lore_gap": null,
+   "confidence": 0.744,
+   "dispute": "Medium",
+   "tier": "Continent–Star",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 56.0,
+     "low": 43.2,
+     "high": 68.8,
+     "power": 56.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 56.0,
+     "low": 43.2,
+     "high": 68.8,
+     "power": 56.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 56.0,
+     "low": 43.2,
+     "high": 68.8,
+     "power": 56.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    }
+   }
+  },
+  "roy-mustang:promised-day": {
+   "rank": 94,
+   "overall": 18.0,
+   "overall_low": 12.9,
+   "overall_high": 23.1,
+   "power_rating": 18.0,
+   "community_rating": null,
+   "lore_rating": 76.0,
+   "lore_gap": null,
+   "confidence": 0.898,
+   "dispute": "Low",
+   "tier": "Street–Building",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 18.0,
+     "low": 12.9,
+     "high": 23.1,
+     "power": 18.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 18.0,
+     "low": 12.9,
+     "high": 23.1,
+     "power": 18.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 18.0,
+     "low": 12.9,
+     "high": 23.1,
+     "power": 18.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 14.0,
+     "low": 8.9,
+     "high": 19.1,
+     "power": 14.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 45.0,
+     "low": 32.2,
+     "high": 57.8,
+     "power": 45.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    }
+   }
+  },
+  "denji:part-1": {
+   "rank": 79,
+   "overall": 28.0,
+   "overall_low": 17.7,
+   "overall_high": 38.3,
+   "power_rating": 28.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Building–City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 28.0,
+     "low": 17.7,
+     "high": 38.3,
+     "power": 28.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 28.0,
+     "low": 17.7,
+     "high": 38.3,
+     "power": 28.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 30.0,
+     "low": 19.7,
+     "high": 40.3,
+     "power": 30.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 26.0,
+     "low": 15.7,
+     "high": 36.3,
+     "power": 26.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    }
+   }
+  },
+  "makima:control": {
+   "rank": 56,
+   "overall": 40.0,
+   "overall_low": 27.2,
+   "overall_high": 52.8,
+   "power_rating": 40.0,
+   "community_rating": null,
+   "lore_rating": 40.0,
+   "lore_gap": null,
+   "confidence": 0.744,
+   "dispute": "Medium",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 38.0,
+     "low": 25.2,
+     "high": 50.8,
+     "power": 38.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 98.0,
+     "low": 85.2,
+     "high": 100.0,
+     "power": 98.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    }
+   }
+  },
+  "gilgamesh:archer": {
+   "rank": 16,
+   "overall": 74.0,
+   "overall_low": 61.2,
+   "overall_high": 86.8,
+   "power_rating": 74.0,
+   "community_rating": null,
+   "lore_rating": 40.0,
+   "lore_gap": null,
+   "confidence": 0.744,
+   "dispute": "Medium",
+   "tier": "Star–Universe",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 74.0,
+     "low": 61.2,
+     "high": 86.8,
+     "power": 74.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 74.0,
+     "low": 61.2,
+     "high": 86.8,
+     "power": 74.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 74.0,
+     "low": 61.2,
+     "high": 86.8,
+     "power": 74.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    }
+   }
+  },
+  "kirito:underworld": {
+   "rank": 75,
+   "overall": 30.0,
+   "overall_low": 14.6,
+   "overall_high": 45.4,
+   "power_rating": 30.0,
+   "community_rating": null,
+   "lore_rating": 28.0,
+   "lore_gap": null,
+   "confidence": 0.692,
+   "dispute": "Medium",
+   "tier": "Building–City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 30.0,
+     "low": 14.6,
+     "high": 45.4,
+     "power": 30.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 30.0,
+     "low": 14.6,
+     "high": 45.4,
+     "power": 30.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 34.0,
+     "low": 18.6,
+     "high": 49.4,
+     "power": 34.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 26.0,
+     "low": 10.6,
+     "high": 41.4,
+     "power": 26.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 50.0,
+     "low": 37.2,
+     "high": 62.8,
+     "power": 50.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "ken-kaneki:dragon": {
+   "rank": 61,
+   "overall": 38.0,
+   "overall_low": 27.7,
+   "overall_high": 48.3,
+   "power_rating": 38.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 38.0,
+     "low": 27.7,
+     "high": 48.3,
+     "power": 38.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 38.0,
+     "low": 27.7,
+     "high": 48.3,
+     "power": 38.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 36.0,
+     "low": 25.7,
+     "high": 46.3,
+     "power": 36.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 42.0,
+     "low": 31.7,
+     "high": 52.3,
+     "power": 42.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    }
+   }
+  },
+  "simon:super-tengen-toppa": {
+   "rank": 6,
+   "overall": 91.0,
+   "overall_low": 83.3,
+   "overall_high": 98.7,
+   "power_rating": 91.0,
+   "community_rating": null,
+   "lore_rating": 64.0,
+   "lore_gap": null,
+   "confidence": 0.846,
+   "dispute": "Low",
+   "tier": "Universe–Multiverse",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 91.0,
+     "low": 83.3,
+     "high": 98.7,
+     "power": 91.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 91.0,
+     "low": 83.3,
+     "high": 98.7,
+     "power": 91.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 91.0,
+     "low": 83.3,
+     "high": 98.7,
+     "power": 91.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 91.0,
+     "low": 83.3,
+     "high": 98.7,
+     "power": 91.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    }
+   }
+  },
+  "guts:armour": {
+   "rank": 95,
+   "overall": 16.0,
+   "overall_low": 10.9,
+   "overall_high": 21.1,
+   "power_rating": 16.0,
+   "community_rating": null,
+   "lore_rating": 76.0,
+   "lore_gap": null,
+   "confidence": 0.898,
+   "dispute": "Low",
+   "tier": "Street",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 16.0,
+     "low": 10.9,
+     "high": 21.1,
+     "power": 16.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 16.0,
+     "low": 10.9,
+     "high": 21.1,
+     "power": 16.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 16.0,
+     "low": 10.9,
+     "high": 21.1,
+     "power": 16.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 18.0,
+     "low": 12.9,
+     "high": 23.1,
+     "power": 18.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    }
+   }
+  },
+  "yusuke-urameshi:demon": {
+   "rank": 57,
+   "overall": 40.0,
+   "overall_low": 29.7,
+   "overall_high": 50.3,
+   "power_rating": 40.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "City–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 40.0,
+     "low": 29.7,
+     "high": 50.3,
+     "power": 40.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 40.0,
+     "low": 29.7,
+     "high": 50.3,
+     "power": 40.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 40.0,
+     "low": 29.7,
+     "high": 50.3,
+     "power": 40.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 40.0,
+     "low": 29.7,
+     "high": 50.3,
+     "power": 40.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    }
+   }
+  },
+  "meliodas:demon-king": {
+   "rank": 30,
+   "overall": 52.0,
+   "overall_low": 41.7,
+   "overall_high": 62.3,
+   "power_rating": 52.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Continent–Planet",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 52.0,
+     "low": 41.7,
+     "high": 62.3,
+     "power": 52.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 52.0,
+     "low": 41.7,
+     "high": 62.3,
+     "power": 52.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 52.0,
+     "low": 41.7,
+     "high": 62.3,
+     "power": 52.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 54.0,
+     "low": 43.7,
+     "high": 64.3,
+     "power": 54.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 92.0,
+     "low": 79.2,
+     "high": 100.0,
+     "power": 92.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    }
+   }
+  },
+  "alucard:release": {
+   "rank": 76,
+   "overall": 30.0,
+   "overall_low": 17.2,
+   "overall_high": 42.8,
+   "power_rating": 30.0,
+   "community_rating": null,
+   "lore_rating": 40.0,
+   "lore_gap": null,
+   "confidence": 0.744,
+   "dispute": "Medium",
+   "tier": "Building–City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 36.0,
+     "low": 23.2,
+     "high": 48.8,
+     "power": 36.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 90.0,
+     "low": 77.2,
+     "high": 100.0,
+     "power": 90.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 99.0,
+     "low": 86.2,
+     "high": 100.0,
+     "power": 99.0,
+     "community": null
+    }
+   }
+  },
+  "frieren:present": {
+   "rank": 80,
+   "overall": 28.0,
+   "overall_low": 17.7,
+   "overall_high": 38.3,
+   "power_rating": 28.0,
+   "community_rating": null,
+   "lore_rating": 52.0,
+   "lore_gap": null,
+   "confidence": 0.794,
+   "dispute": "Low",
+   "tier": "Building–City",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 28.0,
+     "low": 17.7,
+     "high": 38.3,
+     "power": 28.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 28.0,
+     "low": 17.7,
+     "high": 38.3,
+     "power": 28.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 28.0,
+     "low": 17.7,
+     "high": 38.3,
+     "power": 28.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 24.0,
+     "low": 13.7,
+     "high": 34.3,
+     "power": 24.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    }
+   }
+  },
+  "yujiro-hanma:prime": {
+   "rank": 98,
+   "overall": 12.0,
+   "overall_low": 8.2,
+   "overall_high": 15.8,
+   "power_rating": 12.0,
+   "community_rating": null,
+   "lore_rating": 82.0,
+   "lore_gap": null,
+   "confidence": 0.924,
+   "dispute": "Low",
+   "tier": "Human–Street",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 12.0,
+     "low": 8.2,
+     "high": 15.8,
+     "power": 12.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 12.0,
+     "low": 8.2,
+     "high": 15.8,
+     "power": 12.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 14.0,
+     "low": 10.2,
+     "high": 17.8,
+     "power": 14.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 12.0,
+     "low": 8.2,
+     "high": 15.8,
+     "power": 12.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 10.0,
+     "low": 0.0,
+     "high": 22.8,
+     "power": 10.0,
+     "community": null
+    }
+   }
+  },
+  "kenshin-himura:battosai": {
+   "rank": 100,
+   "overall": 8.0,
+   "overall_low": 4.2,
+   "overall_high": 11.8,
+   "power_rating": 8.0,
+   "community_rating": null,
+   "lore_rating": 82.0,
+   "lore_gap": null,
+   "confidence": 0.924,
+   "dispute": "Low",
+   "tier": "Human–Street",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 8.0,
+     "low": 4.2,
+     "high": 11.8,
+     "power": 8.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 8.0,
+     "low": 4.2,
+     "high": 11.8,
+     "power": 8.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 14.0,
+     "low": 10.2,
+     "high": 17.8,
+     "power": 14.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 6.0,
+     "low": 2.2,
+     "high": 9.8,
+     "power": 6.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 75.0,
+     "low": 62.2,
+     "high": 87.8,
+     "power": 75.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 0.0,
+     "low": 0.0,
+     "high": 12.8,
+     "power": 0.0,
+     "community": null
+    }
+   }
+  },
+  "accelerator:wings": {
+   "rank": 67,
+   "overall": 34.0,
+   "overall_low": 21.2,
+   "overall_high": 46.8,
+   "power_rating": 34.0,
+   "community_rating": null,
+   "lore_rating": 40.0,
+   "lore_gap": null,
+   "confidence": 0.744,
+   "dispute": "Medium",
+   "tier": "Building–Continent",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 34.0,
+     "low": 21.2,
+     "high": 46.8,
+     "power": 34.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 34.0,
+     "low": 21.2,
+     "high": 46.8,
+     "power": 34.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 34.0,
+     "low": 21.2,
+     "high": 46.8,
+     "power": 34.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 40.0,
+     "low": 27.2,
+     "high": 52.8,
+     "power": 40.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 99.0,
+     "low": 86.2,
+     "high": 100.0,
+     "power": 99.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 95.0,
+     "low": 82.2,
+     "high": 100.0,
+     "power": 95.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 20.0,
+     "low": 7.2,
+     "high": 32.8,
+     "power": 20.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 30.0,
+     "low": 17.2,
+     "high": 42.8,
+     "power": 30.0,
+     "community": null
+    }
+   }
+  },
+  "usagi-tsukino:eternal": {
+   "rank": 15,
+   "overall": 80.0,
+   "overall_low": 64.6,
+   "overall_high": 95.4,
+   "power_rating": 80.0,
+   "community_rating": null,
+   "lore_rating": 28.0,
+   "lore_gap": null,
+   "confidence": 0.692,
+   "dispute": "Medium",
+   "tier": "Galaxy–Universe",
+   "rank_change_7d": null,
+   "n_votes": 0,
+   "fan_mu": null,
+   "fan_low": null,
+   "fan_high": null,
+   "fan_n": 0,
+   "fan_rank": null,
+   "dimensions": {
+    "overall": {
+     "mu": 80.0,
+     "low": 64.6,
+     "high": 95.4,
+     "power": 80.0,
+     "community": null
+    },
+    "attack": {
+     "mu": 80.0,
+     "low": 64.6,
+     "high": 95.4,
+     "power": 80.0,
+     "community": null
+    },
+    "speed": {
+     "mu": 80.0,
+     "low": 64.6,
+     "high": 95.4,
+     "power": 80.0,
+     "community": null
+    },
+    "durability": {
+     "mu": 80.0,
+     "low": 64.6,
+     "high": 95.4,
+     "power": 80.0,
+     "community": null
+    },
+    "intelligence": {
+     "mu": 45.0,
+     "low": 32.2,
+     "high": 57.8,
+     "power": 45.0,
+     "community": null
+    },
+    "battle_iq": {
+     "mu": 70.0,
+     "low": 57.2,
+     "high": 82.8,
+     "power": 70.0,
+     "community": null
+    },
+    "hax": {
+     "mu": 85.0,
+     "low": 72.2,
+     "high": 97.8,
+     "power": 85.0,
+     "community": null
+    },
+    "reality": {
+     "mu": 60.0,
+     "low": 47.2,
+     "high": 72.8,
+     "power": 60.0,
+     "community": null
+    },
+    "immortality": {
+     "mu": 80.0,
+     "low": 67.2,
+     "high": 92.8,
+     "power": 80.0,
      "community": null
     }
    }

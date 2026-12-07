@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { BoardTabs } from '@/components/board-tabs';
 import { Avatar, ClassScale, ConfidenceBadge, DisputeBadge, RankChange, ScoreRange, TierBadge } from '@/components/ui';
 import { getRoster } from '@/lib/repo';
+import { SITE_URL } from '@/lib/config';
+import { ldJson } from '@/lib/seo';
 import { CLASSES, classOf } from '@/lib/scale';
 import { DIMENSIONS, DIMENSION_LABELS, type Dimension } from '@/lib/types';
 
 export const metadata: Metadata = {
-  title: 'Top 100 leaderboard',
+  title: 'Top 100 Strongest Anime Characters, Ranked',
   description: 'The top 100 anime fighters ranked by Overall Power or any single dimension, with likely ranges and dispute levels.',
 };
 
@@ -30,6 +32,13 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
 
   return (
     <div className="space-y-6">
+      {dim === 'overall' && !sp.u && !sp.t && !q && !allVersions && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({
+          '@context': 'https://schema.org', '@type': 'ItemList', name: 'Top 100 strongest anime characters',
+          itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: rows.length,
+          itemListElement: rows.map(({ c }, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE_URL}/c/${c.slug}` })),
+        }) }} />
+      )}
       <header className="space-y-4">
         <h1 className="text-5xl sm:text-6xl">Top 100</h1>
         <BoardTabs current="power" />
