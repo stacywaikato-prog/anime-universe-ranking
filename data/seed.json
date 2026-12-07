@@ -189,6 +189,90 @@
    "name": "The Melancholy of Haruhi Suzumiya",
    "cosmology": "multiverse",
    "anilist_media": "Suzumiya Haruhi"
+  },
+  {
+   "slug": "chainsaw-man",
+   "name": "Chainsaw Man",
+   "cosmology": "single universe",
+   "anilist_media": "Chainsaw Man"
+  },
+  {
+   "slug": "fate",
+   "name": "Fate",
+   "cosmology": "multiverse",
+   "anilist_media": "Fate"
+  },
+  {
+   "slug": "sword-art-online",
+   "name": "Sword Art Online",
+   "cosmology": "single universe",
+   "anilist_media": "Sword Art Online"
+  },
+  {
+   "slug": "tokyo-ghoul",
+   "name": "Tokyo Ghoul",
+   "cosmology": "single universe",
+   "anilist_media": "Tokyo Ghoul"
+  },
+  {
+   "slug": "gurren-lagann",
+   "name": "Gurren Lagann",
+   "cosmology": "multiverse",
+   "anilist_media": "Gurren Lagann"
+  },
+  {
+   "slug": "berserk",
+   "name": "Berserk",
+   "cosmology": "single universe",
+   "anilist_media": "Berserk"
+  },
+  {
+   "slug": "yu-yu-hakusho",
+   "name": "Yu Yu Hakusho",
+   "cosmology": "single universe",
+   "anilist_media": "Yu Yu Hakusho"
+  },
+  {
+   "slug": "seven-deadly-sins",
+   "name": "The Seven Deadly Sins",
+   "cosmology": "single universe",
+   "anilist_media": "Nanatsu no Taizai"
+  },
+  {
+   "slug": "hellsing",
+   "name": "Hellsing",
+   "cosmology": "single universe",
+   "anilist_media": "Hellsing"
+  },
+  {
+   "slug": "frieren",
+   "name": "Frieren: Beyond Journey's End",
+   "cosmology": "single universe",
+   "anilist_media": "Frieren"
+  },
+  {
+   "slug": "baki",
+   "name": "Baki",
+   "cosmology": "single universe",
+   "anilist_media": "Baki"
+  },
+  {
+   "slug": "rurouni-kenshin",
+   "name": "Rurouni Kenshin",
+   "cosmology": "single universe",
+   "anilist_media": "Rurouni Kenshin"
+  },
+  {
+   "slug": "toaru",
+   "name": "A Certain Magical Index",
+   "cosmology": "single universe",
+   "anilist_media": "Toaru"
+  },
+  {
+   "slug": "sailor-moon",
+   "name": "Sailor Moon",
+   "cosmology": "multiverse",
+   "anilist_media": "Sailor Moon"
   }
  ],
  "characters": [
@@ -3945,6 +4029,3321 @@
    ],
    "popularity": 6494,
    "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b21044-K0pEhdOEmAwG.png"
+  },
+  {
+   "slug": "son-gohan",
+   "name": "Gohan",
+   "universe": "dragon-ball",
+   "is_combatant": true,
+   "anilist_search": "Son Gohan",
+   "anilist_id": 2093,
+   "description": "Goku's eldest son, a scholar whose hidden power erupts when the people he loves are in danger.",
+   "personality": "Gentle and studious, but terrifying once pushed past his limit.",
+   "story": "Gohan never wanted to be a fighter, yet his potential always outstripped his father's. He beat Cell as a child, set his training aside for family and study, and finally awakened his Beast form to save Pan. Each leap came from protecting someone, never from wanting to win.",
+   "abilities": [
+    "Masenko",
+    "Kamehameha",
+    "Ultimate form",
+    "Beast form"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "beast",
+     "label": "Gohan Beast, Super Hero",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 85,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 85,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 83,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 85,
+       "sigma": 5
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b2093-kdFZhqcNSsqW.png",
+   "popularity": 3862
+  },
+  {
+   "slug": "frieza",
+   "name": "Frieza",
+   "universe": "dragon-ball",
+   "is_combatant": true,
+   "anilist_search": "Frieza",
+   "anilist_id": 3694,
+   "description": "Galactic emperor and Dragon Ball's most persistent villain, back again and stronger each time.",
+   "personality": "Cold, vain and petty, with a tyrant's patience.",
+   "story": "Frieza ruled a planet-trading empire and wiped out the Saiyans out of fear of a legend. Beaten, killed and revived several times, he finally trained in a time chamber for ten years and returned as Black Frieza, strong enough to one-shot Goku and Vegeta together.",
+   "abilities": [
+    "Death Beam",
+    "Supernova",
+    "Golden form",
+    "Black form"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "black",
+     "label": "Black Frieza",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 86,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 86,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 86,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 5,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 86,
+       "sigma": 5
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b3694-bDfOdSSdFfPv.png",
+   "popularity": 1488
+  },
+  {
+   "slug": "beerus",
+   "name": "Beerus",
+   "universe": "dragon-ball",
+   "is_combatant": true,
+   "anilist_search": "Beerus",
+   "anilist_id": 76348,
+   "description": "The God of Destruction of Universe 7, who destroys planets to keep creation in balance.",
+   "personality": "Lazy, moody and obsessed with good food.",
+   "story": "Beerus sleeps for decades at a time and wakes up looking for a worthy opponent or a decent meal. His job is to erase what must be erased so new things can grow. He tolerates Goku and Vegeta mostly because Earth has the best cooking in the universe.",
+   "abilities": [
+    "Hakai",
+    "Sphere of Destruction",
+    "God Ki",
+    "Ultra Instinct (partial)"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "super",
+     "label": "Dragon Ball Super",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 87,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 87,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 87,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 65,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 87,
+       "sigma": 5
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b76348-pGWrznfxgPIV.png",
+   "popularity": 1232
+  },
+  {
+   "slug": "jiren",
+   "name": "Jiren",
+   "universe": "dragon-ball",
+   "is_combatant": true,
+   "anilist_search": "Jiren",
+   "anilist_id": 126257,
+   "description": "Universe 11's strongest warrior, said to surpass his own God of Destruction.",
+   "personality": "Silent, stoic and convinced that only strength can be trusted.",
+   "story": "Jiren lost his family to a monster and his mentor's team abandoned him, so he decided the only thing worth believing in was power. In the Tournament of Power he out-muscled almost everyone, until Goku's Ultra Instinct and a final team effort finally pushed him out of the ring.",
+   "abilities": [
+    "Power Impact",
+    "Invisible punches",
+    "Meditation",
+    "Full power aura"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "top",
+     "label": "Tournament of Power, full power",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 82,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 82,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 84,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 82,
+       "sigma": 5
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b126257-nGjgbsnxZkUB.png",
+   "popularity": 283
+  },
+  {
+   "slug": "garou",
+   "name": "Garou",
+   "universe": "one-punch-man",
+   "is_combatant": true,
+   "anilist_search": "Garou",
+   "anilist_id": 89277,
+   "description": "The Hero Hunter, a martial artist who decided to become the monster that heroes fear.",
+   "personality": "Defiant and bitter, with a soft spot for the underdog.",
+   "story": "As a kid Garou always sided with the monsters in hero stories, because the bullies always won. He left Bang's dojo, beat heroes for sport and kept evolving past every limit. In the Monster Association arc he copied God's power and reached a form that traded blows with Saitama.",
+   "abilities": [
+    "Water Stream Rock Smashing Fist",
+    "Move copying",
+    "Gamma ray burst",
+    "Cosmic Fear mode"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "cosmic-fear",
+     "label": "Cosmic Fear mode",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 72,
+       "sigma": 10
+      },
+      "speed": {
+       "mu": 74,
+       "sigma": 10
+      },
+      "durability": {
+       "mu": 72,
+       "sigma": 10
+      },
+      "intelligence": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 72,
+       "sigma": 10
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b89277-xBGb4B5YISXg.png",
+   "popularity": 6480
+  },
+  {
+   "slug": "tatsumaki",
+   "name": "Tatsumaki",
+   "universe": "one-punch-man",
+   "is_combatant": true,
+   "anilist_search": "Tatsumaki",
+   "anilist_id": 81929,
+   "description": "The Tornado of Terror, the Hero Association's strongest esper and S-Class rank 2.",
+   "personality": "Abrasive, proud and fiercely protective of her sister.",
+   "story": "Tatsumaki was locked away as a child in a lab that studied espers. She learned to protect herself because no hero came for her, until Blast finally did. Now she treats everyone else as too weak, while throwing an entire underground monster base into the sky by herself.",
+   "abilities": [
+    "Telekinesis",
+    "Barrier",
+    "Flight",
+    "Meteor redirection"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "full",
+     "label": "Full power",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 48,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 48,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 44,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 48,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b81929-WPVp2LQoWgkc.png",
+   "popularity": 8752
+  },
+  {
+   "slug": "boros",
+   "name": "Boros",
+   "universe": "one-punch-man",
+   "is_combatant": true,
+   "anilist_search": "Boros",
+   "anilist_id": 89263,
+   "description": "Dominator of the Universe, an alien warlord who crossed the galaxy looking for a real fight.",
+   "personality": "Lonely and bored, starving for a worthy rival.",
+   "story": "Boros conquered planet after planet and found no one who could even hurt him. A fortune teller said Earth held his match, so he flew there in his mothership. He finally got the fight he wanted from Saitama, and died smiling at the gap between them.",
+   "abilities": [
+    "Meteoric Burst",
+    "Collapsing Star Roaring Cannon",
+    "Regeneration",
+    "Energy armour"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "meteoric-burst",
+     "label": "Meteoric Burst",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 52,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 54,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 54,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 52,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/n89263-GPItRQ64F27D.png",
+   "popularity": 395
+  },
+  {
+   "slug": "madara-uchiha",
+   "name": "Madara Uchiha",
+   "universe": "naruto",
+   "is_combatant": true,
+   "anilist_search": "Madara Uchiha",
+   "anilist_id": 53901,
+   "description": "Co-founder of the Hidden Leaf who turned on it to trap the world in an endless dream.",
+   "personality": "Proud and theatrical, contemptuous of anyone weaker than Hashirama.",
+   "story": "Madara watched the clan wars kill his brothers and decided peace could only be forced. After losing to Hashirama he faked his death, planned for decades and returned through Edo Tensei. Becoming the Ten-Tails jinchuriki, he cast the Infinite Tsukuyomi before Black Zetsu betrayed him.",
+   "abilities": [
+    "Rinnegan",
+    "Perfect Susanoo",
+    "Limbo",
+    "Infinite Tsukuyomi"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "ten-tails",
+     "label": "Ten-Tails Jinchuriki",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 54,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 54,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 56,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 54,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b53901-HnRKSoHMG5Vg.png",
+   "popularity": 4876
+  },
+  {
+   "slug": "minato-namikaze",
+   "name": "Minato Namikaze",
+   "universe": "naruto",
+   "is_combatant": true,
+   "anilist_search": "Minato Namikaze",
+   "anilist_id": 2535,
+   "description": "The Fourth Hokage and Naruto's father, the Yellow Flash of the Leaf.",
+   "personality": "Calm, warm and decisive under pressure.",
+   "story": "Minato earned his name by wiping out an enemy platoon with teleportation, and became Hokage young. He gave his life sealing the Nine-Tails into his newborn son. Revived in the war, he fought beside Naruto and finally saw the man his son had become.",
+   "abilities": [
+    "Flying Raijin",
+    "Rasengan",
+    "Sage Mode",
+    "Kurama Chakra Mode"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "kcm",
+     "label": "Kurama Chakra Mode, war arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 52,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 40,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 44,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b2535-Xq9WKNPJQEt3.png",
+   "popularity": 6412
+  },
+  {
+   "slug": "hashirama-senju",
+   "name": "Hashirama Senju",
+   "universe": "naruto",
+   "is_combatant": true,
+   "anilist_search": "Hashirama Senju",
+   "anilist_id": 12464,
+   "description": "The First Hokage, the God of Shinobi who founded the Hidden Leaf.",
+   "personality": "Big-hearted and goofy until a fight starts.",
+   "story": "Hashirama wanted a village where children didn't have to die in clan wars, and built it with his rival Madara. When Madara turned on the village, Hashirama beat him at the Valley of the End. His cells and wood style shaped the shinobi world long after he died.",
+   "abilities": [
+    "Wood Style",
+    "Wood Golem",
+    "Sage Art: True Several Thousand Hands",
+    "Regeneration"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "sage",
+     "label": "Sage Mode, prime",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 48,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 88,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 46,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/n12464-fcgqkCPZoREw.png",
+   "popularity": 1052
+  },
+  {
+   "slug": "kaguya-otsutsuki",
+   "name": "Kaguya Otsutsuki",
+   "universe": "naruto",
+   "is_combatant": true,
+   "anilist_search": "Kaguya Otsutsuki",
+   "anilist_id": 126069,
+   "description": "The Rabbit Goddess, ancestor of all chakra, who ate the God Tree's fruit.",
+   "personality": "Cold, possessive and certain all chakra belongs to her.",
+   "story": "Kaguya came to Earth, ate the fruit of the God Tree and ruled as a goddess. Her sons sealed her into the moon, and she spent centuries working through Black Zetsu to return. Revived during the war, she pulled Naruto and Sasuke through her dimensions until they sealed her again.",
+   "abilities": [
+    "Dimension shifting",
+    "All-Killing Ash Bones",
+    "Expansive Truth-Seeking Ball",
+    "Infinite Tsukuyomi"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "war",
+     "label": "Fourth Shinobi War",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 58,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 56,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 60,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 58,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b126069-CYxn8C4AHwiD.png",
+   "popularity": 157
+  },
+  {
+   "slug": "kaido",
+   "name": "Kaido",
+   "universe": "one-piece",
+   "is_combatant": true,
+   "anilist_search": "Kaido",
+   "anilist_id": 46109,
+   "description": "One of the Four Emperors, called the strongest creature in the world.",
+   "personality": "Drunk, bored and convinced war is the only cure for a rotten world.",
+   "story": "Kaido has been captured and tortured dozens of times and nothing kills him. He made Wano his fortress and dreamed of a world at war. On the roof of Onigashima he beat every challenger until Luffy awakened his fruit and sent him crashing into the magma below.",
+   "abilities": [
+    "Dragon form",
+    "Bolo Breath",
+    "Conqueror's Haki",
+    "Thunder Bagua"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "hybrid",
+     "label": "Hybrid form, Onigashima",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 50,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 44,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b46109-MT7Hm4Bk93In.png",
+   "popularity": 523
+  },
+  {
+   "slug": "shanks",
+   "name": "Shanks",
+   "universe": "one-piece",
+   "is_combatant": true,
+   "anilist_search": "Shanks",
+   "anilist_id": 727,
+   "description": "Red-Haired Shanks, one of the Four Emperors and the man who inspired Luffy.",
+   "personality": "Easygoing, fun-loving and deadly serious when it counts.",
+   "story": "Shanks grew up as a cabin boy on Roger's ship and later gave up an arm saving young Luffy. As an Emperor he stops wars with a word. His Conqueror's Haki is strong enough to knock out a fleet, and Kizaru backs off when he arrives.",
+   "abilities": [
+    "Conqueror's Haki",
+    "Divine Departure",
+    "Armament Haki",
+    "Observation Haki (future sight)"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "emperor",
+     "label": "Four Emperors era",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 44,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 44,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 44,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 44,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b727-wUJx7M1z5xON.png",
+   "popularity": 5877
+  },
+  {
+   "slug": "edward-newgate",
+   "name": "Whitebeard",
+   "universe": "one-piece",
+   "is_combatant": true,
+   "anilist_search": "Edward Newgate",
+   "anilist_id": 2751,
+   "description": "Edward Newgate, the World's Strongest Man, who treats his crew as his sons.",
+   "personality": "Fatherly, proud and immovable.",
+   "story": "Whitebeard didn't want treasure; he wanted a family. He sheltered pirates as sons and kept whole islands safe under his name. At Marineford he fought the Navy for Ace, took a war's worth of wounds and died standing, without a scar on his back.",
+   "abilities": [
+    "Tremor-Tremor Fruit",
+    "Conqueror's Haki",
+    "Bisento",
+    "Sea quakes"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "prime",
+     "label": "Prime",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 44,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b2751-NnzW0N2vCTjX.jpg",
+   "popularity": 4160
+  },
+  {
+   "slug": "marshall-d-teach",
+   "name": "Blackbeard",
+   "universe": "one-piece",
+   "is_combatant": true,
+   "anilist_search": "Marshall D. Teach",
+   "anilist_id": 3331,
+   "description": "Marshall D. Teach, the only person to wield two Devil Fruits at once.",
+   "personality": "Greedy, patient and openly laughing at the rules.",
+   "story": "Teach spent decades on Whitebeard's crew waiting for the Dark-Dark Fruit. He killed a crewmate to get it, then stole Whitebeard's quake power as the old man died. Now an Emperor, he hunts fruit users to steal their powers.",
+   "abilities": [
+    "Dark-Dark Fruit",
+    "Tremor-Tremor Fruit",
+    "Power negation",
+    "Black Hole"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "emperor",
+     "label": "Four Emperors era",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 44,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 42,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 46,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 44,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b3331-7ZJDc4BNv9Yp.jpg",
+   "popularity": 1041
+  },
+  {
+   "slug": "akainu",
+   "name": "Akainu",
+   "universe": "one-piece",
+   "is_combatant": true,
+   "anilist_search": "Sakazuki",
+   "anilist_id": 22687,
+   "description": "Sakazuki, Fleet Admiral of the Navy and the face of Absolute Justice.",
+   "personality": "Ruthless and certain the ends justify the means.",
+   "story": "Akainu believes any pirate, or anyone who might become one, must be wiped out. At Marineford he killed Ace and burned half the battlefield. He won ten days of fighting against Aokiji for the post of Fleet Admiral.",
+   "abilities": [
+    "Magma-Magma Fruit",
+    "Great Eruption",
+    "Armament Haki",
+    "Logia intangibility"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "fleet-admiral",
+     "label": "Fleet Admiral",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 25,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 42,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b22687-tCQVpj6wZhRk.jpg",
+   "popularity": 260
+  },
+  {
+   "slug": "yuta-okkotsu",
+   "name": "Yuta Okkotsu",
+   "universe": "jujutsu-kaisen",
+   "is_combatant": true,
+   "anilist_search": "Yuta Okkotsu",
+   "anilist_id": 129571,
+   "description": "A Special Grade sorcerer with the largest reserve of cursed energy of any student.",
+   "personality": "Shy and polite, unshakeable once someone he loves is threatened.",
+   "story": "Yuta was haunted by his childhood friend Rika after she died. Under Gojo he learned to control her and became a Special Grade sorcerer. He copies other sorcerers' techniques and stepped in for the final battle against Sukuna.",
+   "abilities": [
+    "Copy",
+    "Rika",
+    "Reverse Cursed Technique",
+    "Domain: Authentic Mutual Love"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "culling",
+     "label": "Culling Game and Shinjuku",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 36,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 38,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b129571-GHJk7gviHOOw.jpg",
+   "popularity": 11753
+  },
+  {
+   "slug": "megumi-fushiguro",
+   "name": "Megumi Fushiguro",
+   "universe": "jujutsu-kaisen",
+   "is_combatant": true,
+   "anilist_search": "Megumi Fushiguro",
+   "anilist_id": 126635,
+   "description": "A shikigami user from the Zenin clan, Yuji's classmate and Sukuna's chosen vessel.",
+   "personality": "Reserved and pragmatic, with his own private sense of who deserves saving.",
+   "story": "Megumi was sold to the Zenin clan by his father, until Gojo bought his freedom. He fights with the Ten Shadows, summoning shikigami that are lost forever when destroyed. His final trump card is Mahoraga, a shikigami even its summoner can't control.",
+   "abilities": [
+    "Ten Shadows",
+    "Divine Dogs",
+    "Mahoraga",
+    "Domain: Chimera Shadow Garden"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "shibuya",
+     "label": "Shibuya Incident",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 28,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 28,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 24,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 28,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b126635-L0y3I92JSUkN.png",
+   "popularity": 17438
+  },
+  {
+   "slug": "kokushibo",
+   "name": "Kokushibo",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Kokushibo",
+   "anilist_id": 141918,
+   "description": "Upper Moon One, the strongest of Muzan's demons and a former Demon Slayer.",
+   "personality": "Disciplined, honourable and consumed by envy of his brother.",
+   "story": "Kokushibo was born Michikatsu Tsugikuni, twin of the greatest swordsman who ever lived. He traded his humanity to keep training forever and outlast his brother. Centuries later he fell in the Infinity Castle, horrified at the monster he had become.",
+   "abilities": [
+    "Moon Breathing",
+    "Transparent World",
+    "Flesh blades",
+    "Regeneration"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "upper-moon-one",
+     "label": "Upper Moon One",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 28,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 28,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 35,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 28,
+       "sigma": 4
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b141918-Bfgq88XJFOPz.png",
+   "popularity": 1117
+  },
+  {
+   "slug": "yoriichi-tsugikuni",
+   "name": "Yoriichi Tsugikuni",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Yoriichi Tsugikuni",
+   "anilist_id": 149220,
+   "description": "The creator of the Breathing styles and the only person who ever made Muzan run.",
+   "personality": "Humble and quiet, carrying lifelong grief.",
+   "story": "Yoriichi was born with the Demon Slayer Mark and the Transparent World already awake. He taught Breathing to the first Demon Slayers and cut Muzan into pieces in a single encounter. He lived out his life believing he had failed because Muzan escaped.",
+   "abilities": [
+    "Sun Breathing",
+    "Transparent World",
+    "Demon Slayer Mark",
+    "Red Nichirin Blade"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "prime",
+     "label": "Prime",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 34,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 38,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 32,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 99,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 34,
+       "sigma": 5
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b149220-OuBk7B3O6WD6.jpg",
+   "popularity": 1255
+  },
+  {
+   "slug": "akaza",
+   "name": "Akaza",
+   "universe": "demon-slayer",
+   "is_combatant": true,
+   "anilist_search": "Akaza",
+   "anilist_id": 141694,
+   "description": "Upper Moon Three, a martial artist demon who wants to fight strong people forever.",
+   "personality": "Respects strength, despises weakness, and buries a sad past.",
+   "story": "Akaza was once Hakuji, a boy who fought to pay for his father's medicine and later lost his fiancée to poison. Muzan turned his grief into endless hunger for battle. He killed Rengoku, and in the Infinity Castle he finally remembered who he had been.",
+   "abilities": [
+    "Destructive Death",
+    "Compass Needle",
+    "Regeneration",
+    "Martial arts"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "upper-moon-three",
+     "label": "Upper Moon Three",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 25,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 25,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 25,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 88,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 25,
+       "sigma": 4
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b141694-0COi0GVXPuEn.png",
+   "popularity": 4259
+  },
+  {
+   "slug": "isaac-netero",
+   "name": "Isaac Netero",
+   "universe": "hunter-x-hunter",
+   "is_combatant": true,
+   "anilist_search": "Isaac Netero",
+   "anilist_id": 14489,
+   "description": "Chairman of the Hunter Association and the strongest Nen user of his time.",
+   "personality": "Playful and eccentric, with a monk's focus underneath.",
+   "story": "Netero spent years thanking his fists ten thousand times a day until his prayer became faster than sound. As chairman he loved a good challenge more than anything. Against Meruem he fought, lost, and then won with a bomb hidden inside his own heart.",
+   "abilities": [
+    "100-Type Guanyin Bodhisattva",
+    "Zero Hand",
+    "Rose bomb",
+    "Nen mastery"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "prime",
+     "label": "Chairman, vs Meruem",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 30,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 34,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 28,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 30,
+       "sigma": 5
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b14489-WgGsdlQJka65.jpg",
+   "popularity": 2777
+  },
+  {
+   "slug": "chrollo-lucilfer",
+   "name": "Chrollo Lucilfer",
+   "universe": "hunter-x-hunter",
+   "is_combatant": true,
+   "anilist_search": "Chrollo Lucilfer",
+   "anilist_id": 58,
+   "description": "Leader of the Phantom Troupe, a thief who steals other people's Nen abilities.",
+   "personality": "Calm, cultured and chillingly detached.",
+   "story": "Chrollo grew up in Meteor City, a place the world pretends doesn't exist. He founded the Phantom Troupe and steals whatever he wants, including people's powers. He beat Hisoka by combining several stolen abilities at once.",
+   "abilities": [
+    "Skill Hunter",
+    "Double Face",
+    "Black Voice",
+    "Fun Fun Cloth"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "succession",
+     "label": "Succession War",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 22,
+       "sigma": 5
+      },
+      "speed": {
+       "mu": 22,
+       "sigma": 5
+      },
+      "durability": {
+       "mu": 18,
+       "sigma": 5
+      },
+      "intelligence": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 22,
+       "sigma": 5
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b58-USOmsz3nursi.jpg",
+   "popularity": 9723
+  },
+  {
+   "slug": "yhwach",
+   "name": "Yhwach",
+   "universe": "bleach",
+   "is_combatant": true,
+   "anilist_search": "Yhwach",
+   "anilist_id": 68537,
+   "description": "The father of the Quincy, who can see and rewrite every possible future.",
+   "personality": "Majestic and cold, believing he is mankind's saviour.",
+   "story": "Yhwach woke after a thousand years asleep and led the Quincy against the Soul Society. He absorbed the Soul King's power and planned to merge life and death into one. Ichigo and Uryu brought him down in the moment Aizen's illusion left him open.",
+   "abilities": [
+    "The Almighty",
+    "Auswählen",
+    "Blut",
+    "Future rewriting"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "almighty",
+     "label": "The Almighty",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "speed": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "durability": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "intelligence": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 98,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 70,
+       "sigma": 10
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b68537-iUYuTUyHRJpf.png",
+   "popularity": 749
+  },
+  {
+   "slug": "kenpachi-zaraki",
+   "name": "Kenpachi Zaraki",
+   "universe": "bleach",
+   "is_combatant": true,
+   "anilist_search": "Kenpachi Zaraki",
+   "anilist_id": 909,
+   "description": "Captain of the 11th Division, who lives purely for the thrill of fighting.",
+   "personality": "Bloodthirsty and blunt, with a strange code of honour.",
+   "story": "Kenpachi grew up in the worst district of the Rukon and took the captain's title by killing the last one. He wore an eye patch to make fights last longer. Only after learning his sword's name did he unleash a Bankai strong enough to cut through gods.",
+   "abilities": [
+    "Nozarashi",
+    "Bankai",
+    "Kendo",
+    "Unlimited spiritual pressure"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "bankai",
+     "label": "Bankai",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 58,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 56,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 62,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 15,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 58,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b909-slhoFBon7oiH.jpg",
+   "popularity": 6238
+  },
+  {
+   "slug": "genryusai-yamamoto",
+   "name": "Genryusai Yamamoto",
+   "universe": "bleach",
+   "is_combatant": true,
+   "anilist_search": "Genryuusai Shigekuni Yamamoto",
+   "anilist_id": 5726,
+   "description": "Head Captain of the Gotei 13 and wielder of the strongest fire Zanpakuto.",
+   "personality": "Stern and traditional, carrying the weight of a thousand years.",
+   "story": "Yamamoto founded the Shinigami Academy and ran the Gotei 13 for a millennium. His Bankai packs the heat of the sun into his blade. He lost his arm to Aizen and his life to Yhwach while protecting the Soul Society.",
+   "abilities": [
+    "Ryujin Jakka",
+    "Zanka no Tachi",
+    "Ennetsu Jigoku",
+    "Ittō Kasō"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "bankai",
+     "label": "Bankai",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 56,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 52,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 58,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 56,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b5726-mO7kc8Abka9J.jpg",
+   "popularity": 760
+  },
+  {
+   "slug": "byakuya-kuchiki",
+   "name": "Byakuya Kuchiki",
+   "universe": "bleach",
+   "is_combatant": true,
+   "anilist_search": "Byakuya Kuchiki",
+   "anilist_id": 907,
+   "description": "Captain of the 6th Division and head of the noble Kuchiki clan.",
+   "personality": "Composed and proud, hiding deep loyalty.",
+   "story": "Byakuya broke the rules once to marry a commoner, then swore to obey them forever. That vow led him to accept his adopted sister's execution until Ichigo forced him to rethink. His Bankai turns his blade into a storm of a thousand petals.",
+   "abilities": [
+    "Senbonzakura Kageyoshi",
+    "Shunpo",
+    "Kido",
+    "Gōkei"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "tybw",
+     "label": "Thousand-Year Blood War",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 48,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 46,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b907-kgnDKeMtEN5y.png",
+   "popularity": 3438
+  },
+  {
+   "slug": "acnologia",
+   "name": "Acnologia",
+   "universe": "fairy-tail",
+   "is_combatant": true,
+   "anilist_search": "Acnologia",
+   "anilist_id": 49003,
+   "description": "The Dragon King, a Dragon Slayer who became the very dragon he hunted.",
+   "personality": "Hateful and arrogant toward dragons and humans alike.",
+   "story": "Acnologia slew so many dragons that he became one, and hunted the rest to near extinction. He hid his soul inside Natsu's generation for centuries. At the end he tried to seize time itself, until every Dragon Slayer struck him at once.",
+   "abilities": [
+    "Dragon Slayer Magic",
+    "Magic absorption",
+    "Dragon form",
+    "Time immunity"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "dragon-god",
+     "label": "Dragon God, final arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 50,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 50,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 52,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 50,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/n49003-EGHCfhVFatPw.png",
+   "popularity": 236
+  },
+  {
+   "slug": "zeref-dragneel",
+   "name": "Zeref",
+   "universe": "fairy-tail",
+   "is_combatant": true,
+   "anilist_search": "Zeref Dragneel",
+   "anilist_id": 37720,
+   "description": "The Black Wizard, cursed with immortality and a magic that kills everything around him.",
+   "personality": "Melancholy, gentle and utterly broken.",
+   "story": "Zeref tried to bring his little brother Natsu back to life and was cursed by the god Ankhseram. Everything he loves dies around him, and he cannot die himself. He became an emperor and waged war hoping Natsu would grow strong enough to end him.",
+   "abilities": [
+    "Death Magic",
+    "Ankhseram Black Magic",
+    "Etherious creation",
+    "Time magic"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "emperor",
+     "label": "Emperor Spriggan",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 48,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 46,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 52,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 99,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 48,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/37720-WfpaYoeW2OkV.jpg",
+   "popularity": 1451
+  },
+  {
+   "slug": "all-for-one",
+   "name": "All For One",
+   "universe": "my-hero-academia",
+   "is_combatant": true,
+   "anilist_search": "All For One",
+   "anilist_id": 125956,
+   "description": "The Symbol of Evil, a villain who steals quirks and hands them out.",
+   "personality": "Charismatic, sadistic and endlessly patient.",
+   "story": "All For One ruled Japan's underworld long before heroes went public. He stole quirks from anyone useful and shaped Tomura as his successor. His feud with One For All's line spans generations, ending only when Bakugo and Izuku outlasted him.",
+   "abilities": [
+    "All For One",
+    "Quirk stealing",
+    "Quirk granting",
+    "Air Cannon"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "prime",
+     "label": "Prime, final war",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 88,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 38,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/125956-jzhb8Z4peLb8.jpg",
+   "popularity": 574
+  },
+  {
+   "slug": "tomura-shigaraki",
+   "name": "Tomura Shigaraki",
+   "universe": "my-hero-academia",
+   "is_combatant": true,
+   "anilist_search": "Tomura Shigaraki",
+   "anilist_id": 89226,
+   "description": "Leader of the League of Villains, whose touch crumbles anything to dust.",
+   "personality": "Resentful and destructive, desperate for the world to be broken.",
+   "story": "Tomura was born Tenko Shimura and destroyed his family when his quirk awakened. All For One found him and raised him as a weapon. After the Paranormal Liberation War he absorbed All For One's power and set out to destroy everything.",
+   "abilities": [
+    "Decay",
+    "Quirk stealing",
+    "Regeneration",
+    "Air Cannon"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "final",
+     "label": "Final war, with All For One",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 44,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 46,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 44,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b89226-qGXqFthO4SM3.jpg",
+   "popularity": 5425
+  },
+  {
+   "slug": "yuno-grinberryall",
+   "name": "Yuno",
+   "universe": "black-clover",
+   "is_combatant": true,
+   "anilist_search": "Yuno",
+   "anilist_id": 123284,
+   "description": "Asta's rival, a wind and star mage chosen by the spirit Sylph.",
+   "personality": "Quiet, confident and driven by a promise.",
+   "story": "Yuno was raised alongside Asta in a poor church and swore they would race each other to be Wizard King. Gifted with the wind spirit Sylph and a four-leaf grimoire, he rose fast in the Golden Dawn. He later learned he is a prince of Spade Kingdom.",
+   "abilities": [
+    "Wind Magic",
+    "Star Magic",
+    "Spirit Dive",
+    "Sylph"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "spirit",
+     "label": "Spirit Dive, final arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 40,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 42,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 38,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 55,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 40,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b123284-w6kIFYnTclMd.png",
+   "popularity": 3469
+  },
+  {
+   "slug": "dio-brando",
+   "name": "Dio Brando",
+   "universe": "jojo",
+   "is_combatant": true,
+   "anilist_search": "Dio Brando",
+   "anilist_id": 4004,
+   "description": "A vampire with the Stand The World, which stops time.",
+   "personality": "Charismatic, sadistic and obsessed with his own greatness.",
+   "story": "Dio was born in poverty and set out to steal the Joestar fortune, becoming a vampire with the Stone Mask. Beheaded by Jonathan, he took his body a century later. With The World he could freeze time, until Jotaro learned to move in it.",
+   "abilities": [
+    "The World",
+    "Time stop",
+    "Vampirism",
+    "Flesh buds"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "part-3",
+     "label": "Stardust Crusaders",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 22,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 26,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 20,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 22,
+       "sigma": 4
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b4004-w0OtWuvjhftG.png",
+   "popularity": 9624
+  },
+  {
+   "slug": "giorno-giovanna",
+   "name": "Giorno Giovanna",
+   "universe": "jojo",
+   "is_combatant": true,
+   "anilist_search": "Giorno Giovanna",
+   "anilist_id": 10529,
+   "description": "Dio's son, who dreams of becoming a gangster to clean up the Italian mob.",
+   "personality": "Calm, idealistic and quietly ruthless.",
+   "story": "Giorno grew up in Naples with an abusive stepfather until a gangster's kindness changed him. He joined Passione to take it over from within. With the Arrow his Stand became Gold Experience Requiem, which returns any action to zero.",
+   "abilities": [
+    "Gold Experience",
+    "Life creation",
+    "Return to Zero",
+    "Requiem"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "requiem",
+     "label": "Gold Experience Requiem",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "durability": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 99,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 30,
+       "sigma": 10
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b10529-AloL8jjZwjsg.png",
+   "popularity": 6932
+  },
+  {
+   "slug": "father",
+   "name": "Father",
+   "universe": "fullmetal-alchemist",
+   "is_combatant": true,
+   "anilist_search": "Father",
+   "anilist_id": 15542,
+   "description": "The creature in the flask who turned a whole nation into a transmutation circle.",
+   "personality": "Cold and arrogant, a being that discards what it cannot use.",
+   "story": "Father began as a tiny homunculus in a flask, and tricked a slave into helping him destroy Xerxes. Over centuries he built Amestris as one giant circle. During the Promised Day he absorbed God itself, but couldn't hold it.",
+   "abilities": [
+    "Alchemy without circles",
+    "Philosopher's Stone",
+    "Alkahestry negation",
+    "Absorbing God"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "god",
+     "label": "After absorbing God",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 56,
+       "sigma": 10
+      },
+      "speed": {
+       "mu": 56,
+       "sigma": 10
+      },
+      "durability": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 56,
+       "sigma": 10
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/n15542-7kL0vJ9U8bVR.png",
+   "popularity": 123
+  },
+  {
+   "slug": "roy-mustang",
+   "name": "Roy Mustang",
+   "universe": "fullmetal-alchemist",
+   "is_combatant": true,
+   "anilist_search": "Roy Mustang",
+   "anilist_id": 68,
+   "description": "The Flame Alchemist, a colonel who snaps his fingers to set the world on fire.",
+   "personality": "Ambitious, wry and fiercely loyal to his team.",
+   "story": "Mustang's flame alchemy made him a hero of the Ishval war and haunted him after it. He aims to become Führer so no one will be ordered into another massacre. On the Promised Day he burned Lust to death and fought Father blind.",
+   "abilities": [
+    "Flame Alchemy",
+    "Oxygen control",
+    "Human transmutation (forced)",
+    "Tactics"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "promised-day",
+     "label": "Promised Day",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 18,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 18,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 14,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 18,
+       "sigma": 4
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b68-moBLY2WO2am3.png",
+   "popularity": 14626
+  },
+  {
+   "slug": "denji",
+   "name": "Denji",
+   "universe": "chainsaw-man",
+   "is_combatant": true,
+   "anilist_search": "Denji",
+   "anilist_id": 130102,
+   "description": "A broke teen who merged with his chainsaw devil dog and became Chainsaw Man.",
+   "personality": "Crude and simple-minded, but surprisingly decent.",
+   "story": "Denji was paying off his dead father's debt to the yakuza by selling his own organs. After they killed him, his devil Pochita gave him a new heart and a chainsaw body. He joined Public Safety for food and a normal life, and found out what Makima really wanted.",
+   "abilities": [
+    "Chainsaw form",
+    "Regeneration by blood",
+    "Pochita's heart",
+    "Chain grapple"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "part-1",
+     "label": "Part 1, Chainsaw Man",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 28,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 26,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 28,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b130102-FO1VHNnEnLlB.png",
+   "popularity": 21070
+  },
+  {
+   "slug": "makima",
+   "name": "Makima",
+   "universe": "chainsaw-man",
+   "is_combatant": true,
+   "anilist_search": "Makima",
+   "anilist_id": 137080,
+   "description": "Head of Public Safety's special division, secretly the Control Devil.",
+   "personality": "Smiling, polite and completely manipulative.",
+   "story": "Makima runs Denji's unit and treats people like dogs on a leash. As the Control Devil she rules anyone she considers beneath her, and her contract redirects fatal damage to Japanese citizens. Her real goal was Chainsaw Man's power to erase concepts from existence.",
+   "abilities": [
+    "Control",
+    "Damage redirection",
+    "Bang",
+    "Revival"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "control",
+     "label": "Control Devil",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "speed": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "durability": {
+       "mu": 38,
+       "sigma": 10
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 98,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 40,
+       "sigma": 10
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b137080-UHcynYNjb5ZU.png",
+   "popularity": 22299
+  },
+  {
+   "slug": "gilgamesh",
+   "name": "Gilgamesh",
+   "universe": "fate",
+   "is_combatant": true,
+   "anilist_search": "Gilgamesh",
+   "anilist_id": 2514,
+   "description": "The King of Heroes, the first hero, who owns a copy of every treasure in the world.",
+   "personality": "Arrogant, regal and amused by mortals.",
+   "story": "Gilgamesh ruled Uruk as a demigod tyrant and lost his only friend Enkidu to the gods. Summoned as a Servant, he treats the Holy Grail War as entertainment. His Noble Phantasm Ea split heaven and earth apart at the beginning of the world.",
+   "abilities": [
+    "Gate of Babylon",
+    "Ea",
+    "Enuma Elish",
+    "Chains of Heaven"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "archer",
+     "label": "Archer, Fate/Zero",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 74,
+       "sigma": 10
+      },
+      "speed": {
+       "mu": 74,
+       "sigma": 10
+      },
+      "durability": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "intelligence": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 74,
+       "sigma": 10
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b2514-hnE6LEdqm7Su.png",
+   "popularity": 7666
+  },
+  {
+   "slug": "kirito",
+   "name": "Kirito",
+   "universe": "sword-art-online",
+   "is_combatant": true,
+   "anilist_search": "Kazuto Kirigaya",
+   "anilist_id": 36765,
+   "description": "Kazuto Kirigaya, the Black Swordsman who cleared the death game Sword Art Online.",
+   "personality": "Reserved gamer who carries his friends' safety on his shoulders.",
+   "story": "Kirito was trapped in SAO with ten thousand players where dying in the game meant dying for real. He cleared it with dual swords. In the Underworld simulation his imagination became his power, letting him rewrite the world around him.",
+   "abilities": [
+    "Dual Blades",
+    "Incarnation",
+    "System Call",
+    "Release Recollection"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "underworld",
+     "label": "Alicization, Underworld",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 30,
+       "sigma": 12
+      },
+      "speed": {
+       "mu": 34,
+       "sigma": 12
+      },
+      "durability": {
+       "mu": 26,
+       "sigma": 12
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 50,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 30,
+       "sigma": 12
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b36765-BnLbXg0Tzzh9.png",
+   "popularity": 8886
+  },
+  {
+   "slug": "ken-kaneki",
+   "name": "Ken Kaneki",
+   "universe": "tokyo-ghoul",
+   "is_combatant": true,
+   "anilist_search": "Ken Kaneki",
+   "anilist_id": 87275,
+   "description": "A college student turned half-ghoul, who became the One-Eyed King.",
+   "personality": "Gentle bookworm hardened by trauma.",
+   "story": "Kaneki got a ghoul's organs after a date went horribly wrong. Torn between two worlds, he was tortured until he broke and remade himself. As the One-Eyed King he tried to end the war between ghouls and humans, and briefly became a city-sized dragon.",
+   "abilities": [
+    "Kagune",
+    "Kakuja",
+    "Regeneration",
+    "Dragon form"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "dragon",
+     "label": "Dragon, :re",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 38,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 36,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 42,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 38,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b87275-mb13EWZBdbh3.png",
+   "popularity": 26436
+  },
+  {
+   "slug": "simon",
+   "name": "Simon",
+   "universe": "gurren-lagann",
+   "is_combatant": true,
+   "anilist_search": "Simon",
+   "anilist_id": 2257,
+   "description": "A digger who grew into the pilot of a mecha bigger than galaxies.",
+   "personality": "Shy at first, unstoppable once he believes in himself.",
+   "story": "Simon dug tunnels underground until Kamina dragged him to the surface. After Kamina died, Simon took up his spirit and led humanity against the Anti-Spirals. In Super Tengen Toppa Gurren Lagann, they threw galaxies at each other.",
+   "abilities": [
+    "Spiral Power",
+    "Gurren Lagann",
+    "Giga Drill Break",
+    "Super Tengen Toppa"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "super-tengen-toppa",
+     "label": "Super Tengen Toppa Gurren Lagann",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 91,
+       "sigma": 6
+      },
+      "speed": {
+       "mu": 91,
+       "sigma": 6
+      },
+      "durability": {
+       "mu": 91,
+       "sigma": 6
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 91,
+       "sigma": 6
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b2257-jnalsdnIX1vN.jpg",
+   "popularity": 8255
+  },
+  {
+   "slug": "guts",
+   "name": "Guts",
+   "universe": "berserk",
+   "is_combatant": true,
+   "anilist_search": "Guts",
+   "anilist_id": 422,
+   "description": "The Black Swordsman, who fights demons with a slab of iron called the Dragon Slayer.",
+   "personality": "Bitter, defiant and slowly learning to protect others again.",
+   "story": "Guts was born from a hanged woman and raised by mercenaries. He found a home in the Band of the Hawk, until Griffith sacrificed them all to become a god. Branded and hunted by demons every night, he swore revenge and refused to break.",
+   "abilities": [
+    "Dragon Slayer",
+    "Berserker Armour",
+    "Cannon arm",
+    "Throwing knives"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "armour",
+     "label": "Berserker Armour",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 16,
+       "sigma": 4
+      },
+      "speed": {
+       "mu": 16,
+       "sigma": 4
+      },
+      "durability": {
+       "mu": 18,
+       "sigma": 4
+      },
+      "intelligence": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 16,
+       "sigma": 4
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b422-XTaiTuvRohsV.png",
+   "popularity": 23751
+  },
+  {
+   "slug": "yusuke-urameshi",
+   "name": "Yusuke Urameshi",
+   "universe": "yu-yu-hakusho",
+   "is_combatant": true,
+   "anilist_search": "Yusuke Urameshi",
+   "anilist_id": 729,
+   "description": "A delinquent who died saving a kid and came back as a Spirit Detective.",
+   "personality": "Brash and hot-headed, but loyal to the bone.",
+   "story": "Yusuke died pushing a child out of traffic, and the afterlife wasn't ready for him. Revived as a Spirit Detective, he fought demons and won the Dark Tournament. Later he learned he had demon ancestry and grew strong enough to rival the kings of the demon world.",
+   "abilities": [
+    "Spirit Gun",
+    "Shotgun",
+    "Demon form",
+    "Raizen's blood"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "demon",
+     "label": "Demon form, Chapter Black",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 40,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 40,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 40,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 40,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b729-V6GlADOEZv3x.png",
+   "popularity": 4026
+  },
+  {
+   "slug": "meliodas",
+   "name": "Meliodas",
+   "universe": "seven-deadly-sins",
+   "is_combatant": true,
+   "anilist_search": "Meliodas",
+   "anilist_id": 72921,
+   "description": "Captain of the Seven Deadly Sins and son of the Demon King.",
+   "personality": "Playful and perverted on the surface, ancient and weary underneath.",
+   "story": "Meliodas was the Demon King's strongest son until he fell in love with the goddess Elizabeth. As punishment, he can never stay dead and she dies and is reborn again and again. He absorbed his father's power to break the curse for good.",
+   "abilities": [
+    "Full Counter",
+    "Lost Vayne",
+    "Demon power",
+    "Hellblaze"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "demon-king",
+     "label": "Demon King, final arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 52,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 52,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 54,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 92,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 52,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b72921-XDHNd1wflN6P.png",
+   "popularity": 4589
+  },
+  {
+   "slug": "alucard",
+   "name": "Alucard",
+   "universe": "hellsing",
+   "is_combatant": true,
+   "anilist_search": "Alucard",
+   "anilist_id": 601,
+   "description": "The Hellsing Organization's vampire, more monster than any he hunts.",
+   "personality": "Theatrical and gleeful, longing for death at a human's hands.",
+   "story": "Alucard was once a legendary ruler who became a vampire, then was beaten by Van Helsing and bound to his family's service. He holds millions of souls inside him. Only Schrödinger's ability, which made him everywhere and nowhere, managed to make him disappear for a time.",
+   "abilities": [
+    "Shadow familiars",
+    "Regeneration",
+    "Level Zero release",
+    "Jackal and Casull"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "release",
+     "label": "Level Zero release",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "speed": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "durability": {
+       "mu": 36,
+       "sigma": 10
+      },
+      "intelligence": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 90,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 99,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 30,
+       "sigma": 10
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/n601-CVySkaFQgsPW.jpg",
+   "popularity": 6301
+  },
+  {
+   "slug": "frieren",
+   "name": "Frieren",
+   "universe": "frieren",
+   "is_combatant": true,
+   "anilist_search": "Frieren",
+   "anilist_id": 176754,
+   "description": "An elf mage who helped defeat the Demon King, and is only now learning what it meant.",
+   "personality": "Deadpan and absent-minded, with feelings she is slow to notice.",
+   "story": "Frieren spent ten years with Himmel's party and thought of it as a short trip. When Himmel died decades later, she realised she never got to know him. Now she retraces their journey, collecting spells and teaching her apprentice Fern.",
+   "abilities": [
+    "Zoltraak",
+    "Mana concealment",
+    "Judradjim",
+    "Vast spell knowledge"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "present",
+     "label": "After the journey",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 28,
+       "sigma": 8
+      },
+      "speed": {
+       "mu": 28,
+       "sigma": 8
+      },
+      "durability": {
+       "mu": 24,
+       "sigma": 8
+      },
+      "intelligence": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 28,
+       "sigma": 8
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b176754-PCnpqIOkjhFk.png",
+   "popularity": 22887
+  },
+  {
+   "slug": "yujiro-hanma",
+   "name": "Yujiro Hanma",
+   "universe": "baki",
+   "is_combatant": true,
+   "anilist_search": "Yujiro Hanma",
+   "anilist_id": 10499,
+   "description": "The Ogre, the strongest creature on Earth, and Baki's father.",
+   "personality": "Domineering and arrogant, living for violence on his own terms.",
+   "story": "Yujiro was born ready to fight, punching the doctor who delivered him. Nations sign friendship treaties with him to avoid war. His demon back has never been made to kneel, and his rivalry with his son Baki ends in a father-son fight everyone is afraid to watch.",
+   "abilities": [
+    "Demon back",
+    "Earthquake punch",
+    "Perfect anatomy knowledge",
+    "Martial arts"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "prime",
+     "label": "Prime",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 12,
+       "sigma": 3
+      },
+      "speed": {
+       "mu": 14,
+       "sigma": 3
+      },
+      "durability": {
+       "mu": 12,
+       "sigma": 3
+      },
+      "intelligence": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 10,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 12,
+       "sigma": 3
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b10499-yqTyqgrkbZfO.jpg",
+   "popularity": 1541
+  },
+  {
+   "slug": "kenshin-himura",
+   "name": "Kenshin Himura",
+   "universe": "rurouni-kenshin",
+   "is_combatant": true,
+   "anilist_search": "Kenshin Himura",
+   "anilist_id": 147,
+   "description": "A former assassin who now carries a reverse-blade sword and swears not to kill.",
+   "personality": "Gentle and humble, with a dangerous past.",
+   "story": "Kenshin was the Battosai, the most feared assassin of the Bakumatsu revolution. When it ended he swore never to kill again and wandered Japan protecting the weak. He mastered the Hiten Mitsurugi style's final technique to stop Makoto Shishio.",
+   "abilities": [
+    "Hiten Mitsurugi-ryu",
+    "Amakakeru Ryu no Hirameki",
+    "Godspeed",
+    "Reverse-blade sword"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "battosai",
+     "label": "Battosai, Kyoto arc",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 8,
+       "sigma": 3
+      },
+      "speed": {
+       "mu": 14,
+       "sigma": 3
+      },
+      "durability": {
+       "mu": 6,
+       "sigma": 3
+      },
+      "intelligence": {
+       "mu": 75,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 0,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 8,
+       "sigma": 3
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b147-miunGYp6fkzb.png",
+   "popularity": 2812
+  },
+  {
+   "slug": "accelerator",
+   "name": "Accelerator",
+   "universe": "toaru",
+   "is_combatant": true,
+   "anilist_search": "Accelerator",
+   "anilist_id": 13917,
+   "description": "Academy City's number one Level 5 esper, who controls the direction of any force.",
+   "personality": "Abrasive and cynical, with a code he won't admit to.",
+   "story": "Accelerator reflected every attack thrown at him since childhood, so people only ever saw him as a weapon. After Touma Kamijou beat him, he started protecting a young clone called Last Order. His Black Wings tap into power beyond Academy City's science.",
+   "abilities": [
+    "Vector manipulation",
+    "Reflection",
+    "Black Wings",
+    "Plasma generation"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "wings",
+     "label": "Black Wings, Index NT",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 34,
+       "sigma": 10
+      },
+      "speed": {
+       "mu": 34,
+       "sigma": 10
+      },
+      "durability": {
+       "mu": 40,
+       "sigma": 10
+      },
+      "intelligence": {
+       "mu": 99,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 95,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 20,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 30,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 34,
+       "sigma": 10
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b13917-160NVNDNgywA.png",
+   "popularity": 3171
+  },
+  {
+   "slug": "usagi-tsukino",
+   "name": "Sailor Moon",
+   "universe": "sailor-moon",
+   "is_combatant": true,
+   "anilist_search": "Usagi Tsukino",
+   "anilist_id": 2030,
+   "description": "Usagi Tsukino, a crybaby schoolgirl who is also the reincarnated Moon Princess.",
+   "personality": "Clumsy and lazy, with boundless compassion.",
+   "story": "Usagi found a talking cat and became Sailor Moon, guardian of love and justice. She is the reincarnation of Princess Serenity and wields the Silver Crystal. Fighting through the Galaxy Cauldron, she faced Chaos, the source of all evil in the galaxy.",
+   "abilities": [
+    "Silver Crystal",
+    "Moon Healing Escalation",
+    "Starlight Honeymoon Therapy Kiss",
+    "Revival"
+   ],
+   "tags": [],
+   "versions": [
+    {
+     "key": "eternal",
+     "label": "Eternal Sailor Moon, manga",
+     "is_default": true,
+     "evidence": {
+      "overall": {
+       "mu": 80,
+       "sigma": 12
+      },
+      "speed": {
+       "mu": 80,
+       "sigma": 12
+      },
+      "durability": {
+       "mu": 80,
+       "sigma": 12
+      },
+      "intelligence": {
+       "mu": 45,
+       "sigma": 10
+      },
+      "battle_iq": {
+       "mu": 70,
+       "sigma": 10
+      },
+      "hax": {
+       "mu": 85,
+       "sigma": 10
+      },
+      "reality": {
+       "mu": 60,
+       "sigma": 10
+      },
+      "immortality": {
+       "mu": 80,
+       "sigma": 10
+      },
+      "attack": {
+       "mu": 80,
+       "sigma": 12
+      }
+     }
+    }
+   ],
+   "image_url": "https://s4.anilist.co/file/anilistcdn/character/large/b2030-GQvVYPEYkXCy.jpg",
+   "popularity": 2712
   }
  ],
  "gold_matchups": [
