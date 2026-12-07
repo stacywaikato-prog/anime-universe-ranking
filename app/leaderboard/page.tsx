@@ -7,8 +7,8 @@ import { CLASSES, classOf } from '@/lib/scale';
 import { DIMENSIONS, DIMENSION_LABELS, type Dimension } from '@/lib/types';
 
 export const metadata: Metadata = {
-  title: 'Leaderboard',
-  description: 'Every character ranked by Overall Power or any single dimension, with likely ranges and dispute levels.',
+  title: 'Top 100 leaderboard',
+  description: 'The top 100 anime fighters ranked by Overall Power or any single dimension, with likely ranges and dispute levels.',
 };
 
 type SP = Promise<{ d?: string; u?: string; t?: string; q?: string; v?: string }>;
@@ -31,7 +31,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
   return (
     <div className="space-y-6">
       <header className="space-y-4">
-        <h1 className="text-5xl sm:text-6xl">Leaderboard</h1>
+        <h1 className="text-5xl sm:text-6xl">Top 100</h1>
         <BoardTabs current="power" />
         <p className="text-muted">Power Index: canon evidence and fan votes combined. Sorted by {DIMENSION_LABELS[dim]}. The bar shows the score and its likely range (80%).</p>
       </header>

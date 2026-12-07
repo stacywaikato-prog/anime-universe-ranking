@@ -42,7 +42,7 @@ export default async function Home() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="min-w-0">
           <SectionTitle title="Top 10" sub="Strongest canon version of each character"
-            action={<Link className="link text-sm" href="/leaderboard">Full leaderboard</Link>} />
+            action={<Link className="link text-sm" href="/leaderboard">See the Top 100</Link>} />
           <ol className="card divide-y divide-rule">
             {top.map(({ c, v }) => (
               <li key={c.id}>
