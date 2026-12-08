@@ -64,7 +64,7 @@ export default async function Versus({ searchParams }: { searchParams: SP }) {
   return (
     <div className="space-y-8">
       <header className="space-y-4">
-        <h1 className="text-5xl sm:text-6xl">Leaderboard</h1>
+        <h1 className="text-5xl sm:text-6xl">Compare rankings</h1>
         <BoardTabs current="compare" />
         <p className="max-w-3xl text-muted">
           Everyone gets their own ranking from their votes. Put two side by side to see where you agree and where you&apos;d fight about it.
