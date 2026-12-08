@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BoardTabs } from '@/components/board-tabs';
 import { Avatar, ClassScale, ConfidenceBadge, DisputeBadge, RankChange, ScoreRange, TierBadge } from '@/components/ui';
 import { getRoster } from '@/lib/repo';
+import { CONFIDENCE_TIP, DISPUTE_TIP, Tip } from '@/components/tooltip';
 import { SITE_URL } from '@/lib/config';
 import { ldJson } from '@/lib/seo';
 import { CLASSES, classOf } from '@/lib/scale';
@@ -83,8 +84,8 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
               <th scope="col" className="px-2 py-3">Class</th>
               <th scope="col" className="px-2 py-3">{DIMENSION_LABELS[dim]}</th>
               <th scope="col" className="px-2 py-3" title="Change in rank over 7 days">7d</th>
-              <th scope="col" className="px-2 py-3">Confidence</th>
-              <th scope="col" className="px-4 py-3">Dispute</th>
+              <th scope="col" className="px-2 py-3"><Tip id="tip-confidence" label="Confidence" tip={CONFIDENCE_TIP} /></th>
+              <th scope="col" className="px-4 py-3"><Tip id="tip-dispute" label="Dispute" tip={DISPUTE_TIP} align="right" /></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-rule">
@@ -112,6 +113,10 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
       </div>
 
       {/* Cards on phones */}
+      <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted md:hidden">
+        <Tip id="tip-confidence-m" label="Confidence" tip={CONFIDENCE_TIP} align="left" />
+        <Tip id="tip-dispute-m" label="Dispute" tip={DISPUTE_TIP} />
+      </p>
       <ol className="space-y-2 md:hidden">
         {rows.map(({ c, v, s }, i) => (
           <li key={v.id}>
@@ -121,7 +126,11 @@ export default async function Leaderboard({ searchParams }: { searchParams: SP }
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{c.name}</span>
                 <span className="block truncate text-xs text-faint">{c.universe.name}</span>
-                <span className="mt-1 block"><TierBadge tier={dim === 'overall' ? v.entry.tier : classOf(s.mu)} /></span>
+                <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <TierBadge tier={dim === 'overall' ? v.entry.tier : classOf(s.mu)} />
+                  <ConfidenceBadge value={1 - (s.high - s.low) / 100} />
+                  <DisputeBadge level={v.entry.dispute} />
+                </span>
               </span>
               <span className="text-right">
                 <span className="block text-lg font-semibold tabular">{Math.round(s.mu)}</span>

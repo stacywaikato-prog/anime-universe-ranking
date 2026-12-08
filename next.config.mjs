@@ -24,14 +24,20 @@ export default {
   poweredByHeader: false,
   // Fonts read from disk by the link-preview images.
   outputFileTracingIncludes: { '/opengraph-image': ['./assets/**'], '/c/[slug]/opengraph-image': ['./assets/**'] },
-  // The old vercel.app address forwards to the real domain (sign-in and API routes keep working on both).
   async redirects() {
-    return [{
-      source: '/:path((?!api/|auth/).*)',
-      has: [{ type: 'host', value: 'anime-power-index.vercel.app' }],
-      destination: 'https://www.animepowerindex.xyz/:path',
-      permanent: true,
-    }];
+    return [
+      // Common guesses at the method and character addresses go to the real pages.
+      { source: '/method', destination: '/about', permanent: true },
+      { source: '/methodology', destination: '/about', permanent: true },
+      { source: '/character/:slug', destination: '/c/:slug', permanent: true },
+      // The old vercel.app address forwards to the real domain (sign-in and API routes keep working on both).
+      {
+        source: '/:path((?!api/|auth/).*)',
+        has: [{ type: 'host', value: 'anime-power-index.vercel.app' }],
+        destination: 'https://www.animepowerindex.xyz/:path',
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

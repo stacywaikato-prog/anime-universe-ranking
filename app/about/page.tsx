@@ -11,6 +11,11 @@ export const metadata: Metadata = {
 
 export default async function About() {
   const roster = await getRoster();
+  // One well-known example per class: the most popular ranked fighter whose score falls in that band.
+  const examples = roster.characters
+    .filter((c) => c.is_combatant)
+    .map((c) => ({ slug: c.slug, name: c.name, pop: c.popularity ?? 0, overall: (c.versions.find((v) => v.is_default) ?? c.versions[0])?.entry?.overall ?? -1 }))
+    .sort((a, b) => b.pop - a.pop);
   return (
     <article className="mx-auto max-w-3xl space-y-8 leading-relaxed text-muted">
       <header>
@@ -45,7 +50,35 @@ export default async function About() {
         <h2 className="text-xl text-ink">3. The Power Index scale</h2>
         <p>Power differs by many orders of magnitude between a street fighter and a planet-buster, so the scale is logarithmic:
           about 10 points per class. A one-class gap means the stronger side should win about 88% of the time.</p>
-        <p className="text-sm">{CLASSES.map(([lo, n]) => `${n} ${lo}+`).join(' · ')}</p>
+        <div className="card overflow-x-auto">
+          <table className="w-full text-sm">
+            <caption className="sr-only">Power Index classes, their score bands and an example from the current Top 100</caption>
+            <thead className="bg-ink text-bg font-display text-base tracking-wide">
+              <tr>
+                <th scope="col" className="px-4 py-2 text-left">Class</th>
+                <th scope="col" className="px-2 py-2 text-left">Score</th>
+                <th scope="col" className="px-4 py-2 text-left">Example right now</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-rule text-ink">
+              {CLASSES.filter(([lo]) => lo > 0).map(([lo, name], i, all) => {
+                const hi = all[i + 1]?.[0];
+                const ex = examples.find((x) => x.overall >= lo && (hi === undefined || x.overall < hi));
+                return (
+                  <tr key={name}>
+                    <th scope="row" className="px-4 py-2 text-left font-bold">{name}</th>
+                    <td className="px-2 py-2 tabular">{hi === undefined ? `${lo}+` : `${lo}–${hi - 1}`}</td>
+                    <td className="px-4 py-2">{ex ? <Link className="link" href={`/c/${ex.slug}`}>{ex.name}</Link> : <span className="text-muted">None yet</span>}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p><strong className="text-ink">How votes move a score:</strong> every character starts from its evidence score. Each
+          head-to-head vote shifts the two fighters towards whoever voters picked, weighted by the voter&apos;s trust and
+          track record (section 6). A few votes barely move a well-evidenced score; many consistent votes can move it a whole
+          class, and the range narrows as they agree.</p>
       </section>
 
       <section className="space-y-3">

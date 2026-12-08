@@ -22,13 +22,13 @@ export function TierBadge({ tier }: { tier: string }) {
 
 export function DisputeBadge({ level }: { level: 'Low' | 'Medium' | 'High' }) {
   const c = level === 'High' ? 'bg-ink text-bg font-bold' : level === 'Medium' ? 'border-2 font-bold' : 'text-muted';
-  return <span className={`chip ${c}`} title="How much evidence and voters disagree">Dispute: {level}</span>;
+  return <span className={`chip ${c}`} title="How much the community debates this ranking">Dispute: {level}</span>;
 }
 
 export function ConfidenceBadge({ value }: { value: number }) {
   const label = confidenceLabel(value);
   const c = label === 'High' ? 'text-good' : label === 'Medium' ? 'text-warn' : 'text-bad';
-  return <span className={`text-xs ${c}`} title="1 − width of the 80% range ÷ 100">{label} ({Math.round(value * 100)}%)</span>;
+  return <span className={`text-xs ${c}`} title="How much evidence and how many consistent votes back this score">{label} ({Math.round(value * 100)}%)</span>;
 }
 
 export function RankChange({ change }: { change: number | null }) {

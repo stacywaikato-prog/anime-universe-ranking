@@ -53,7 +53,7 @@ export default async function Home() {
                   <span className={`font-display w-14 shrink-0 text-center text-3xl tabular ${v.entry.rank! <= 3 ? 'text-accent' : 'text-ink'}`}>
                     {v.entry.rank}
                   </span>
-                  <Avatar name={c.name} src={c.image_url} size={44} eager />
+                  <Avatar name={c.name} src={c.image_url} size={44} eager={v.entry.rank! <= 3} />
                   <span className="min-w-0 flex-1 py-3">
                     <span className="block truncate font-bold group-hover:underline decoration-2">{c.name}</span>
                     <span className="block truncate text-sm text-muted">{c.universe.name}, {v.label}</span>
