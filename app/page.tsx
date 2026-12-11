@@ -1,12 +1,17 @@
 import { NewsList } from '@/components/news';
 import { getNews } from '@/lib/news';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { VoteCard } from '@/components/vote-card';
 import { Avatar, ClassScale, DisputeBadge, RankChange, ScoreRange, SectionTitle, TierBadge } from '@/components/ui';
 import { allRefs, defaultVersion, getRoster } from '@/lib/repo';
 import { ldJson, siteJsonLd } from '@/lib/seo';
 
 export const revalidate = 600;
+
+// The home page names itself as the canonical address. The layout's relative './' resolves to
+// '/index' on the home route, which points Google at a duplicate address instead of the real one.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
   const roster = await getRoster();
