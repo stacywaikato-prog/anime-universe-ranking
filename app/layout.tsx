@@ -27,6 +27,7 @@ export const viewport: Viewport = {
 
 const NAV = [
   ['/leaderboard', 'Leaderboard'],
+  ['/play', 'Play'],
   ['/vote', 'Vote'],
   ['/compare', 'Compare'],
   ['/universes', 'Universes'],
@@ -50,13 +51,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ErrorReporter />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
         <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-bg">
-          <nav className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-6" aria-label="Main">
+          <nav className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 xl:gap-6" aria-label="Main">
             <Link href="/" className="flex items-center gap-2.5">
               <span aria-hidden lang="ja" className="grid h-9 w-9 place-items-center border-2 border-ink bg-accent text-xl font-black text-accent-ink">力</span>
               <span className="font-display text-xl leading-none sm:text-2xl">Anime Power Index</span>
             </Link>
             <NavToggle items={NAV.map(([href, label]) => ({ href, label }))} />
-            <div className="flex items-center gap-2 md:ml-auto">
+            <div className="flex items-center gap-2 xl:ml-auto">
               <ThemeToggle />
               <AccountMenu live={IS_LIVE} />
             </div>

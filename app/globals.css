@@ -87,3 +87,18 @@ main { position: relative; }
 .bubble::before, .bubble::after { content: ''; position: absolute; top: 14px; border-style: solid; }
 .bubble::before { left: -15px; border-width: 9px 15px 9px 0; border-color: transparent var(--color-ink) transparent transparent; }
 .bubble::after { left: -10px; top: 17px; border-width: 6px 10px 6px 0; border-color: transparent var(--color-surface) transparent transparent; }
+
+/* Daily Gauntlet: fighters slam in, hold for a beat, then the panel shakes as the result is stamped on. */
+@keyframes gauntlet-left { from { transform: translateX(-100%); } }
+@keyframes gauntlet-right { from { transform: translateX(100%); } }
+@keyframes gauntlet-shake { 0%, 100% { translate: 0; } 20% { translate: -7px 4px; } 40% { translate: 6px -4px; } 60% { translate: -4px 2px; } 80% { translate: 2px -1px; } }
+@keyframes gauntlet-stamp { from { opacity: 0; transform: translate(-50%, -50%) rotate(-18deg) scale(2.4); } 60% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.92); } to { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg); } }
+@keyframes gauntlet-lost { from { filter: none; } to { filter: grayscale(1); } }
+.gauntlet-in-left { animation: gauntlet-left 180ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+.gauntlet-in-right { animation: gauntlet-right 180ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+.gauntlet-stamp { transform: translate(-50%, -50%) rotate(-8deg); animation: gauntlet-stamp 260ms 290ms ease-out backwards; }
+.gauntlet-shake { animation: gauntlet-shake 320ms 400ms linear; }
+.gauntlet-lost { filter: grayscale(1); animation: gauntlet-lost 200ms 400ms backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .gauntlet-in-left, .gauntlet-in-right, .gauntlet-stamp, .gauntlet-shake, .gauntlet-lost { animation: none; }
+}

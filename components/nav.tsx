@@ -18,13 +18,13 @@ export function NavToggle({ items }: { items: { href: string; label: string }[] 
   ));
   return (
     <>
-      <div className="hidden items-center gap-1 md:flex">{links}</div>
-      <button type="button" className="btn-ghost ml-auto md:hidden" aria-expanded={open} aria-controls="mobile-nav"
+      <div className="hidden items-center gap-1 xl:flex">{links}</div>
+      <button type="button" className="btn-ghost ml-auto xl:hidden" aria-expanded={open} aria-controls="mobile-nav"
         onClick={() => setOpen((o) => !o)}>
         {open ? 'Close' : 'Menu'}
       </button>
       {open && (
-        <div id="mobile-nav" className="absolute inset-x-0 top-full flex flex-col border-b-[3px] border-ink bg-bg p-2 md:hidden">
+        <div id="mobile-nav" className="absolute inset-x-0 top-full flex flex-col border-b-[3px] border-ink bg-bg p-2 xl:hidden">
           {links}
         </div>
       )}

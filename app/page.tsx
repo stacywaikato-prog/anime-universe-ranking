@@ -46,6 +46,14 @@ export default async function Home() {
         <VoteCard pool={pool} compact />
       </section>
 
+      <section aria-labelledby="gauntlet" className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="gauntlet" className="text-3xl">Daily Gauntlet</h2>
+          <p className="mt-1 text-muted">Five opponents, five stats, seven fighters. One go a day, no sign-in.</p>
+        </div>
+        <Link href="/play" className="btn-primary shrink-0">Play today&apos;s gauntlet</Link>
+      </section>
+
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="min-w-0">
           <SectionTitle title="Top 10" sub="Strongest canon version of each character"
