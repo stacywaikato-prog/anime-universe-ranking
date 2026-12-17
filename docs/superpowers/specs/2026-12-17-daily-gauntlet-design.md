@@ -1,6 +1,6 @@
 # Daily Gauntlet: design
 
-Approved by Stacy, 17 Dec 2026 (preview first; nothing goes live until she has played it).
+Approved by Stacy, 17 Dec 2026. Played and approved for launch the same day.
 
 **Why:** give visitors a reason to return each day, and lead them to vote (537 votes from 7 people so far).
 
