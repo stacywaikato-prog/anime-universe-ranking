@@ -28,11 +28,16 @@ async function query(opts: { limit: number; universe?: number; character?: numbe
 // Cached with the roster: the hourly worker's refresh call clears both.
 export const getNews = unstable_cache(query, ['news'], { revalidate: 900, tags: ['roster', 'news'] });
 
-/** News for one character: stories naming them first, then stories about their series. */
+/** News for one character: stories naming them first, then stories about their series.
+ *  News is an extra here, so a failed lookup leaves it out instead of taking the whole page down. */
 export async function getCharacterNews(characterId: number, universeId: number, limit = 5): Promise<NewsItem[]> {
+  const orNone = (e: unknown): NewsItem[] => {
+    console.warn('character news skipped:', e instanceof Error ? e.message.slice(0, 200) : e);
+    return [];
+  };
   const [named, series] = await Promise.all([
-    getNews({ limit, character: characterId }),
-    getNews({ limit, universe: universeId }),
+    getNews({ limit, character: characterId }).catch(orNone),
+    getNews({ limit, universe: universeId }).catch(orNone),
   ]);
   const seen = new Set<number>();
   return [...named, ...series].filter((n) => (seen.has(n.id) ? false : (seen.add(n.id), true))).slice(0, limit);

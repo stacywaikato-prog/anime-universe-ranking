@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache';
 import scores from '@/data/scores.json';
 import seed from '@/data/seed.json';
 import { IS_LIVE } from './config';
+import { dailyHistory } from './history';
 import { sigmaOf } from './scale';
 import { supabasePublic, supabaseServer } from './supabase/server';
 import type { Character, Entry, Feat, HistoryPoint, Ranking, Roster, Universe, VersionRef } from './types';
@@ -122,8 +123,8 @@ export async function getHistory(versionId: number): Promise<HistoryPoint[]> {
   if (!IS_LIVE) return [];
   const { data } = await supabasePublic().from('score_history')
     .select('computed_at, mu, rank').eq('version_id', versionId).eq('dimension', 'overall')
-    .order('computed_at', { ascending: true }).limit(180);
-  return (data ?? []).map((r) => ({ at: r.computed_at, mu: r.mu, rank: r.rank }));
+    .order('computed_at', { ascending: false }).limit(1000); // newest first, or the chart freezes once the limit fills
+  return dailyHistory(data ?? []);
 }
 
 export async function getFeats(versionId: number): Promise<Feat[]> {
