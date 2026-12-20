@@ -119,13 +119,16 @@ export async function allRefs(opts: { combatantsOnly?: boolean; allVersions?: bo
 }
 
 // ───────────── Live-only reads (demo mode returns empty) ─────────────
-export async function getHistory(versionId: number): Promise<HistoryPoint[]> {
+async function historyQuery(versionId: number): Promise<HistoryPoint[]> {
   if (!IS_LIVE) return [];
   const { data } = await supabasePublic().from('score_history')
     .select('computed_at, mu, rank').eq('version_id', versionId).eq('dimension', 'overall')
     .order('computed_at', { ascending: false }).limit(1000); // newest first, or the chart freezes once the limit fills
   return dailyHistory(data ?? []);
 }
+
+// Cached like the roster, so character pages (rendered per request for the script nonce) don't query it on every view.
+export const getHistory = unstable_cache(historyQuery, ['score-history'], { tags: ['roster'], revalidate: 600 });
 
 export async function getFeats(versionId: number): Promise<Feat[]> {
   if (!IS_LIVE) return [];
