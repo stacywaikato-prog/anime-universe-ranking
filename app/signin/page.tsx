@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SignInButtons } from '@/components/account';
 import { IS_LIVE } from '@/lib/config';
+import { safeNext } from '@/lib/safe-next';
 
 export const metadata: Metadata = { title: 'Sign in', robots: { index: false } };
 
@@ -16,7 +17,7 @@ const REASONS: Record<string, string> = {
 
 export default async function SignIn({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; reason?: string }> }) {
   const sp = await searchParams;
-  const next = sp.next?.startsWith('/') && !sp.next.startsWith('//') ? sp.next : '/';
+  const next = safeNext(sp.next);
   return (
     <div className="mx-auto max-w-sm space-y-6 text-center">
       <h1 className="text-5xl sm:text-6xl">Sign in</h1>
