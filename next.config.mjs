@@ -8,8 +8,16 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
 
+// Bots that get the page's title, description and canonical in the <head> of the first HTML, instead of
+// streamed in later. This is Next.js's own default list with Googlebot added: Search Console kept reporting
+// compare pages as "Duplicate without user-selected canonical" although each one names its canonical.
+// Everyone else keeps the faster streamed page.
+const HTML_LIMITED_BOTS =
+  /Googlebot|[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight/i;
+
 export default {
   poweredByHeader: false,
+  htmlLimitedBots: HTML_LIMITED_BOTS,
   // Fonts read from disk by the link-preview images.
   outputFileTracingIncludes: { '/opengraph-image': ['./assets/**'], '/c/[slug]/opengraph-image': ['./assets/**'] },
   async redirects() {
